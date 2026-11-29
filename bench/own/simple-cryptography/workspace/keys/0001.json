@@ -1,0 +1,28 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "b is correct because Base64 changes the format of the text without needing a secret key to reverse the action and get back the plaintext.",
+      "distractors": {
+        "a": "M1",
+        "c": "M2"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 0,
+      "tolerance": 0.5,
+      "rationale": "Base64 requires no secret key to reverse the function."
+    },
+    {
+      "id": "q3",
+      "answer": "You would want to use encoding when you want information to be transmitted across different systems without breaking",
+      "accepted": [
+        "You would want to use encryption when you want to transmit information securely and don't want others to see it except the recipient with the secret key"
+      ],
+      "rationale": "Must say that  encryption is used for security and encoding is used to change formats."
+    }
+  ]
+}

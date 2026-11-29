@@ -1,0 +1,55 @@
+{
+  "id": "simple-cryptography",
+  "title": "Encryption and Encoding - Passwords",
+  "learner_summary": "the learner is a beginner to cybersecurity but knows some basics, what is cybersecurity, what is a password, why passwords are encrypted.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "be able to tell apart encryption and encoding"
+    },
+    {
+      "id": "O2",
+      "text": "explain what hashing is"
+    },
+    {
+      "id": "O3",
+      "text": "be able to describe what a salt is and when to use it"
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "hash of the same input will always give the same output"
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "changing one letter of the input will dramatically change the hash"
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "all inputs map to a fixed length of hash"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "hashes can be decrypted",
+      "correction": "hashing is a one way function, you cannot go backwards"
+    },
+    {
+      "id": "M2",
+      "text": "hashing and encryption are the same thing",
+      "correction": "hashing and encryption are different, encryption is a two way function" 
+    }
+  ]
+}

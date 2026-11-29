@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "AES and RSA are both encryption algorithms that can be reversed, but only with the secret key. Base64 needs no secret key, and is just an encoding algorithm."
+      },
+      {
+        "id": "q2",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "Base64, or any encoding algorithm, do not require any secret keys."
+      },
+      {
+        "id": "q3",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "You must include information on encoding as well and how it is used to change formats, but the information on encryption is correct."
+      }
+    ]
+  }
+}

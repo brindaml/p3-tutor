@@ -1,0 +1,40 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Quiz 1: Encoding vs Encryption",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "What is an example of encoding",
+      "options": [
+        {
+          "id": "a",
+          "text": "AES"
+        },
+        {
+          "id": "b",
+          "text": "Base64"
+        },
+        {
+          "id": "c",
+          "text": "RSA"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "How many secret keys are required to reverse Base64?",
+      "unit": "number"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Describe when you would want to use encoding vs encryption"
+    }
+  ]
+}
