@@ -36,7 +36,9 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
+The best one was the lesson reviewer, it went from 1.09M to 2.74M tokens, and I had told it to make the wording easier to understand. It made the wording a lot less dense and easier to follow. From the reviewer, it "Split paragraphs, trimmed repetition, fixed the 'trained' contradiction." which made it a lot easier to follow.
+
+The worst one was the quiz reviewer, it went from 415.0k tokens to 733.8k. This changed the style of questions to all MCQs, which wasn't what I wanted I want more direct answers but still short answers, so I felt like the quiz wasn't as useful. The reviewer said "B: the short answers could not be graded cleanly. Both became multiple choice." which wansn't ideal because it made it too easy.
 
 ---
 
