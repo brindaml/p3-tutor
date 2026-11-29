@@ -11,17 +11,17 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1
 
-**Run:** TODO
+**Run:** bench/runs/c2-review/20261129-022855-agent-architecture-m30-r1, the c2-review full run
 
 **My thoughts:**
 
-TODO
+i want to make one for the visual design to make the figures more valuable so that they aren't just minimal effort and actually add to the lesson
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/visual-designer.md, tutor/.claude/skills/teach/SKILL.md
+- Why: Most of the c2-review lesson's figures were plain box-and-arrow restatements of the text (Figure 8 was two bars), so a visual-designer subagent now redesigns every figure in the draft before review, each one showing a mechanism over time, a quantity to scale, the running example mapped onto the idea, a side-by-side comparison or a failure case, with the one thing to notice marked, and the teach skill starts it between drafting and the lesson reviewer.
 
 ### Round 2
 

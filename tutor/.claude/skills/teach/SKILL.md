@@ -118,18 +118,21 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
 3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
 4. **Draft the lesson** to `drafts/NNNN-<slug>.html`, never to `lessons/`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
    `NNNN` is the number the lesson will take in `lessons/`.
-5. **Review and revise, at most two passes.**
+5. **Figures:** start the `visual-designer` subagent with the Agent tool, with a task message that names only the draft's path and the objective and its id.
+   Wait for its report before you go on: it redesigns the draft's figures in place and changes nothing else.
+   Keep its report for the record in step 7.
+6. **Review and revise, at most two passes.**
    Start the `lesson-reviewer` subagent with the Agent tool, with a task message that names only the draft's path, the objective and its id, and the requested minutes; do not pass it your reasoning or your plan.
    Wait for its report before you go on.
    Fix every finding in the draft, or note why you did not.
    If the first report had findings, start the reviewer again on the revised draft and wait for its second report, then fix that report's findings too.
    Never start a third review: two reviews is the cap, and a report with `0 findings` ends the loop early.
    Revise with the Edit tool on the draft, never with the shell.
-6. **Write the lesson once** to `lessons/NNNN-<slug>.html`, the final draft as it stands, with the Write tool; the draft stays in `drafts/`.
-   Then write `review-records/NNNN-teach.md`: how many passes ran, each pass's findings in a line each, by section (A to D), and what you changed for each or why you left it.
-7. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
-8. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
-9. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
+7. **Write the lesson once** to `lessons/NNNN-<slug>.html`, the final draft as it stands, with the Write tool; the draft stays in `drafts/`.
+   Then write `review-records/NNNN-teach.md`: the visual designer's report on its figures, how many passes ran, each pass's findings in a line each, by section (A to D), and what you changed for each or why you left it.
+8. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
+9. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
+10. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
    Never put a quiz answer in the message.
 
 ## Quiz
