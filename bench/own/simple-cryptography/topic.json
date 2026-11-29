@@ -43,8 +43,8 @@
   "misconceptions": [
     {
       "id": "M1",
-      "text": "hashes can be decrypted",
-      "correction": "hashing is a one way function, you cannot go backwards"
+      "text": "encoding and encryption are the same thing",
+      "correction": "they are not the same thing, encoding changes format and encryption requires a secret key to go back to plaintext."
     },
     {
       "id": "M2",
