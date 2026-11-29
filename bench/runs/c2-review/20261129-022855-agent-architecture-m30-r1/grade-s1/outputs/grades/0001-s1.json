@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: you picked the loop, and that's what makes it an agent.\n\nmodel picks action → program runs it → result goes back to model → model picks again (until done)\n\n• 'A longer, more detailed prompt': wrong, it changes what the model is told, but one call is still one call.\n• 'Automatic memory of every earlier conversation': wrong, memory isn't automatic, and remembering chats creates no action loop.\n• 'A larger model' that can hold a textbook: wrong, it can take in more per call, but that adds no actions and no loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. You picked 'The calendar entries, which it read by opening the booking system on its own'. The mistaken belief is that the model can open systems and run tools itself. It takes text in and puts text out. A chat app can make it all look like one assistant, so this is tempting.\n\nThe answer is the request naming check_calendar, with the laser cutter and tomorrow's date. Picture a SUR server (the model): they put in an order ticket (the tool request), but they don't cook. The kitchen (your program, running the tool) does.\n\nmodel: writes check_calendar(laser cutter, tomorrow)\n   ↓\nprogram: runs the tool\n   ↓\nmodel: reads the result\n\n• 'Nothing yet; the program notices it's about bookings': wrong, the model decides to call the tool, and the program carries that out.\n• 'The Python code inside check_calendar': wrong, the model sends a name and arguments; the code already sits in your program, which runs it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: you picked the step limit. The program enforces it even if the model keeps repeating itself, and the report lets a person step in.\n\nstep → same edit → same failure → ... → LIMIT → stop and report\n\n• 'A larger context window': wrong, all 40 steps are already in context.\n• 'No change; it will eventually fix the bug': wrong, nothing guarantees that, and every extra step spends your model budget.\n• 'A longer system prompt to try much harder': wrong, an instruction can't force the loop to end.\n\nIt's like the horn in hockey: it ends the period even if a team thinks it's about to score."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong: the model was called 4 times, not 1. Your account of the process is off too: the model doesn't get input just once, and it doesn't run the tools. The program does.\n\nIn this question, each call ends with either one tool request or the final answer. To see a tool's result, the model has to be called again.\n\nCall 1: question → requests check_calendar → program runs it\nCall 2: input now has calendar result → requests search_manuals → program runs it\nCall 3: input now has manual result → requests check_training_record → program runs it\nCall 4: input now has training result → final answer\n\n3 requests + 1 final answer = 4.\n\nAnswering 1 is tempting because the student asks once and gets one reply, with the middle hidden. It's the same mix-up as q2, and it matters for your budget: this one question costs four model calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partial. This part is right: 'it sends it back to the model.' That's exactly WHAT happens.\n\nMissing: the WHY. The model needs the result to choose its next action or write the final answer. The question asked what the program does and why, and you answered only the first.\n\ntool result → into model's next input → model called again → next tool OR final answer\n\nSUR version: a table asks if a dish is still available. A runner (the program) brings the kitchen's reply (the tool result) back to the server (the model), who needs it to decide what to tell the table.\n\nTwo other common mistakes, neither of which you made. 'Show it to the user' is tempting because the user wants the information, but the model still has to decide what to do with it. 'The model already has it' is tempting when model and program look like one thing, but the program got the result, so it has to pass it on."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Partial. Your first sentence is fully right: the model gets a list of tools with names and descriptions, and picks the one that fits.\n\nYour second sentence is wrong: the model does NOT remember on its own which tools it picked in earlier sessions. It has its training plus its current input, and a session doesn't automatically become part of either. The fix: in every session, the model chooses using the tool descriptions in its current input.\n\nsession 1 → program SAVES a note → storage\nsession 2: program ADDS the note to the input → model\n(skip either step = the model doesn't have it)\n\nSome chat apps seem to remember you, which makes this tempting, but the app has to save information and supply it again. You didn't pick 'automatic memory' in q1; apply that here. Anything your makerspace assistant should remember, you have to design.\n\nTwo side notes. You didn't list tool parameters; that's optional and cost you nothing. A different common mistake, which you didn't make, is thinking the model reads or runs the tool's code. It's tempting because reading code is how you might work out what a Python function does, but the model relies on the descriptions it's given."
+    }
+  ],
+  "summary": "You've got what makes something an agent (the loop), why it needs a step limit, that tool results go back to the model, and that tool descriptions drive tool choice.\n\nThe #1 thing to fix: the model does not run tools. It writes the request; your program runs it (q2 and q4 share this mistake).\n\nmodel REQUESTS → program RUNS → result goes back → model is CALLED AGAIN\n\nNext step, on a new request: 'Is the 3D printer free Friday? If it is, book it.' Use two tools, one to check the calendar and one to book, and assume the printer is free. Each model call requests one tool or writes the final answer. Draw two columns, 'Model' and 'Program', place every action, and number each model call.\n\nAlso, smaller: the model doesn't remember sessions by itself (q6), and answer the 'why' when asked (q5)."
+}

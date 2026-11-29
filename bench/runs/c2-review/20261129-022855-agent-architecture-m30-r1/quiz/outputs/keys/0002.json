@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model owns the control flow because it chooses each next step, and the program's spending block and call limit only bound those choices. Picking a or b mistakes running tools or enforcing limits for owning the flow, while d shows the belief that the model runs tools itself (M4).",
+      "distractors": {"d": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "This is routing: the model picks a branch, but code defines what happens in every branch. Picking a or d suggests that any model choice or interpretation makes an agent, while c gives a shared last step as the reason, which does not show who owns the flow."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The program's rule and 3-draft limit decide what happens after each draft, even though the draft affects the check's result. Picking b or c suggests that a loop or the model's influence makes an agent, and d forgets that agents can have capped loops too."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "With equal test results, the workflow better meets Lisa's priorities: 2 similar-cost calls instead of 5 on average, along a path set in advance. Picking a or b assumes model freedom is better without evidence, and c treats having one goal as the test."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "The same steps follow whatever the sales or drawer show, so code can own the control flow. Picking a or d suggests that outside data or model judgment calls for an agent, while c confuses a job that recurs with a path that is set in advance."
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "Code can own the two set booking steps, but the clash paths can't be listed and depend on each finding, so the model needs to choose them. Picking a gives the model needless control over the set steps, while b and d assume that prewritten fixes can cover every clash."
+    }
+  ]
+}

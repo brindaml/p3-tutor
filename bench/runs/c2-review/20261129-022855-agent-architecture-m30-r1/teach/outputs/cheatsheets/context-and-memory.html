@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+  body { background:var(--bg); color:var(--text); font-family:Charter,Georgia,serif; line-height:1.5; max-width:40rem; margin:0 auto; padding:1.5rem 1rem; }
+  h2 { color:var(--accent); font-size:1.1rem; margin-top:1.4rem; }
+  table { width:100%; border-collapse:collapse; } th,td { text-align:left; vertical-align:top; padding:.3rem .5rem; border-bottom:1px solid var(--rule); }
+  a { color:var(--accent); }
+  @media print { :root { --bg:#fff; --text:#000; --accent:#000; } body { font-size:10.5pt; } }
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<p>Full lesson: <a href="../lessons/0001-context-and-memory.html">Lesson 1</a></p>
+<h2>Terms</h2>
+<table>
+<tr><th>Token</th><td>Small chunk of text. English rule of thumb: about 4 characters, or 3/4 of a word.</td></tr>
+<tr><th>Context window</th><td>Limited space for everything the model reads on a call, plus its reply.</td></tr>
+<tr><th>Message history</th><td>List your program keeps and sends again on each call.</td></tr>
+<tr><th>Clearing</th><td>Swap a used, bulky tool result for a short placeholder.</td></tr>
+<tr><th>Compaction</th><td>Summarize history and carry on. Detail can be lost.</td></tr>
+<tr><th>Short / long-term memory</th><td>Within one session / across sessions.</td></tr>
+<tr><th>Retrieval</th><td>Fetch only relevant stored text into context.</td></tr>
+</table>
+<h2>Where does it go?</h2>
+<table>
+<tr><th>Needed on every call</th><td>Keep in context: instructions, tool descriptions, current request.</td></tr>
+<tr><th>Official or changing fact</th><td>Look it up live: training record, calendar.</td></tr>
+<tr><th>Lasting, no other official home</th><td>Save a note; load it in later sessions.</td></tr>
+<tr><th>Long reference text</th><td>Retrieve the relevant chunks.</td></tr>
+</table>
+<h2>Cost check</h2>
+<p>Total input = the sum of every call's input. Each call re-sends the history. Output is billed too.</p>
+<h2>Retrieval checks</h2>
+<ul>
+<li>Keyword search for exact codes; meaning search for different wording; consider both.</li>
+<li>Label each chunk with machine, section and page.</li>
+<li>Wrong answer? First check whether the right chunk reached the model.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,164 @@
+{
+  "duration_api_ms": 375466,
+  "stop_reason": "end_turn",
+  "session_id": "bf8aa242-daba-4354-9ea1-059e03b59658",
+  "total_cost_usd": 0.9259096350000001,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 64119,
+    "cache_read_input_tokens": 428422,
+    "output_tokens": 28859,
+    "output_tokens_details": {
+      "thinking_tokens": 11962
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 64119,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 572,
+        "cache_read_input_tokens": 70625,
+        "cache_creation_input_tokens": 4499,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4499
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 38,
+      "outputTokens": 49490,
+      "cacheReadInputTokens": 556344,
+      "cacheCreationInputTokens": 110704,
+      "webSearchRequests": 0,
+      "costUSD": 0.9235489000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 22382,
+      "cacheCreationEphemeral5mInputTokens": 46585,
+      "cacheCreationEphemeral1hInputTokens": 64119,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2319,
+      "cacheReadInputTokens": 5771,
+      "cacheCreationInputTokens": 9145,
+      "webSearchRequests": 0,
+      "costUSD": 0.002360735,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 997,
+      "cacheCreationEphemeral5mInputTokens": 9145,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01KhmjBP2fedw9s2gz7wyGsG",
+      "tool_input": {
+        "command": "python3 -I - <<'EOF'\nimport json\ndef mcq(i,stem,opts):\n    return {\"id\":i,\"type\":\"mcq\",\"objective\":\"O4\",\"stem\":stem,\"options\":[{\"id\":k,\"text\":t} for k,t in zip(\"abcd\",opts)]}\nquiz={\"id\":\"0002\",\"objective\":\"O4\",\"title\":\"Behind the scenes at SUR: workflow or agent?\",\"items\":[\nmcq(\"q1\",\"On Vanderpump Rules, SUR is Lisa Vanderpump's West Hollywood restaurant. Suppose Lisa is adding language-model helpers to run jobs there. Her team sketches four designs for restocking Pumptini ingredients at the bar. Which one is an agent?\",\n[\"The model makes three calls in an order code sets\",\"The model uses several tools in an order code sets\",\"The model picks each next step based on earlier results\",\"The model follows one very long and detailed restocking prompt\"]),\nmcq(\"q2\",\"At SUR's host stand, the model reads each guest message and labels it 'table', 'party' or 'complaint'. For each label, the program has a set sequence of steps, some of which use tools. Each sequence ends with the model drafting a reply. Which description of this design is right?\",\n[\"Agent, because the model's label changes which steps will run\",\"Workflow, because the model's pick only leads down preset paths\",\"Workflow, because the model never gets to write any text\",\"Agent, because several of the paths make use of tools\"]),\nmcq(\"q3\",\"For a SUR party invitation, the model writes a draft. A fixed rule in the program tests that the draft includes the date and is under 80 words. A failed draft sends the job back to the model for a new one, with at most 3 drafts in total. Which judgment of this design is right?\",\n[\"Workflow: a coded check and cap control each repeat\",\"Agent: it keeps looping until some draft finally passes\",\"Agent: the model's drafts are what cause each repeat\",\"Workflow: any loop with a retry cap is one\"]),\nmcq(\"q4\",\"SUR staff word their shift-swap messages in many messy ways. Design X: the model reads the message, the program looks up the schedule, then the model drafts a note for the manager (2 model calls). Design Y: an agent that chooses its own steps with the same schedule tool (5 model calls on average). In testing on realistic messages, both handled every swap equally well. Lisa's priorities are low model cost and predictable behavior. Which choice and reason are right?\",\n[\"Agent, since messy wording means every swap needs new steps\",\"Agent, since any job that uses tools calls for one\",\"Workflow, since an agent would be unable to do it\",\"Workflow, since it passes the same tests with fewer calls\"]),\nmcq(\"q5\",\"At every SUR closing, busy or slow, the job is to pull the night's bar sales, compare them with the cash drawer, and have a model write Lisa a summary. If the totals don't match, the summary just reports the gap. A teammate says, \\\"It pulls data and uses a model, so make it an agent.\\\" Which choice and reason are right?\",\n[\"Agent: the job must pull data from outside systems\",\"Workflow: each next step is settled before the run\",\"Workflow: only one of its steps uses a model\",\"Agent: the model must judge what the totals show\"]),\nmcq(\"q6\",\"For each SUR party booking, the program or model must charge the deposit and then send a confirmation, in that order. Some bookings also hit a double-booked patio. Then each next move (checking rooms, times or staff, or asking guests) depends on what the previous one turned up, and the possible paths can't be listed ahead. Which design handles these jobs while giving the model no more control than needed?\",\n[\"Agent for everything, because one part can vary\",\"Agent for deposit and confirmation, workflow for double-bookings\",\"Workflow for deposit and confirmation, agent for double-bookings\",\"Workflow for everything, retrying one set clash check\"]),\n]}\nR=lambda i,a,r,d=None:dict({\"id\":i,\"answer\":a,\"rationale\":r},**({\"distractors\":d} if d else {}))\nkey={\"id\":\"0002\",\"items\":[\nR(\"q1\",\"c\",\"In an agent the model owns the control flow, choosing each next step from what has come back. Picking a or b suggests that several calls or tools make an agent even when code sets the order; d suggests a detailed prompt does (M1).\",{\"d\":\"M1\"}),\nR(\"q2\",\"b\",\"This is routing: the model picks a branch, but code defines every branch and what happens in it. Picking a or d suggests that any model choice, or any tool use, makes a system an agent.\"),\nR(\"q3\",\"a\",\"The program's rule and 3-draft limit decide what happens after each draft, so code owns the control flow even though the draft affects the check's result. Picking b or c suggests that a loop or the model's influence makes an agent; d wrongly treats every capped loop as a workflow, though agents have step limits too.\"),\nR(\"q4\",\"d\",\"Both designs work equally well in testing, so the workflow wins on Lisa's priorities: 2 calls instead of 5 on average, along a path set in advance. Picking a or b suggests that messy input or tool use by itself requires an agent.\"),\nR(\"q5\",\"b\",\"The same steps follow whatever the sales or drawer show, so code can own the control flow. Picking c or d suggests that outside data or model judgment calls for an agent; a reaches the right design for a reason that does not decide it.\"),\nR(\"q6\",\"c\",\"The deposit and confirmation have a set order that code can own, while the double-booking paths can't be listed and depend on each finding, so the model needs to choose them. Picking a suggests one variable part makes the whole job need an agent, d that every path can be scripted, and b has the parts backwards.\"),\n]}\n# q5 rationale letters follow the final option order\nkey[\"items\"][4][\"rationale\"]=\"The same steps follow whatever the sales or drawer show, so code can own the control flow. Picking a or d suggests that outside data or model judgment calls for an agent; c reaches the right design for a reason that does not decide it.\"\nfor n,o in ((\"quiz\",quiz),(\"key\",key)):\n    json.dump(o,open(f\"drafts/0002-{n}.json\",\"w\"),indent=2)\nfor it,k in zip(quiz[\"items\"],key[\"items\"]):\n    print(it[\"id\"],k[\"answer\"],[(len(o[\"text\"].split()),len(o[\"text\"])) for o in it[\"options\"]])\nEOF",
+        "description": "Rewrite revised drafts and check option lengths"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 27,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your quiz is ready whenever you are: `quizzes/0002.json`, \"Behind the scenes at SUR: workflow or agent?\"\n\n- **Objective:** O4, telling workflows and agents apart by who owns the control flow, and deciding when a fixed workflow is the better choice.\n- **Scenario:** Lisa Vanderpump adds made-up language-model helpers at SUR. The six questions cover bar restocking, the host stand, party invitations, shift swaps, closing time and party bookings.\n- **Format:** all six are multiple choice. I replaced the draft's written-answer questions because they couldn't be graded cleanly, and dropped a call-counting question that mostly repeated quiz 0001.\n- **Ahead of the lessons:** you haven't had a lesson on workflows and agents yet, so treat this as a check of where you stand. For the underlying definitions, I used Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents).\n- **Visuals:** I know you like diagrams, but these questions are text only.\n\nI ran both allowed reviews and revised after each, so the changes from the second one haven't been re-reviewed. Some overlap remains: seeing what makes one design an agent may help you with other questions. The review notes in `review-records/0002-quiz.md` discuss answers, so open them only after you've taken the quiz.\n\nDo you want to take it here in the chat? Your two attempts at quiz 0001 also haven't been graded yet, and I can grade those too.",
+  "ttft_ms": 1152,
+  "type": "result",
+  "duration_ms": 376611,
+  "uuid": "6aa961b5-afd3-43b6-8c88-9a609399f910",
+  "ttft_stream_ms": 641,
+  "time_to_request_ms": 88,
+  "first_content_frame_ms": 642,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 38,
+      "outputTokens": 49490,
+      "cacheReadInputTokens": 556344,
+      "cacheCreationInputTokens": 110704,
+      "webSearchRequests": 0,
+      "costUSD": 0.9235489000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 22382,
+      "cacheCreationEphemeral5mInputTokens": 46585,
+      "cacheCreationEphemeral1hInputTokens": 64119,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2319,
+      "cacheReadInputTokens": 5771,
+      "cacheCreationInputTokens": 9145,
+      "webSearchRequests": 0,
+      "costUSD": 0.002360735,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 997,
+      "cacheCreationEphemeral5mInputTokens": 9145,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:13.631Z"
+}

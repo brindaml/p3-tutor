@@ -1,0 +1,27 @@
+{
+  "name": "c2-review",
+  "hash": "sha256:92933d28685a5d68bb4d496b06c3bdf6eeee25fd51273c7c7dd22e681395e55f",
+  "created_at": "2026-11-29T02:28:28Z",
+  "files": [
+    ".claude/agents/README.md",
+    ".claude/agents/grade-reviewer.md",
+    ".claude/agents/lesson-reviewer.md",
+    ".claude/agents/quiz-reviewer.md",
+    ".claude/settings.json",
+    ".claude/skills/grade/SKILL.md",
+    ".claude/skills/quiz/SKILL.md",
+    ".claude/skills/teach/SKILL.md",
+    ".claude/skills/teach/references/GLOSSARY-FORMAT.md",
+    ".claude/skills/teach/references/GRADING.md",
+    ".claude/skills/teach/references/LEARNING-RECORD-FORMAT.md",
+    ".claude/skills/teach/references/LESSONS.md",
+    ".claude/skills/teach/references/MISSION-FORMAT.md",
+    ".claude/skills/teach/references/QUIZZES.md",
+    ".claude/skills/teach/references/RESOURCES-FORMAT.md",
+    ".claude/skills/teach/references/TUTORING.md",
+    ".claude/skills/teach/references/lesson-template.html",
+    ".claude/skills/tutor/SKILL.md",
+    "CLAUDE.md",
+    "PREFERENCES.md"
+  ]
+}

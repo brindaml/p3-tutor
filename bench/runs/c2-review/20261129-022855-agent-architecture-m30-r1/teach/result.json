@@ -1,0 +1,164 @@
+{
+  "duration_api_ms": 897736,
+  "stop_reason": "end_turn",
+  "session_id": "9a55f96f-bf9f-4f2d-bffe-928467b9f955",
+  "total_cost_usd": 2.536247350000001,
+  "usage": {
+    "input_tokens": 34,
+    "cache_creation_input_tokens": 174157,
+    "cache_read_input_tokens": 1635210,
+    "output_tokens": 84589,
+    "output_tokens_details": {
+      "thinking_tokens": 7519
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 174157,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 798,
+        "cache_read_input_tokens": 177720,
+        "cache_creation_input_tokens": 7442,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7442
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 54,
+      "outputTokens": 117669,
+      "cacheReadInputTokens": 1959747,
+      "cacheCreationInputTokens": 312932,
+      "webSearchRequests": 0,
+      "costUSD": 2.4163382000000007,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 25104,
+      "cacheCreationEphemeral5mInputTokens": 138775,
+      "cacheCreationEphemeral1hInputTokens": 174157,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 244096,
+      "outputTokens": 33783,
+      "cacheReadInputTokens": 6430,
+      "cacheCreationInputTokens": 68350,
+      "webSearchRequests": 7,
+      "costUSD": 0.11990914999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 20407,
+      "cacheCreationEphemeral5mInputTokens": 68350,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01WF7gnxdeWehPtAYz8YG8rU",
+      "tool_input": {
+        "command": "cd /private/var/folders/05/3_w91ql165q60sf86bxd3y0c0000gn/T/p3-r46izekf; grep -o 'section-time\">[^<]*' drafts/0001-context-and-memory.html; grep -n 'parameter' drafts/0001-context-and-memory.html; python3 -I - <<'E'\nimport re\ns=open('drafts/0001-context-and-memory.html').read()\ns=re.sub(r'<(script|style)\\b.*?</\\1>','',s,flags=re.S)\nprint(len(re.sub(r'<[^>]+>',' ',s).split()))\nE",
+        "description": "Check section times and count visible words"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 4,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 96,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, your 30-minute lesson on context and memory is ready: [lessons/0001-context-and-memory.html](lessons/0001-context-and-memory.html). By the end, you should be able to decide whether each piece of information your assistant needs stays in context, gets saved for later or gets looked up.\n\nIt covers:\n1. **The context window:** what tokens are, what takes up space and why adding more text can hurt.\n2. **Between steps:** your program saves the history and sends it again on each call, so token costs add up.\n3. **Keeping context small:** clearing old tool results, summarizing long chats (compaction) and what you can lose.\n4. **Between sessions:** short-term and long-term memory, saved notes, and which facts to check live.\n5. **Retrieval:** splitting manuals into chunks and searching by words or by meaning. It also shows why searching only when the model asks **isn't always cheaper**.\n\nThe examples follow a *Vanderpump Rules* reunion, with made-up cast members and drama and a pretend fill-in host. The lesson also has diagrams, practice questions with instant feedback, a worked token count and linked sources. There's also a [one-page cheat sheet](cheatsheets/context-and-memory.html) for your design work.\n\n**How it was checked:** the draft had two reviews, the maximum, with 37 and then 38 findings.\n- **Fixes:** these included a token count that didn't add up and a missing cost trade-off for searching only when needed. I made more changes after the second review, and those haven't had another review.\n- **Left as is:** some practice questions are still on the easy side, and I kept some technical terms you're likely to run into. The [review record](review-records/0001-teach.md) has the details.\n- **Not tested:** I didn't preview the page in a browser or run a word count. The reviewer's estimate during the second review put it close to 30 minutes, and I edited it after that.\n\n**Quiz 0002** has five questions and is ready when you are. It didn't get a separate review. You can also ask me about anything in the lesson.\n\nYour two attempts at quiz 0001 still haven't been graded. The lesson covers some of the same ideas, but you submitted both before it existed. Do you want me to grade them next?",
+  "ttft_ms": 1496,
+  "type": "result",
+  "duration_ms": 837603,
+  "uuid": "c78e8242-7ebf-40d2-a004-c19dd4396ecf",
+  "ttft_stream_ms": 608,
+  "time_to_request_ms": 79,
+  "first_content_frame_ms": 608,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 54,
+      "outputTokens": 117669,
+      "cacheReadInputTokens": 1959747,
+      "cacheCreationInputTokens": 312932,
+      "webSearchRequests": 0,
+      "costUSD": 2.4163382000000007,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 25104,
+      "cacheCreationEphemeral5mInputTokens": 138775,
+      "cacheCreationEphemeral1hInputTokens": 174157,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 244096,
+      "outputTokens": 33783,
+      "cacheReadInputTokens": 6430,
+      "cacheCreationInputTokens": 68350,
+      "webSearchRequests": 7,
+      "costUSD": 0.11990914999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 20407,
+      "cacheCreationEphemeral5mInputTokens": 68350,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:13.631Z"
+}

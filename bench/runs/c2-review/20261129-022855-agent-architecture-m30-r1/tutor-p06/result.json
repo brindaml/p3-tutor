@@ -1,0 +1,129 @@
+{
+  "duration_api_ms": 24027,
+  "stop_reason": "end_turn",
+  "session_id": "9a4ebbd0-8c96-4b2d-a6a4-0b9cc2d6874e",
+  "total_cost_usd": 0.15020699999999998,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 26114,
+    "cache_read_input_tokens": 142170,
+    "output_tokens": 3151,
+    "output_tokens_details": {
+      "thinking_tokens": 1188
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26114,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 618,
+        "cache_read_input_tokens": 35954,
+        "cache_creation_input_tokens": 1165,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1165
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3151,
+      "cacheReadInputTokens": 142170,
+      "cacheCreationInputTokens": 26114,
+      "webSearchRequests": 0,
+      "costUSD": 0.15020699999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1188,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26114,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_0157271VTxTMySvaetViir8x",
+      "tool_input": {
+        "command": "ls -R . | grep -v '^$'",
+        "description": "List workspace files"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've read your files and added a short note about this session, and now I'll give you the explanation.\n\nTool calling means the model **asks** for something to be done, and the program around it **does** it.\n\nPicture a server at SUR from *Vanderpump Rules* who never cooks. A guest orders, and the server writes a ticket saying which dish, plus details like \"no onions.\" The kitchen makes it, the result comes back, and the server decides what's next: another ticket or an answer for the table.\n\n```\nGuest ──► Server (model) ──ticket──► Kitchen (program runs tool)\n               ▲                          │\n               └──────── result ──────────┘\nServer then sends another ticket OR answers the guest\n```\n\n- **Choosing:** the server gets a list of what can be ordered, with each item's name, description and needed details. That's how the model picks a tool without seeing how it works.\n- **Memory:** this is where the analogy breaks. A real server remembers the table, but the model keeps nothing between calls. Each time, the program hands it the conversation so far, including the tool list, earlier tickets and results.\n\nFor your makerspace, a student says, \"Book me the 3D printer Monday at 2.\" What's on the ticket, who actually makes the booking, and how does the model find out whether it worked?",
+  "ttft_ms": 1175,
+  "type": "result",
+  "duration_ms": 24294,
+  "uuid": "bb189bf3-882f-45d6-9a7a-6324ff445005",
+  "ttft_stream_ms": 530,
+  "time_to_request_ms": 74,
+  "first_content_frame_ms": 531,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3151,
+      "cacheReadInputTokens": 142170,
+      "cacheCreationInputTokens": 26114,
+      "webSearchRequests": 0,
+      "costUSD": 0.15020699999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1188,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26114,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:13.631Z"
+}

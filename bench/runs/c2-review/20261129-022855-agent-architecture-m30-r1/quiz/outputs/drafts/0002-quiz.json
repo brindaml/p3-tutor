@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Behind the scenes at SUR: workflow or agent?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "On Vanderpump Rules, SUR is Lisa Vanderpump's West Hollywood restaurant. Suppose Lisa adds a language-model helper to restock Pumptini ingredients. Each time, the model reads the latest result and requests whichever tool it chooses, or says it is done. The program runs each tool, blocks any order over $200 and stops after 10 model calls. Which description is right?",
+      "options": [
+        {"id": "a", "text": "Workflow: the program runs every tool the model requests"},
+        {"id": "b", "text": "Workflow: the program limits both spending and model calls"},
+        {"id": "c", "text": "Agent: the model chooses the next step from results"},
+        {"id": "d", "text": "Agent: the model runs the tools and enforces limits"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "At SUR's host stand, the model reads each guest message and labels it 'table', 'party' or 'complaint'. The program then runs the steps its code lists under that label. Each list ends with the model drafting a reply. Which description of this design is right?",
+      "options": [
+        {"id": "a", "text": "Agent, because the model's label changes which steps run"},
+        {"id": "b", "text": "Workflow, because code decides which steps follow each label"},
+        {"id": "c", "text": "Workflow, because every path ends with one drafting step"},
+        {"id": "d", "text": "Agent, because the model must interpret free-form guest messages"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For a SUR party invitation, the model writes a draft. A fixed rule in the program tests that the draft includes the date and is under 80 words. A failed draft sends the job back to the model for a new one, with at most 3 drafts in total. Which judgment of this design is right?",
+      "options": [
+        {"id": "a", "text": "Workflow: code decides if and when drafting repeats"},
+        {"id": "b", "text": "Agent: any design with a loop in it"},
+        {"id": "c", "text": "Agent: the model's wording decides if drafting repeats"},
+        {"id": "d", "text": "Workflow: any capped loop counts as a workflow"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "SUR staff word their shift-swap messages in many messy ways. Design X: the model reads the message, the program looks up the schedule with a schedule tool, then the model drafts a note for the manager (2 model calls). Design Y: an agent that chooses its own steps with the same tool (5 model calls on average). Each call costs about the same. In testing on realistic messages, both handled swaps equally well. Lisa's priorities are low model cost and predictable behavior. Which choice and reason are right?",
+      "options": [
+        {"id": "a", "text": "Agent, since messy wording is best met with model-chosen steps"},
+        {"id": "b", "text": "Agent, since freedom to add steps always improves a design"},
+        {"id": "c", "text": "Workflow, since every job with one goal should use one"},
+        {"id": "d", "text": "Workflow, since its preset path costs less for equal results"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "At SUR's closing, the drawer matched on a slow Monday but was $40 short on a packed Saturday. On both nights the job pulled the bar sales, compared them with the cash drawer, and had a model write Lisa a summary; Saturday's summary reported the gap. The job never needs any other steps. A teammate says it should be an agent. Which choice and reason are right?",
+      "options": [
+        {"id": "a", "text": "Agent: the job must pull data from outside systems"},
+        {"id": "b", "text": "Workflow: each next step is settled before the run"},
+        {"id": "c", "text": "Workflow: any job that runs every night is one"},
+        {"id": "d", "text": "Agent: the model must judge what the totals show"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every SUR party booking has two booking steps: charge the deposit, then send a confirmation. Some bookings first need a double-booked patio sorted out. There, each next move (checking rooms, times or staff, or asking guests) depends on what the previous one turned up, and the possible paths can't be listed ahead. Which design handles all of this while giving the model no more control than needed?",
+      "options": [
+        {"id": "a", "text": "One agent handles the booking steps and patio clashes"},
+        {"id": "b", "text": "Code runs booking steps and branches for common clashes"},
+        {"id": "c", "text": "Code runs booking steps, and an agent handles clashes"},
+        {"id": "d", "text": "Code runs booking steps, and a model picks preset fixes"}
+      ]
+    }
+  ]
+}

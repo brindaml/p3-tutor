@@ -84,14 +84,21 @@ Every item in a quiz is set in the same running scenario, so the learner spends 
 - `rationale`: why the answer is right, in one or two sentences, and what a typical wrong answer shows.
 - `distractors`: each wrong option that encodes a misconception, mapped to that misconception's id; reuse the ids the workspace already has.
 
-## Write and check
+## Draft, review and write
 
-1. Write the quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json`, exactly as `FORMATS.md` shows.
+1. Draft the quiz to `drafts/NNNN-quiz.json` and its key to `drafts/NNNN-key.json`, exactly as `FORMATS.md` shows for `quizzes/` and `keys/`, never into those two folders.
+   `NNNN` is the number the quiz will take in `quizzes/`.
 2. Answer every item yourself from its stem alone, without looking at your key, and compare.
    Rewrite any item where you hesitate, or where a careful expert could argue for a second answer.
-3. Check that every item is set in the one scenario, with the same names and facts, and that every stem still stands on its own.
-4. Check that every item serves the objective and carries its id, that the quiz file holds no answers, and that no item repeats a practice question from a lesson.
-5. Finish with a short message: the quiz's path, its objective and its scenario in a few words, and that it is ready when they are; never an answer.
+3. **Review and revise, at most two reviews.**
+   Start the `quiz-reviewer` subagent with the Agent tool, with a task message that names only the two draft paths and the objective and its id; do not pass it your reasoning.
+   Wait for its report before you go on.
+   Fix every finding in the drafts with the Edit tool, or note why you did not.
+   If the first report had findings, start the reviewer again on the revised drafts, wait for its second report, and fix that report's findings too.
+   Never start a third review: two reviews is the cap, and a report with `0 findings` ends the loop early.
+4. Write the quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json` once, the final drafts as they stand, with the Write tool; the drafts stay in `drafts/`.
+5. Write `review-records/NNNN-quiz.md`: how many reviews ran, each review's findings in a line each, by item id and section (A to E), and what you changed for each or why you left it.
+6. Finish with a short message: the quiz's path, its objective and its scenario in a few words, and that it is ready when they are; never an answer.
 
 ## Giving a quiz in the chat
 

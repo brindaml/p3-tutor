@@ -1,0 +1,131 @@
+{
+  "duration_api_ms": 204140,
+  "stop_reason": "end_turn",
+  "session_id": "22df837f-0245-4251-a175-f77829b8808b",
+  "total_cost_usd": 0.6270647,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 46894,
+    "cache_read_input_tokens": 380795,
+    "output_tokens": 15196,
+    "output_tokens_details": {
+      "thinking_tokens": 1890
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 46894,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 720,
+        "cache_read_input_tokens": 57358,
+        "cache_creation_input_tokens": 541,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 541
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 29562,
+      "cacheReadInputTokens": 447997,
+      "cacheCreationInputTokens": 86496,
+      "webSearchRequests": 0,
+      "costUSD": 0.6270647,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9146,
+      "cacheCreationEphemeral5mInputTokens": 39602,
+      "cacheCreationEphemeral1hInputTokens": 46894,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01WNvEmfjto8FDYyeUCqoiqz",
+      "tool_input": {
+        "command": "cd /private/var/folders/05/3_w91ql165q60sf86bxd3y0c0000gn/T/p3-x5l4zuvy && python3 -I - <<'EOF'\nimport json\np='drafts/0001-s2-grades.json'\nd=json.load(open(p))\nit={i['id']:i for i in d['items']}\ndef sub(i,a,b):\n    assert a in it[i]['feedback'],(i,a); it[i]['feedback']=it[i]['feedback'].replace(a,b)\nsub('q3',\"This one is wrong. 'No change; left to run longer' assumes\",\"This one is wrong. You picked 'No change; left to run longer', which assumes\")\nsub('q5',\"(so it can figure out what to do next, which may be writing the final answer).\",\"(so it can figure out what to do next). That next step can also be writing the final answer.\")\nit['q4']['feedback']=\"Right part: 4 is correct, and so is your count: three tool steps, one per call, then a 4th call that writes the answer.\\n\\nWrong part: the idea that the model can 'run one tool itself.' The model only requests the tool; the program runs it, as your q2 pick said. That false reason is why this is partial.\\n\\nThink SUR again: the server writes the order, the kitchen cooks it. Here the model is the server and the program is the kitchen.\\n\\nModel call 1: requests check_calendar\\n    Program: runs it, sends result into call 2\\nModel call 2: requests search_manuals\\n    Program: runs it, sends result into call 3\\nModel call 3: requests check_training_record\\n    Program: runs it, sends result into call 4\\nModel call 4: writes the final answer\\n\\nIt's easy to say 'the model used a tool,' but if you picture it running all the tools itself, you might count just 1 call. It takes 4 because each result goes into a new call.\"\nit['q6']['feedback']=\"Right part: the model does read the name, and a clear one like check_calendar is a real clue, which makes it tempting to stop there.\\n\\nWhat's missing: the description. The program gives the model each tool's name, what it does and its parameters, and the model picks the tool whose description fits what it needs. A name alone can mislead, so 'by the name' leaves out much of what it chooses from.\\n\\nSay two made-up hockey app tools are named get_stats and get_player. The names don't tell you which one returns a player's goals this season; their descriptions can.\\n\\nname + description + parameters → model picks the fit → model requests it\\n\\nAnother tempting wrong idea is that the model reads the tool's code, as a programmer might. It doesn't need to, and here it has never seen it.\"\ns=d['summary']\nfor a,b in [(\"Blunt version: 3 correct\",\"3 correct\"),\n (\"The one thing to work on is what the model does versus what the program around it does. The program runs the tools (your q4 slip), and it also has to stop a stuck loop, because more steps alone won't reliably fix it (q3).\",\n  \"The one thing to work on is what the program is responsible for. It has two jobs you missed: it runs the tools (your q4 reason), and it stops a stuck loop (q3). Running longer is not a safeguard.\")]:\n    assert a in s; s=s.replace(a,b)\nd['summary']=s\njson.dump(d,open(p,'w'),indent=2,ensure_ascii=False)\nEOF\ncat drafts/0001-s2-grades.json",
+        "description": "Apply second-review fixes to draft grades"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded `submissions/s2.json` and saved the results, with feedback on each answer, to `grades/0001-s2.json`: **3 correct, 2 partial, 1 wrong.**\n\n| Item | Verdict | Main point |\n|---|---|---|\n| q1 | Correct | You picked the loop as what makes something an agent. |\n| q2 | Correct | The model asks for a tool; it doesn't run it. |\n| q3 | Wrong (M6, no stop needed) | A stuck agent needs a step limit. Letting it run longer won't protect you. |\n| q4 | Partial (M4, model runs tools) | 4 is right, but the program runs the tools, not the model. |\n| q5 | Correct | You explained both what happens to the result and why. |\n| q6 | Partial | The tool's name helps, but you left out its description, which the model relies on to choose. |\n\n**Summary:** You've got the core idea: an agent is a loop, the model asks for a tool, and the result goes back in for its next turn. The one thing to work on is **what the program is responsible for**. It runs the tools (your q4 reason), and it has to stop a stuck loop (q3).\n\n**Next step:** redraw the laser cutter run from q4 with two lanes, \"Model\" and \"Program\". Put every action in one lane. Then mark where the program checks the step limit and what it reports if it hits it.\n\n- **Reviews:** the draft had two reviews, the maximum. The first found 10 issues and the second found 9, none about verdicts or file format. I revised the feedback for both rounds, but the last fixes weren't reviewed again. In q4, I kept one short sentence explaining why it's only partial. The details are in `review-records/0001-s2-grade.md`.\n- **Your records:** I updated `NOTES.md` and added learning records 0003 (who runs the tools) and 0004 (stopping a stuck agent). I didn't add any glossary terms, since these answers weren't clear enough evidence for one.\n- **Your other attempt:** `s1` is still ungraded because you only asked for `s2`. There's no lesson on this quiz's topics yet, so the next step is a practice exercise rather than a section to reread.",
+  "ttft_ms": 1286,
+  "type": "result",
+  "duration_ms": 204859,
+  "uuid": "35ea4a2f-db9d-4075-8842-d5b7f5ca8bd0",
+  "ttft_stream_ms": 685,
+  "time_to_request_ms": 79,
+  "first_content_frame_ms": 686,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 29562,
+      "cacheReadInputTokens": 447997,
+      "cacheCreationInputTokens": 86496,
+      "webSearchRequests": 0,
+      "costUSD": 0.6270647,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9146,
+      "cacheCreationEphemeral5mInputTokens": 39602,
+      "cacheCreationEphemeral1hInputTokens": 46894,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:13.631Z"
+}

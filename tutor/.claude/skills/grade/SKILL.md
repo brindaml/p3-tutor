@@ -63,10 +63,18 @@ For a `short` or `numeric` item, explain the typical wrong answer the key's rati
 
 The `summary` says what the learner has down, the one thing to work on next, and a concrete next step, such as a section of a lesson to revisit or a practice to try.
 
-## Write and check
+## Draft, review and write
 
-1. Write `grades/NNNN-sN.json` exactly as `FORMATS.md` shows, named after the quiz and the submission, with one entry per quiz item in the quiz's order, including unanswered items.
+1. Draft the grades to `drafts/NNNN-sN-grades.json`, exactly as `FORMATS.md` shows for `grades/`, never into `grades/`, with one entry per quiz item in the quiz's order, including unanswered items.
 2. Check that every `mcq` item's feedback gives a reason for every wrong option, and that no feedback is empty.
-3. Write a learning record in `learning-records/` when the grades are evidence, real understanding of something non-trivial or a misconception to work on, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md` and as `FORMATS.md` shows.
-4. Update `NOTES.md` with what the learner knows and does not yet know, and add a term to `GLOSSARY.md` when the learner used it correctly (`.claude/skills/teach/references/GLOSSARY-FORMAT.md`).
-5. Finish in the chat with the summary and the one next step.
+3. **Review and revise, at most two reviews.**
+   Start the `grade-reviewer` subagent with the Agent tool, with a task message that names only the draft's path and the paths of the quiz, its key and the submission; do not pass it your reasoning.
+   Wait for its report before you go on.
+   Fix every finding in the draft with the Edit tool, or note why you did not.
+   If the first report had findings, start the reviewer again on the revised draft, wait for its second report, and fix that report's findings too.
+   Never start a third review: two reviews is the cap, and a report with `0 findings` ends the loop early.
+4. Write the grades to `grades/NNNN-sN.json` once, the final draft as it stands, with the Write tool; the draft stays in `drafts/`.
+5. Write `review-records/NNNN-sN-grade.md`: how many reviews ran, each review's findings in a line each, by item id and section (A to D), and what you changed for each or why you left it.
+6. Write a learning record in `learning-records/` when the grades are evidence, real understanding of something non-trivial or a misconception to work on, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md` and as `FORMATS.md` shows.
+7. Update `NOTES.md` with what the learner knows and does not yet know, and add a term to `GLOSSARY.md` when the learner used it correctly (`.claude/skills/teach/references/GLOSSARY-FORMAT.md`).
+8. Finish in the chat with the summary and the one next step.

@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model does not carry a conversation between calls; it can read the number because the program's message history, including the earlier reply, is in this call's context. Choosing a or d shows the idea that memory is automatic.",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 6900,
+      "tolerance": 0,
+      "rationale": "Call 1 is 1,500; call 2 is 1,500 + 100 + 900 = 2,500; call 3 is 2,500 + 100 + 300 = 2,900; the total is 6,900. An answer of 2,900 counts only the last call."
+    },
+    {
+      "id": "q3",
+      "answer": "The number is not in the current context; the program must put it back in by fetching it from the saved messages and sending it with a call.",
+      "accepted": [
+        "The summary dropped it, so the model never sees it on this call; the program should retrieve the original message and add it to the context.",
+        "It isn't in the model's input; look it up in the database and include it in the next call."
+      ],
+      "rationale": "Full credit needs both: the number is not in this call's context (input), and the program retrieves it from the saved originals, or supplies a tool that does, and puts it in the context. Only one of the two is partial. Asking the student again does not use the original number, so it does not earn the second part. Saying the model still remembers it, or that saving it in the database is enough, is wrong."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The right text never reached the model, so the failure is in retrieval: chunking or search. Reply length, chat history and student notes do not decide which manual chunks are found."
+    },
+    {
+      "id": "q5",
+      "answer": "Save the preference outside the context, tied to that student, and load it into the context of later chats.",
+      "accepted": [
+        "Store it as a note in long-term memory and add that note to the new chat's context.",
+        "Write it to a database under the student's account, then retrieve it and include it in the model's input in later sessions."
+      ],
+      "rationale": "Full credit needs both saving (outside the window, persisting across sessions) and loading or retrieving into the later chat's context, by the program or through a tool. Only one of the two is partial. Relying on a bigger window or on the model remembering by itself is wrong (M3)."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in your makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks your makerspace assistant about bandsaw blade tension. A few messages later in the same chat they ask, \"What number did you give me?\" and the assistant answers correctly without searching again. What best explains this?",
+      "options": [
+        {"id": "a", "text": "The model stored that number inside itself after replying"},
+        {"id": "b", "text": "The program included the earlier messages in this call"},
+        {"id": "c", "text": "The model was quickly retrained on this chat's messages"},
+        {"id": "d", "text": "The context window holds old text between separate calls"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your assistant's first call has 1,500 input tokens. It requests a manual search, which returns 900 tokens. On the second call it requests a calendar check, which returns 300 tokens. On the third call it writes its answer. Each tool request adds 100 tokens, every call re-sends everything before it, and nothing is cleared. What is the total input across all three calls? Ignore caching.",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Early in a long chat, a student said their acrylic sheet is 6 mm thick. The program then replaced the early messages with a summary that left the thickness out, but it kept the original messages in a database. Now the thickness matters. In one or two sentences, say why the model can't use the original number right now, and what the program could do so that it can."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant gives a wrong drill press speed. The correct speed is in the manual. The logs show that none of the chunks sent to the model contained it. What should your team fix first?",
+      "options": [
+        {"id": "a", "text": "How manuals are split and searched for chunks"},
+        {"id": "b", "text": "How long the model's final reply may run"},
+        {"id": "c", "text": "How much earlier chat is kept in each call"},
+        {"id": "d", "text": "How student notes are saved between visits"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Last week a student told your assistant they are left-handed and want tool instructions to suit that. In a new chat this week, the assistant has no idea. A teammate says the model's context window is plenty big. In one or two sentences, what two things must your system do so the assistant knows this in later chats?"
+    }
+  ]
+}
