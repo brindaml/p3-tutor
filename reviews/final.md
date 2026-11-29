@@ -14,17 +14,17 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1 (optional)
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261129-201837-agent-architecture-m30-r1, grade-s1
 
 **My thoughts:**
 
-TODO
+The guard did not fully do a good job hiding the information because the grader-reviewer was able to read keys and it checked the grades. I need to create a grading job into a grader subagent so that the key isn't in the main conversation.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/grader.md, tutor/.claude/skills/grade/SKILL.md
+- Why: In grade-s1 the guard blocked the main conversation's read of keys/0001.json, but the grade-reviewer it started read the key and its reports carried misconception ids and rationale text back, so a new grader subagent now drafts the grades, runs the grade-reviewer loop itself and writes grades/, returning a report with no key content, and the grade skill only starts it and works from the finished grades file.
 
 ## Major review
 

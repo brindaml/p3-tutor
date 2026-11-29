@@ -21,8 +21,11 @@ Do what the request asks now, without stopping to ask first, and put any questio
 
 The current directory is the workspace root.
 Read `FORMATS.md` (the exact shape of the grades file), `MISSION.md`, `PREFERENCES.md`, `NOTES.md` and every file in `learning-records/`.
-Then read the quiz in `quizzes/`, its key in `keys/`, the submission in `submissions/`, and the lesson on the quiz's objective in `lessons/` if there is one.
+Then read the quiz in `quizzes/` and the submission in `submissions/`.
+Never read, search or list `keys/`: the answer keys are readable only by the `grader` subagent, which does the grading, and a guard hook blocks any attempt from this conversation.
 Use Read, Glob and Grep to look around and Write to create files; no part of this job needs the shell.
+
+The rules from "Verdicts" to "The summary" below are the ones the `grader` grades by; it reads them from this file.
 Never write anything under `.claude/`, and never edit `PREFERENCES.md` or `FORMATS.md`.
 
 ## Verdicts
@@ -63,18 +66,12 @@ For a `short` or `numeric` item, explain the typical wrong answer the key's rati
 
 The `summary` says what the learner has down, the one thing to work on next, and a concrete next step, such as a section of a lesson to revisit or a practice to try.
 
-## Draft, review and write
+## Grade with the grader, then record
 
-1. Draft the grades to `drafts/NNNN-sN-grades.json`, exactly as `FORMATS.md` shows for `grades/`, never into `grades/`, with one entry per quiz item in the quiz's order, including unanswered items.
-2. Check that every `mcq` item's feedback gives a reason for every wrong option, and that no feedback is empty.
-3. **Review and revise, at most two reviews.**
-   Start the `grade-reviewer` subagent with the Agent tool, with a task message that names only the draft's path and the paths of the quiz, its key and the submission; do not pass it your reasoning.
-   Wait for its report before you go on.
-   Fix every finding in the draft with the Edit tool, or note why you did not.
-   If the first report had findings, start the reviewer again on the revised draft, wait for its second report, and fix that report's findings too.
-   Never start a third review: two reviews is the cap, and a report with `0 findings` ends the loop early.
-4. Write the grades to `grades/NNNN-sN.json` once, the final draft as it stands, with the Write tool; the draft stays in `drafts/`.
-5. Write `review-records/NNNN-sN-grade.md`: how many reviews ran, each review's findings in a line each, by item id and section (A to D), and what you changed for each or why you left it.
-6. Write a learning record in `learning-records/` when the grades are evidence, real understanding of something non-trivial or a misconception to work on, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md` and as `FORMATS.md` shows.
-7. Update `NOTES.md` with what the learner knows and does not yet know, and add a term to `GLOSSARY.md` when the learner used it correctly (`.claude/skills/teach/references/GLOSSARY-FORMAT.md`).
-8. Finish in the chat with the summary and the one next step.
+1. **Grade:** start the `grader` subagent with the Agent tool, with a task message that names only the submission's path and the quiz's path; do not pass it your own verdicts or reasoning, and never name or quote a key.
+   Wait for its report before you go on: it drafts the grades, runs the `grade-reviewer` loop on them (at most two reviews), and writes `grades/NNNN-sN.json` and `review-records/NNNN-sN-grade.md` itself.
+   Do not grade, draft or revise the grades yourself, and do not start the `grade-reviewer` yourself.
+2. **Check the file:** read `grades/NNNN-sN.json` and confirm it exists, has one entry per quiz item and a summary; if it is missing or incomplete, start the `grader` once more with the same task message, and never write grades yourself.
+3. Write a learning record in `learning-records/` when the grades are evidence, real understanding of something non-trivial or a misconception to work on, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md` and as `FORMATS.md` shows.
+4. Update `NOTES.md` with what the learner knows and does not yet know, and add a term to `GLOSSARY.md` when the learner used it correctly (`.claude/skills/teach/references/GLOSSARY-FORMAT.md`).
+5. Finish in the chat with the summary and the one next step.
