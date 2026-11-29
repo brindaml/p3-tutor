@@ -1,0 +1,80 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Imagine Lisa Vanderpump adds AI helpers to SUR, her West Hollywood restaurant: workflow or agent?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Imagine Lisa Vanderpump adds AI helpers to SUR, her West Hollywood restaurant. For every dinner reservation, one helper looks up the record with a booking tool, has a language model write a confirmation, then sends it. These same three steps are written into its code. Is this helper a workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, since a language model writes every message"},
+        {"id": "b", "text": "A workflow, since every booking follows one preset route"},
+        {"id": "c", "text": "An agent, since the system uses a booking tool"},
+        {"id": "d", "text": "A workflow, since it sends just one confirmation each"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "At SUR, a language model labels each staff message as a schedule question, a uniform request or a complaint, and code runs that label's set steps. For complaints, code has the model draft a reply, then has a second model call check its tone. Code requests a new draft until one passes, up to three drafts; if all three fail, it passes the case to a manager. Is this helper a workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "Agent, since the model's label affects which steps run"},
+        {"id": "b", "text": "Agent, since drafts repeat until the tone check passes"},
+        {"id": "c", "text": "Workflow, since code defines every path and repeat beforehand"},
+        {"id": "d", "text": "Workflow, since only one label's steps run each time"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A SUR guest says their birthday table vanished from the books. A helper's language model picks which record to check next based on what it has found, and decides when to give its answer. Code runs each requested check and forces a stop after 10 model calls. Is this helper a workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "Agent, since the model picks checks and when to finish"},
+        {"id": "b", "text": "Workflow, since code is what actually runs each requested check"},
+        {"id": "c", "text": "Workflow, since code forces a stop after ten model calls"},
+        {"id": "d", "text": "Agent, since it can look through several different SUR records"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Lisa's team can build an agent for only one SUR job. Which job gains the most from letting a model choose each next step while the job is underway?",
+      "options": [
+        {"id": "a", "text": "Building each night's tip report using twelve fixed calculations"},
+        {"id": "b", "text": "Texting 300 event guests their assigned tables and times"},
+        {"id": "c", "text": "Processing costly VIP deposits that always need identical checks"},
+        {"id": "d", "text": "Tracing a double booking that has no known cause"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "SUR gets 40 shift-swap requests a week, and every swap needs the same three checks in the same order. In Design A, code runs the checks, then calls the model once to write the reply. In Design B, each model call does one thing: it requests one check or writes the reply. Across separate calls, the model requests all three checks, then writes the reply. There are no retries, and the model budget is tight. Which design should SUR build, and why?",
+      "options": [
+        {"id": "a", "text": "A: its fixed order is testable, saving 80 calls weekly"},
+        {"id": "b", "text": "A: its fixed order is testable, saving 120 calls weekly"},
+        {"id": "c", "text": "B: its flexible order is safer, despite 120 extra calls"},
+        {"id": "d", "text": "B: its flexible order is safer, despite 80 extra calls"},
+        {"id": "e", "text": "Either: one call can run all checks, so costs match"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "SUR's private-party agent can check deposits and send confirmations. Its prompt says to check the deposit first, yet it once confirmed an unpaid party. Lisa says a confirmation must never go out for an unpaid party. The deposit records are accurate, and the agent cannot edit them. Which change guarantees Lisa's rule?",
+      "options": [
+        {"id": "a", "text": "Add a second model call to review each deposit"},
+        {"id": "b", "text": "Have code require a deposit lookup before each confirmation"},
+        {"id": "c", "text": "Have code block each confirmation unless records show paid"},
+        {"id": "d", "text": "Add prompt examples where the agent refuses unpaid parties"}
+      ]
+    }
+  ]
+}

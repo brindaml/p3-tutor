@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one task, the first model call has 3,000 input tokens. Each later call resends everything in the previous call's input, plus 2,000 new tokens of history. Nothing is trimmed. How many input tokens are processed in total across the first four calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student asks your assistant to always answer in Spanish. On Thursday, in a new session, it answers in English. The program stores nothing between sessions and adds nothing from Monday to Thursday's input. What explains this?",
+      "options": [
+        {"id": "a", "text": "The model's own memory of Monday faded over three days"},
+        {"id": "b", "text": "Monday's request never reached the model's input on Thursday"},
+        {"id": "c", "text": "The context window was too small to remember Monday's request"},
+        {"id": "d", "text": "The model remembered Monday's request but chose to ignore it"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate says, \"All our machine manuals fit in the model's context window, so we should send all of them with every question.\" In one sentence, give one reason to send only the relevant pages instead."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant searches all the manuals and gets back a chunk that reads only \"Replace it every 40 hours.\" The chunk came from the 3D printer manual, but the assistant applies it to a laser cutter part. Which change best targets the cause?",
+      "options": [
+        {"id": "a", "text": "Return many more chunks for every question that students ask"},
+        {"id": "b", "text": "Switch to a model that has a much larger context window"},
+        {"id": "c", "text": "Label each chunk with its machine and part before indexing"},
+        {"id": "d", "text": "Save each returned chunk into the student's long-term memory notes"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Last week your program saved a note outside the model: \"This student prefers short answers.\" In one sentence, what must the program do for that note to affect the model's answer in a new session today?"
+    }
+  ]
+}

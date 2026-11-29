@@ -1,0 +1,166 @@
+{
+  "duration_api_ms": 1317426,
+  "stop_reason": "end_turn",
+  "session_id": "b36753b7-0de8-4fbd-90fb-acb715e8841e",
+  "total_cost_usd": 3.9254888400000003,
+  "usage": {
+    "input_tokens": 48,
+    "cache_creation_input_tokens": 244133,
+    "cache_read_input_tokens": 3122797,
+    "output_tokens": 96684,
+    "output_tokens_details": {
+      "thinking_tokens": 9006
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 244133,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 737,
+        "cache_read_input_tokens": 254816,
+        "cache_creation_input_tokens": 322,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 322
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 86,
+      "outputTokens": 184866,
+      "cacheReadInputTokens": 3613099,
+      "cacheCreationInputTokens": 500357,
+      "webSearchRequests": 0,
+      "costUSD": 3.827233900000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 43692,
+      "cacheCreationEphemeral5mInputTokens": 256224,
+      "cacheCreationEphemeral1hInputTokens": 244133,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 173024,
+      "outputTokens": 30322,
+      "cacheReadInputTokens": 17329,
+      "cacheCreationInputTokens": 44946,
+      "webSearchRequests": 6,
+      "costUSD": 0.09825494000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 16887,
+      "cacheCreationEphemeral5mInputTokens": 44946,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_011JrF9bzhRyUfkSfB2s53Jx",
+      "tool_input": {
+        "command": "cd /private/var/folders/05/3_w91ql165q60sf86bxd3y0c0000gn/T/p3-7ytmnt9x; mkdir -p lessons; cp drafts/0001-context-and-memory.html lessons/0001-context-and-memory.html; cmp drafts/0001-context-and-memory.html lessons/0001-context-and-memory.html && echo identical\npython3 -I - lessons/0001-context-and-memory.html <<'E'\nimport re,sys\nfrom html.parser import HTMLParser\ns=open(sys.argv[1]).read()\nt=re.sub(r'(?s)<(script|style)\\b.*?</\\1>|<!--.*?-->',' ',s)\nprint(len(re.sub(r'<[^>]+>',' ',t).split()))\nclass P(HTMLParser): pass\nimport xml.etree.ElementTree as E\nfor v in re.findall(r'(?s)<svg.*?</svg>',s): E.fromstring(v)\nprint('svg ok', s.count('data-check>'))\nE",
+        "description": "Copy final draft to lessons and check length and figures"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 7,
+    "requested": {
+      "background": 0,
+      "foreground": 7,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 7,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3,
+      "lesson-planner": 1,
+      "visual-designer": 1,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 102,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, your 30-minute lesson is ready: `lessons/0001-context-and-memory.html`.\n\nIt uses a made-up *Vanderpump Rules*-style reunion and has six diagrams, plus practice questions with instant feedback. It covers:\n- **Context window:** what takes up space, including room for the reply.\n- **Between steps:** your program keeps the history and resends it, which affects cost.\n- **Crowded context:** clearing old results versus summarizing, and what each can lose.\n- **Between sessions:** saved notes, and which facts to check against official records.\n- **Retrieval:** finding the right manual page, and why each piece of text needs a label.\n\nBy the end, you should be able to decide what your assistant uses now, saves for later or looks up when needed. The token counts, prices and budgets in the exercises are invented.\n\nI also made a one-page cheat sheet, `cheatsheets/context-and-memory.html`. **Quiz 0002** (five questions) is ready when you are. Ask me about anything in the lesson that's unclear.\n\n**Before you rely on it:**\n- **Reviews:** it went through two review rounds, which is the limit. I made more fixes after the second, including a correction to the cost example, and nobody has reviewed those edits.\n- **Weak spot:** both reviews said the 40-card table doesn't feel enough like real reality TV. I didn't rebuild that example. Some dense stretches and repetition also remain.\n- **Length and layout:** I haven't measured the length, because the command with the word count needed approval and didn't run. A reviewer's estimate before the last edits was 4,700–5,000 words, about 31–33 minutes, not counting time on the exercises. I also haven't previewed the diagrams, so check that they're readable, especially on your phone.\n- **Quiz check:** quiz 0002 didn't get a separate review.\n\n**Quiz 0001:** both of your attempts are still ungraded. The lesson covers some of the same ideas, including memory and what happens to tool results. If you retake that quiz after reading, the score will partly reflect the lesson. I can grade your two earlier attempts, which you submitted before this lesson was written.\n\nDid the reunion example help the ideas click, or did the card counting get in the way?",
+  "ttft_ms": 2036,
+  "type": "result",
+  "duration_ms": 1245032,
+  "uuid": "b0157bdb-6d2d-4d94-8a4c-04b3ece93ef4",
+  "ttft_stream_ms": 790,
+  "time_to_request_ms": 108,
+  "first_content_frame_ms": 791,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 86,
+      "outputTokens": 184866,
+      "cacheReadInputTokens": 3613099,
+      "cacheCreationInputTokens": 500357,
+      "webSearchRequests": 0,
+      "costUSD": 3.827233900000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 43692,
+      "cacheCreationEphemeral5mInputTokens": 256224,
+      "cacheCreationEphemeral1hInputTokens": 244133,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 173024,
+      "outputTokens": 30322,
+      "cacheReadInputTokens": 17329,
+      "cacheCreationInputTokens": 44946,
+      "webSearchRequests": 6,
+      "costUSD": 0.09825494000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 16887,
+      "cacheCreationEphemeral5mInputTokens": 44946,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:13.303Z"
+}

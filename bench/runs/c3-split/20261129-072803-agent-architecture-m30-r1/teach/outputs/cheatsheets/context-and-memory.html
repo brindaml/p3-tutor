@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+  body { max-width:40rem; margin:0 auto; padding:2rem 1rem; background:var(--bg); color:var(--text); font-family:Charter,Georgia,serif; line-height:1.5; }
+  h1,h2 { line-height:1.25; } h2 { color:var(--accent); font-size:1.15rem; }
+  table { width:100%; border-collapse:collapse; } th,td { text-align:left; vertical-align:top; padding:.4rem; border-bottom:1px solid var(--rule); }
+  a { color:var(--accent); }
+  @media print { :root { --bg:#fff; --text:#000; --accent:#000; } body { font-size:10.5pt; padding:0; } }
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<h2>Three places</h2>
+<table>
+  <tr><th>Place</th><th>Put here</th></tr>
+  <tr><td>In context now</td><td>What this call needs</td></tr>
+  <tr><td>Saved for later</td><td>Stable, useful facts: dated, sourced, per user</td></tr>
+  <tr><td>Looked up when needed</td><td>Manual pages; official records such as training and bookings</td></tr>
+</table>
+<h2>What takes up the window</h2>
+<p>System prompt, tool definitions, messages and history, tool results and documents, and the reply.</p>
+<h2>Counting</h2>
+<p>Fit check: all input plus room for the answer. Input cost: add up the input of every call, since resent history counts each time. Output is billed separately.</p>
+<h2>Crowded context</h2>
+<table>
+  <tr><th>Move</th><th>Watch out for</th></tr>
+  <tr><td>Clear old tool results, keep pointers</td><td>Source must still be fetchable</td></tr>
+  <tr><td>Compact (a model summarizes)</td><td>Costs a call; details can be lost</td></tr>
+  <tr><td>Write a note first</td><td>Load it back when needed</td></tr>
+</table>
+<h2>Retrieval steps</h2>
+<ol>
+  <li>Split documents into chunks, each labeled with its source (machine, section).</li>
+  <li>Make them searchable.</li>
+  <li>Search: keywords for exact terms, embeddings for meaning; filter by machine.</li>
+  <li>Add the best few to context. Say so when no answer is found.</li>
+</ol>
+<p><a href="../lessons/0001-context-and-memory.html">Full lesson</a></p>
+</body>
+</html>

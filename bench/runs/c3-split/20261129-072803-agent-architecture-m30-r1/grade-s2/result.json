@@ -1,0 +1,122 @@
+{
+  "duration_api_ms": 198971,
+  "stop_reason": "end_turn",
+  "session_id": "164c4748-c354-463e-8630-180c270be9e9",
+  "total_cost_usd": 0.6380814000000001,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 52047,
+    "cache_read_input_tokens": 340419,
+    "output_tokens": 16898,
+    "output_tokens_details": {
+      "thinking_tokens": 1728
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 52047,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 591,
+        "cache_read_input_tokens": 57878,
+        "cache_creation_input_tokens": 5174,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5174
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 29492,
+      "cacheReadInputTokens": 406709,
+      "cacheCreationInputTokens": 89744,
+      "webSearchRequests": 0,
+      "costUSD": 0.6380814000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7382,
+      "cacheCreationEphemeral5mInputTokens": 37697,
+      "cacheCreationEphemeral1hInputTokens": 52047,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 39,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded `s2`: **q1, q2 and q5 are correct, q4 and q6 are partial, and q3 is wrong.** The grades, with feedback on each answer, are in `grades/0001-s2.json`.\n\n**What you have down:** you know the loop is what makes something an agent (q1). You also know that tool results go back to the model so it can choose its next step (q5). Your count of 4 model calls on q4 is right.\n\n**Two quick fixes:**\n- **q3:** this one was wrong. An agent that keeps repeating itself needs a step limit that stops it and reports what happened.\n- **q6:** the model picks a tool using its description as well as its name.\n\n**Work on next: who does what.** The model only *asks* for a tool, and your program *runs* it. You got this right on q2, but your q4 explanation said the model runs the tools itself.\n\n**Next step:** redraw the q4 run (the 3 pm and training question). Put each action in the Model or Program column, and show every result going back to the model. Here's your first row:\n\n| Model | Program |\n|---|---|\n| requests `check_calendar` → | runs it, sends the result back |\n\n**Review and records:** the draft went through two reviews, with 12 findings and then 8, and I made changes for all of them. The edits after the second review weren't reviewed again, and no verdict changed in either round. I also added learning record 0003, updated `NOTES.md` and started `GLOSSARY.md` with \"Agent\" and \"Agent loop\". The review details are in `review-records/0001-s2-grade.md`. I didn't grade your first attempt, `s1`.\n\nSend me your two-column version when it's ready and I'll check it. Would you also like me to grade `s1`, so you can compare your two attempts?",
+  "ttft_ms": 1011,
+  "type": "result",
+  "duration_ms": 199565,
+  "uuid": "8191ba76-2c7d-410d-aea5-b92f856df1db",
+  "ttft_stream_ms": 762,
+  "time_to_request_ms": 115,
+  "first_content_frame_ms": 762,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 29492,
+      "cacheReadInputTokens": 406709,
+      "cacheCreationInputTokens": 89744,
+      "webSearchRequests": 0,
+      "costUSD": 0.6380814000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7382,
+      "cacheCreationEphemeral5mInputTokens": 37697,
+      "cacheCreationEphemeral1hInputTokens": 52047,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:13.303Z"
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: you picked the loop, where the model picks actions, they get run and the results come back. Think of a hockey coach who calls a play, the players carry it out, and the coach sees what happened before making the next call. In an agent, the model makes the call and the program carries it out.\n\nMODEL picks action → PROGRAM runs it → result goes back to MODEL → (repeat until done)\n\n'A longer, more detailed prompt' is wrong because better instructions can improve a call but don't create a loop.\n'Automatic memory of every earlier conversation' is wrong because memory isn't automatic, and it isn't what defines an agent.\n'A larger model whose context window can hold a whole textbook' is wrong because it lets one call take in more text, but it still isn't a loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. You picked 'The calendar entries, which it read by opening the booking system on its own'. That treats the model as the thing that runs the tool, but a model only takes in text and puts out text, so it can't open anything by itself. It's tempting because chat apps can make the lookup and the reply look like one move.\n\nThe answer is 'A request naming check_calendar', with the machine and date. Picture a SUR table: your server puts in a drink order, and the bar makes it. Here the model writes the order and the program is the bar:\n\nmodel: \"run check_calendar(laser cutter, tomorrow)\"\n  → program runs it\n  → entries go back to the model\n\n'Nothing yet; the program notices...' is wrong because the model decides to call the tool, and it says so in its output.\n'The Python code inside check_calendar' is wrong because the model doesn't output or run the tool's code; the code already lives with the program, which runs it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a step limit stops the loop and reports what happened, so a person can step in. It's like a login lockout: at a preset number of failed tries, it stops, however determined the person typing is.\n\ntry → fail → try → fail → limit reached → stop and report\n\n'A model with a larger context window' is wrong because all 40 steps are already in context, so room isn't the problem.\n'No change; left to run longer' is wrong because repeating the same edit against the same failure gives no reason to expect a fix, while every extra step costs more of your budget.\n'A longer system prompt that tells the model to try much harder' is wrong because an instruction doesn't force the loop to stop."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong: it's 4 model calls, not 1. You had the 3 tools and the final answer in the picture. The broken part is 'it runs the 3 tools itself'. The program runs them. Each time the model asks for a tool, that call ends, and the model must be called again to see the result.\n\ncall 1: question → asks for check_calendar → program runs it\ncall 2: gets that result → asks for search_manuals → program runs it\ncall 3: gets that result → asks for check_training_record → program runs it\ncall 4: gets that result → writes the final answer\n\nIt's tempting to think the model runs the tools itself because, in a chat window, one question goes in and one answer comes out, so the tool runs look like part of a single call.\n\nFor your budget: one student question can mean several model calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "This part is right: 'it sends it back to the model.'\n\nWhat's missing is the why, which the question asked for. Without it, your answer doesn't show what the model does with the result. The program puts the result into the model's next input and calls the model again, so the model can choose its next step or write the final answer.\n\ntool result → model's next input → next tool request OR final answer\n\nTwo common wrong turns: thinking the model already has the result because it asked for it (asking only produces a request), or thinking the program just shows it to the user (then the model couldn't act on it). Both can seem true when a chat app makes everything look like one step."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right, and it's good reasoning: the model gets a list of tools, each with a name and a description, and picks the one that fits the request. (The model is usually given each tool's parameters too.)\n\nYour second sentence is wrong. The model does not remember on its own which tool it picked in earlier sessions. It has what it learned in training plus the text it is given now. For past choices to show up, software has to save them and put them into its input.\n\nearlier choice → saved by software → added to current input → model sees it\n(skip either middle step → the model doesn't see it)\n\nThink of a Minecraft sign: it can tell you what happened at your base only if someone wrote it down and you read it later. It's tempting to believe the model remembers by itself because some chat apps seem to remember you.\n\nA different mistake, which you didn't make: thinking the model reads or runs a tool's code to choose it. That can seem necessary for knowing what a tool does, but the model goes by the descriptions, and the program runs the tool."
+    }
+  ],
+  "summary": "You've got the shape of the agent loop: you know what makes an agent, why a step limit helps, and that tool descriptions drive tool choice. The one thing to work on next is who does what: the model only writes output (such as a tool request or a final answer), and the program runs the tools. That's what went wrong on both q2 and q4. (Smaller notes on memory and answering the 'why' are in q6 and q5.)\n\nNext step: draw the loop for 'Is the laser cutter free on Friday?' as two columns, MODEL and PROGRAM. Put each action in one column, and number every model call."
+}

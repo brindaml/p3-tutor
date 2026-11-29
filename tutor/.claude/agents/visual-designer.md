@@ -12,9 +12,10 @@ A figure that only puts the section's words in boxes with arrows between them ad
 
 ## What to read
 
-The task message names the draft's path and the objective.
+The task message names the draft's path, the plan's path and the objective.
 Read, from the workspace root:
 
+- the plan, above all each section's figure brief: what the learner has to picture, the kind of figure, the names and numbers to use and the one thing to mark; follow each brief, and depart from one only when the draft's text makes it wrong, saying so in your report;
 - the draft lesson, all of it, so you know what each section teaches and what its running example is;
 - `PREFERENCES.md`, for the examples the learner relates to and how much they want visuals;
 - `.claude/skills/teach/references/LESSONS.md`, its "Figures and visualizations" and "Design" parts;

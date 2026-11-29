@@ -1,0 +1,42 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 24000,
+      "tolerance": 0,
+      "rationale": "The four inputs are 3,000, 5,000, 7,000 and 9,000, which total 24,000. An answer of 9,000 counts only the last input; 12,000 counts the first input four times and ignores the growing history."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Something carries into a new session only if it is saved and supplied again; here neither happens. Options a and d assume the model keeps its own memory of earlier sessions. Option c treats the window as storage across sessions.",
+      "distractors": {"a": "M3", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "Sending everything costs more input tokens on every call.",
+      "accepted": [
+        "It costs more.",
+        "Extra irrelevant text can make the model less accurate at recalling the information it needs.",
+        "It uses more of the context window, leaving less room for history and the answer."
+      ],
+      "rationale": "Any one sound reason earns full credit: higher input cost on each call, worse recall as context grows (context rot, distraction), or less room left for history, results and the answer. Slower processing of a larger input is also acceptable. Saying the manuals will not fit contradicts the stem and is wrong."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "The chunk lost the context saying which machine and part it is about; adding that before indexing lets both search and the model tell. More chunks or a larger window do not supply the missing label, and saving chunks as student memory does not either."
+    },
+    {
+      "id": "q5",
+      "answer": "Load the note into the model's context (include it in the input of the model call).",
+      "accepted": [
+        "Load it into the context.",
+        "Add it to the model's input.",
+        "Retrieve the note and include it in the prompt."
+      ],
+      "rationale": "Full credit requires that the program puts the note's content into the input of a call in the new session. Only finding or reading the note in program code, without sending it to the model, is partial. Saying the model will remember it by itself is wrong and shows M3."
+    }
+  ]
+}

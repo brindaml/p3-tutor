@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The code owns the control flow by fixing the route in advance, and the model only fills in one step. Picking a or c suggests that using a model or tool makes an agent, while d names the right class but the number of messages does not decide it."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The model's label and tone check feed decisions, but code has defined every branch, the repeat and its exit, so this is a workflow. Picking a or b mistakes branching or looping for an agent, while d reaches the right class because one branch runs, which does not show who owns the flow."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The model chooses each next check and when to answer, so it directs the control flow even though code runs the checks and caps the calls. Picking b or c confuses running or limiting actions with choosing them, while d names the right class but several records alone would not make an agent."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "With an unknown cause, what to do next depends on what turns up, whereas the other jobs have steps that can be fixed in advance. Picking a, b or c suggests that step count, volume or stakes alone calls for an agent."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "A fixed path suits a predictable, testable workflow that makes 1 call per swap against B's 4, saving 3 x 40 = 120 a week (80 leaves out B's reply call). Picking c or d assumes flexibility makes a fixed job safer, and e assumes one model call can itself run all the checks.",
+      "distractors": {"e": "M4"}
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "Code that blocks unless the records show paid enforces the rule whatever the model does, while requiring only a lookup (b) would let an unpaid result through. A model's review (a) or prompt examples (d) may reduce mistakes but still rely on a model behaving."
+    }
+  ]
+}

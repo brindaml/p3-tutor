@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop is what makes an agent.\n\nmodel requests action → your program runs it → result goes back to model → model picks again or finishes\n\n• 'Longer, more detailed prompt': only changes what the model reads. A detailed rulebook with no loop still gets you one reply.\n• 'Automatic memory of every earlier conversation': memory isn't automatic and doesn't define an agent. A chatbot handed old chats still might never act.\n• 'Larger model' holding a whole textbook: it reads more per call, but one call has nothing run and nothing coming back."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model outputs a request naming check_calendar with its arguments, and the program does the running.\n\nmodel: 'run check_calendar(laser cutter, tomorrow)' → program: runs it\n\n• 'Calendar entries it read by opening the booking system': the model only produces text and can't open anything.\n• 'Nothing yet; the program notices it's about bookings': the model chooses the tool; the program acts on that request.\n• 'The Python code inside check_calendar': the model doesn't need the code and can't run it. The code stays with the program."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "This one's wrong. 'No change; it will eventually fix the bug' assumes more steps mean progress. That's tempting because persistence often pays off, but after 40 steps of the same edit and same failing test, nothing suggests step 41 will differ, and each step costs another model call from your small budget.\n\nThe answer is a step limit that stops the loop and reports what happened so a person can step in. Think of NHL regular-season overtime: after five minutes with no goal, it's cut off and the game moves to a shootout, however close anyone seemed. Your step limit also ends the loop and hands off, here with a report to a person.\n\nedit → same failing test → edit → ... → step limit → STOP + report\n\n• 'Larger context window': all 40 steps are already in context, so the model isn't missing them.\n• 'Longer system prompt: try much harder': adds no new information about the bug and can't force the loop to end. Your program has to enforce that."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Right: 4 calls, one tool per call in the correct order, and the 4th writes the answer.\n\nWrong: 'The model can only run one tool itself.' It runs none. Each time, it only requests one (what you picked on q2), and your program runs it. Picture SUR: the model is the server putting in an order, and your program is the kitchen that makes it.\n\nCall 1: asks for check_calendar → program runs it → result goes to model\nCall 2: asks for search_manuals → program runs it → result goes to model\nCall 3: asks for check_training_record → program runs it → result goes to model\nCall 4: model writes the answer\n\n'The model runs it' is tempting because from outside, 'the assistant checked the calendar' looks like one actor. The same picture can lead to the typical wrong count of 1: one call doing all three itself."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and you gave both halves: what happens (the result goes back in as input and the model takes another turn) and why (so it can figure out what to do next). Your group chat comparison works well.\n\ntool result → program adds it to model's input → model called again → another request OR final answer\n\nThe link to remember: your program is what posts that 'reply'. A tempting mistake is thinking the model already has the result because it asked for the tool, but asking isn't seeing. It gets the result only when the program puts it in its input."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right: the model does read the name, and check_calendar does signal a calendar.\n\nMissing: the program also gives the model each tool's description: what it does, along with its parameters (leaving those out wouldn't have cost you). The model picks the tool that fits the request. A name alone is incomplete because it can be ambiguous or misleading about what the tool does.\n\nrequest → compare with each tool's name + description + parameters → pick one\n\nThe name feels like enough because check_calendar sounds clear. But 'calendar' could mean machine bookings or training sessions. 'Returns booked time slots for a machine on a date; takes machine and date' removes the guesswork.\n\nThe model also doesn't read or run the tool's code. That can seem necessary for knowing what a tool does, but the description tells the model, and your program runs the code."
+    }
+  ],
+  "summary": "You've got these down: what makes an agent (q1), that results go back in so the model can take its next step (q5), and the call count on q4.\n\nTwo quick fixes: q3 was wrong, because an agent stuck repeating itself needs a step limit that stops it and reports back. On q6, the model goes by each tool's description as well as its name.\n\nThe one thing to work on next is who does what: the model only asks, and your program runs the tools. You picked that correctly on q2, but it didn't hold in your q4 explanation.\n\nNext step: redraw the q4 run (3 pm and training question). Put every action in a column, and show each result going back to the model. Here's your first row:\n\nModel | Program\nrequests check_calendar → | runs it, sends result back"
+}

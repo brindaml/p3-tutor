@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 16644,
+  "stop_reason": "end_turn",
+  "session_id": "709eb714-995a-459b-af45-4f0266361f60",
+  "total_cost_usd": 0.133562,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 24856,
+    "cache_read_input_tokens": 124580,
+    "output_tokens": 2166,
+    "output_tokens_details": {
+      "thinking_tokens": 625
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24856,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 394,
+        "cache_read_input_tokens": 35387,
+        "cache_creation_input_tokens": 474,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 474
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2166,
+      "cacheReadInputTokens": 124580,
+      "cacheCreationInputTokens": 24856,
+      "webSearchRequests": 0,
+      "costUSD": 0.133562,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 625,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24856,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "More agents **don't** always give better results, so don't pick five or ten. Start with **one**.\n\nIt's tempting to think a team of specialists beats one generalist. But picture news at SUR on *Vanderpump Rules* passing from castmate to castmate: each retelling can drop or twist details. Agent handoffs can lose context too, like a student's training status. (Unlike the cast, agents don't need a grudge to garble things.) Extra agents can also add model calls, which costs your small budget, and give you more places to debug.\n\n```\nStart:       student → [one agent] → manuals, calendar, booking\n\nSplit:       student → [agent] → [agent] → [agent] → answer\n                             ↑         ↑\n                       handoffs: cost + lost details\n```\n*(The split shows one possible chain, not the only design.)*\n\nSplitting can pay off when there's a specific reason: independent jobs that can run in parallel, or one agent getting confused by too many instructions, tools or material. Even then, test it against the one-agent version on the same requests, comparing correctness and cost. That gives you a solid argument for your design review.\n\n**Your turn:** what result from testing your one-agent version would convince you to split it, and why would splitting fix it?",
+  "ttft_ms": 763,
+  "type": "result",
+  "duration_ms": 16836,
+  "uuid": "409d7a49-58af-49dd-afe6-2aca94fc76ff",
+  "ttft_stream_ms": 564,
+  "time_to_request_ms": 97,
+  "first_content_frame_ms": 564,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2166,
+      "cacheReadInputTokens": 124580,
+      "cacheCreationInputTokens": 24856,
+      "webSearchRequests": 0,
+      "costUSD": 0.133562,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 625,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24856,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:13.303Z"
+}

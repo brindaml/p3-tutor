@@ -115,11 +115,13 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
    When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes, declare it in `p3-minutes`, and say in your message that the learner can ask for a shorter or longer lesson.
 2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
    Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
-3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
-4. **Draft the lesson** to `drafts/NNNN-<slug>.html`, never to `lessons/`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
-   `NNNN` is the number the lesson will take in `lessons/`.
-5. **Figures:** start the `visual-designer` subagent with the Agent tool, with a task message that names only the draft's path and the objective and its id.
-   Wait for its report before you go on: it redesigns the draft's figures in place and changes nothing else.
+3. **Plan to the minutes:** start the `lesson-planner` subagent with the Agent tool, with a task message that names only the objective and its id, the requested minutes, the lesson's number `NNNN` (the number it will take in `lessons/`) and the sources you chose; do not plan the lesson yourself.
+   Wait for its report before you go on: it writes `drafts/NNNN-plan.md`, with the sections, a word budget for each, the running example and a figure brief for every section.
+   Keep its report for the record in step 7.
+4. **Draft the lesson** from `drafts/NNNN-plan.md` to `drafts/NNNN-<slug>.html`, never to `lessons/`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
+   Follow the plan's sections, budgets and running example; write each section to its budget, and give each section a first figure that follows its figure brief.
+5. **Figures:** start the `visual-designer` subagent with the Agent tool, with a task message that names only the draft's path, the plan's path `drafts/NNNN-plan.md`, and the objective and its id.
+   Wait for its report before you go on: it redesigns the draft's figures in place, following the plan's figure briefs, and changes nothing else.
    Keep its report for the record in step 7.
 6. **Review and revise, at most two passes.**
    Start the `lesson-reviewer` subagent with the Agent tool, with a task message that names only the draft's path, the objective and its id, and the requested minutes; do not pass it your reasoning or your plan.
@@ -129,7 +131,7 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
    Never start a third review: two reviews is the cap, and a report with `0 findings` ends the loop early.
    Revise with the Edit tool on the draft, never with the shell.
 7. **Write the lesson once** to `lessons/NNNN-<slug>.html`, the final draft as it stands, with the Write tool; the draft stays in `drafts/`.
-   Then write `review-records/NNNN-teach.md`: the visual designer's report on its figures, how many passes ran, each pass's findings in a line each, by section (A to D), and what you changed for each or why you left it.
+   Then write `review-records/NNNN-teach.md`: the planner's report, the visual designer's report on its figures, how many passes ran, each pass's findings in a line each, by section (A to D), and what you changed for each or why you left it.
 8. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
 9. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
 10. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.

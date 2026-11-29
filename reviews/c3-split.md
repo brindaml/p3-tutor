@@ -25,17 +25,17 @@ i want to make one for the visual design to make the figures more valuable so th
 
 ### Round 2
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261129-070038-agent-architecture-m30-r1, teach only
 
 **My thoughts:**
 
-TODO
+the images are better, the color variation from the background could be a little stronger. i think the plannar is the best subagents to add next to ensure that the images are slightly more useful.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/lesson-planner.md, tutor/.claude/skills/teach/SKILL.md, tutor/.claude/agents/visual-designer.md
+- Why: A lesson-planner subagent now plans the lesson before drafting, with a word budget, the running example and a figure brief for every section (what to picture, the kind of figure, the names and numbers, the one thing to mark), and the teach skill drafts from the plan and hands it to the visual designer, so the figures are planned around what each section needs the learner to see.
 
 ## Major review
 

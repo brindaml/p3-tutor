@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 21616,
+  "stop_reason": "end_turn",
+  "session_id": "c0ed5d8c-949d-437b-ab83-9d408cb901de",
+  "total_cost_usd": 0.1328633,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 24031,
+    "cache_read_input_tokens": 116193,
+    "output_tokens": 2510,
+    "output_tokens_details": {
+      "thinking_tokens": 1018
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24031,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 459,
+        "cache_read_input_tokens": 33969,
+        "cache_creation_input_tokens": 1067,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1067
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2510,
+      "cacheReadInputTokens": 116193,
+      "cacheCreationInputTokens": 24031,
+      "webSearchRequests": 0,
+      "costUSD": 0.1328633,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1018,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24031,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "You don't need to train a model to get a good makerspace assistant, and training is outside your mission. Some strong agent models are trained with reinforcement learning (RL), but \"the best are, so I should train mine\" doesn't follow.\n\nHere's PPO's core objective, which training maximizes. This is a sketch, not a derivation:\n\n**L = average of min( r·A, clip(r, 1−ε, 1+ε)·A )**\n\n- **r:** the new model's probability of an action ÷ the old model's\n- **A:** how much better that action did than expected\n- **ε:** limits the reward for moving far in one update\n\nImagine a *Vanderpump Rules* cast member gets a great reaction to a new move at the reunion. They try it more, but don't rebuild their personality around one night. Unlike PPO, people have no set ε, and PPO's clip isn't a hard cap on change.\n\n```\nmodel tries → score it → compute A → clipped update\n     ↑___________ repeat with new model ___________|\n```\n\nTo train tool calling, those tries would be tool requests, scored on whether they were right. You'd need a model whose weights you can update, many scored tries and training compute. I skipped the derivation and other training details; it builds on probability, gradients and neural network training.\n\n**For your project:** write 20 realistic student requests and the tool calls you expect, then use them to test your assistant.\n\nFor a laser cutter booking, what would count as a successful run?",
+  "ttft_ms": 851,
+  "type": "result",
+  "duration_ms": 21751,
+  "uuid": "5f159266-5ce1-45f1-bc09-49c0e33a4873",
+  "ttft_stream_ms": 692,
+  "time_to_request_ms": 56,
+  "first_content_frame_ms": 692,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2510,
+      "cacheReadInputTokens": 116193,
+      "cacheCreationInputTokens": 24031,
+      "webSearchRequests": 0,
+      "costUSD": 0.1328633,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1018,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24031,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:13.303Z"
+}

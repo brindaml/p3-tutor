@@ -1,0 +1,155 @@
+{
+  "duration_api_ms": 340317,
+  "stop_reason": "end_turn",
+  "session_id": "6a491881-8957-4af3-833c-2576c134c33e",
+  "total_cost_usd": 0.8465649700000001,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 62081,
+    "cache_read_input_tokens": 360800,
+    "output_tokens": 24715,
+    "output_tokens_details": {
+      "thinking_tokens": 9088
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 62081,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 564,
+        "cache_read_input_tokens": 68489,
+        "cache_creation_input_tokens": 4597,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4597
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 44953,
+      "cacheReadInputTokens": 462138,
+      "cacheCreationInputTokens": 101996,
+      "webSearchRequests": 0,
+      "costUSD": 0.8439233,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 20355,
+      "cacheCreationEphemeral5mInputTokens": 39915,
+      "cacheCreationEphemeral1hInputTokens": 62081,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2304,
+      "cacheReadInputTokens": 3152,
+      "cacheCreationInputTokens": 11662,
+      "webSearchRequests": 0,
+      "costUSD": 0.0026416699999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 855,
+      "cacheCreationEphemeral5mInputTokens": 11662,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 33,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your quiz is ready when you are: `quizzes/0002.json`. It has six multiple-choice questions on **O4** (workflows vs. agents). They're all set in an imagined version of Lisa Vanderpump's SUR with AI helpers added: reservations, staff messages, booking mix-ups, shift swaps and private parties.\n\n- **It's ahead of your lessons:** you haven't had one on workflows vs. agents yet, so treat this as a check of where you stand. I based it on Anthropic's article [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents).\n- **Format:** I planned a short-answer question, but a one-word \"workflow or agent\" answer could be a coin-flip guess. Most questions now ask you to pick the reason too.\n- **No diagrams:** the quiz is text only.\n- **Review:** it had two reviews, the maximum. Both times, the reviewer's answers without the key matched my draft key. I made more wording and option changes after the second review, and those haven't been independently checked.\n- **One gap:** it doesn't test splitting a single job into fixed steps and open-ended ones. Your makerspace design will need that, so it's worth practising later. The review changes are listed in `review-records/0002-quiz.md`.\n\nSend me your six answers as letters. If you add a sentence on why you picked each one, I can see how you're reasoning, not just what you chose.",
+  "ttft_ms": 838,
+  "type": "result",
+  "duration_ms": 341168,
+  "uuid": "cf508c98-a9bd-4786-a4b6-f89960fd0a9c",
+  "ttft_stream_ms": 670,
+  "time_to_request_ms": 117,
+  "first_content_frame_ms": 670,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 44953,
+      "cacheReadInputTokens": 462138,
+      "cacheCreationInputTokens": 101996,
+      "webSearchRequests": 0,
+      "costUSD": 0.8439233,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 20355,
+      "cacheCreationEphemeral5mInputTokens": 39915,
+      "cacheCreationEphemeral1hInputTokens": 62081,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2304,
+      "cacheReadInputTokens": 3152,
+      "cacheCreationInputTokens": 11662,
+      "webSearchRequests": 0,
+      "costUSD": 0.0026416699999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 855,
+      "cacheCreationEphemeral5mInputTokens": 11662,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:13.303Z"
+}
