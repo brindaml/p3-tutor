@@ -54,7 +54,7 @@ the quiz reviewer was good, for the grade reviewer you want to reward partial un
 
 ## Major review
 
-**Run:** bench/runs/c2-review/TODO
+**Run:**  bench/runs/c2-review/20261129-022855-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -64,84 +64,84 @@ TODO
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
-TODO
+the facts are all really straight
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5
 
-TODO
+examples are helpful
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+fully understoof purpose
 
 #### Overall quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+feel like i learned a lot
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4
 
-TODO
+could be a little more complex
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5
 
-TODO
+fully covered lesson
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 5
 
-TODO
+none
 
 #### Writing quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+good and straight forward
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+aligned well
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 5
 
-TODO
+very useful
 
 #### Explains enough
 
-Rating: TODO
+Rating: 5
 
-TODO
+yes explains good and bad
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 5
 
-TODO
+yes adds examples
 
 ### Compared with the previous step
 
-TODO
+this does a lot better and includes good examples that are useful
 
 ### What the next step should fix
 
-TODO
+the questions need to be a little bit harder, maybe like mcq with an "explain your answer" otherwise they are too straight forward
