@@ -39,7 +39,7 @@ the images are better, the color variation from the background could be a little
 
 ## Major review
 
-**Run:** bench/runs/c3-split/TODO
+**Run:**  bench/runs/c3-split/20261129-072803-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -49,32 +49,32 @@ TODO
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
-TODO
+fully correct info
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5
 
-TODO
+explained well
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+fully encompassed the details
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+visuals are good but feeling a little clunky
 
 ### Compared with the previous step
 
-TODO
+it is better now because there are more visuals, but now i think they are a little clunky and taking up too much of the space.
 
 ### What the next step should fix
 
-TODO
+the next step should balance the information in text with the visuals better, now it feels like just visuals with very little supplemetal text. can you do something animated or like a click through, so its one simple example but different parts to it maybe

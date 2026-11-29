@@ -48,7 +48,7 @@ The worst one was the quiz reviewer, it went from 415.0k tokens to 733.8k. This 
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+The ratings got worse, and the split cost was 2.74M for c2-review and 4.56M for c3-split. I think the ratings got worse (overall went from 5 to 4) because the information needed to interact with one another, having it separated made it feel clunky and like it wasn't taking into consideration the bigger picture. It added more examples, so I think with more instructions it could be worth the cost, but right now with my prompting it was not.
 
 ---
 
