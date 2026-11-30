@@ -66,7 +66,7 @@ TODO: your answer to prompt 4.
 Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
-TODO: your answer to prompt 5.
+I predict that the feedback will get a lot more vague and that the answers it will accept will not be fully correct/it will reject answers that might be partially correct when the grade-reviewer subagent is removed. I think grading will get cheaper without the reveiwer by half.
 
 ---
 
