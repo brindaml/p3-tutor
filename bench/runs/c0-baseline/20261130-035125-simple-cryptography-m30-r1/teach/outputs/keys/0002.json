@@ -1,0 +1,10 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "b", "rationale": "A hash cannot be turned back into the password, so a site that can send it must keep it in a recoverable form (plaintext or reversibly encrypted or encoded).", "distractors": {"a": "M3", "c": "M4"}},
+    {"id": "q2", "answer": 64, "tolerance": 0, "rationale": "A hash function's output has a fixed length, whatever the size of the input."},
+    {"id": "q3", "answer": "c", "rationale": "The same input always gives the same hash, so any difference means the inputs differ. How alike the hashes look says nothing about how much the file changed.", "distractors": {"a": "M5", "b": "M3"}},
+    {"id": "q4", "answer": "It hashes the typed code and opens if that matches the stored hash", "accepted": ["hash the typed code and compare it with the stored hash", "it hashes the input and compares the two hashes"], "rationale": "Verification runs the hash forward on the new input and compares. Reversing or decrypting the stored hash shows M3."},
+    {"id": "q5", "answer": "Hash every possible PIN until one matches the stolen hash", "accepted": ["guess PINs, hash each one, and compare with the stolen hash", "brute force: hash all 10,000 PINs and compare"], "rationale": "There are only 10,000 four-digit PINs, so the thief can guess, hash and compare without reversing anything. Decrypting shows M3; saying it is impossible shows M6."}
+  ]
+}

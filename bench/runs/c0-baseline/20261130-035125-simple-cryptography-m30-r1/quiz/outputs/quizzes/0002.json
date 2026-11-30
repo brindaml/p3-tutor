@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Quiz 2: What a salt is and when to use it",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which of these jobs calls for salted password hashing?",
+      "options": [
+        {"id": "a", "text": "A password manager saving passwords so it can autofill them later"},
+        {"id": "b", "text": "A web form converting passwords so special characters travel safely"},
+        {"id": "c", "text": "A website storing passwords so it can check logins later"},
+        {"id": "d", "text": "An app sending passwords so another server can read them"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences, describe what a salt is: what kind of value is it, how is it chosen for different accounts, and what is it combined with, at which step?"
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A site's design adds the same single salt to every account's password before hashing. Five accounts have these passwords: tiger7, tiger7, tiger7, maple2, river9. The salt is combined with each password in the same way, and there are no accidental hash collisions. How many different hash values are stored?",
+      "unit": "hash values"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A website saved your password as a salted hash. You now type your password to log in. How does the site check it?",
+      "options": [
+        {"id": "a", "text": "It uses the salt to decrypt the hash, then compares passwords"},
+        {"id": "b", "text": "It hashes your entry with the saved salt, then compares hashes"},
+        {"id": "c", "text": "It hashes your entry with a brand-new salt, then compares hashes"},
+        {"id": "d", "text": "It hashes your entry without any salt, then compares the hashes"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An attacker steals a database holding each account's salt and password hash, and knows the hashing method. One user's password is 123456, and guesses can be tested on the attacker's own computer. The only protections are salting and hashing. Which statement is true?",
+      "options": [
+        {"id": "a", "text": "The attacker can find it by using that salt to decrypt the hash"},
+        {"id": "b", "text": "The attacker cannot find it, because salting blocks all password guessing"},
+        {"id": "c", "text": "The attacker cannot find it unless the salt was also kept secret"},
+        {"id": "d", "text": "The attacker can find it by hashing common guesses with that salt"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Before any breach, an attacker made a table listing many common passwords next to their hashes, computed with no salt. A site uses salted hashing, and one of its users has a password that is in the table. In one sentence, why does searching the table for that user's stored hash fail to find the password?"
+    }
+  ]
+}

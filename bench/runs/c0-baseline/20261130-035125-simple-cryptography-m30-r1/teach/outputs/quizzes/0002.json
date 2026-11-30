@@ -1,0 +1,22 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Quiz 2: What hashing is",
+  "items": [
+    {"id": "q1", "type": "mcq", "objective": "O2", "stem": "You click 'forgot password' and a website emails you your existing password. What is the best explanation?",
+     "options": [
+       {"id": "a", "text": "It decrypted your hash using a key"},
+       {"id": "b", "text": "It kept a copy it can recover"},
+       {"id": "c", "text": "It decoded your hash back into text"}
+     ]},
+    {"id": "q2", "type": "numeric", "objective": "O2", "stem": "A certain hash function gives a 64-character hash for a 5-letter word. How many characters long is the hash it gives for a 2,000-page book?", "unit": "characters"},
+    {"id": "q3", "type": "mcq", "objective": "O2", "stem": "A publisher posts a trustworthy hash of its file. You hash your download with the same function, and the result differs by just one character. What should you conclude?",
+     "options": [
+       {"id": "a", "text": "Your file is only very slightly changed"},
+       {"id": "b", "text": "Your file must be decrypted before comparing"},
+       {"id": "c", "text": "Your file is not the published one"}
+     ]},
+    {"id": "q4", "type": "short", "objective": "O2", "stem": "A door keypad stores only the hash of the correct code, never the code. When someone types a code, how does the keypad decide whether to open? Answer in one sentence."},
+    {"id": "q5", "type": "short", "objective": "O2", "stem": "A thief copies the stored hash of a 4-digit PIN and knows which hash function made it. The function cannot be reversed. In one sentence, how could the thief still find the PIN?"}
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "duration_api_ms": 274289,
+  "stop_reason": "end_turn",
+  "session_id": "478739a6-bee5-4548-980a-7df7adfbb1b0",
+  "total_cost_usd": 0.7538380750000001,
+  "usage": {
+    "input_tokens": 30,
+    "cache_creation_input_tokens": 73992,
+    "cache_read_input_tokens": 798056,
+    "output_tokens": 27475,
+    "output_tokens_details": {
+      "thinking_tokens": 4926
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 73992,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 917,
+        "cache_read_input_tokens": 83219,
+        "cache_creation_input_tokens": 1778,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1778
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 27475,
+      "cacheReadInputTokens": 798056,
+      "cacheCreationInputTokens": 73992,
+      "webSearchRequests": 0,
+      "costUSD": 0.6505836,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4926,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 73992,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 152353,
+      "outputTokens": 17645,
+      "cacheReadInputTokens": 37605,
+      "cacheCreationInputTokens": 70565,
+      "webSearchRequests": 7,
+      "costUSD": 0.10325447499999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8365,
+      "cacheCreationEphemeral5mInputTokens": 70565,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01Gjn7dLqFMrf1z8aWeFa1St",
+      "tool_input": {
+        "command": "cd /private/var/folders/05/3_w91ql165q60sf86bxd3y0c0000gn/T/p3-rgxi3lo2; cat FORMATS.md MISSION.md PREFERENCES.md NOTES.md; ls -R . .claude; cat learning-records/*; cat .claude/skills/teach/references/{LESSONS.md,lesson-template.html,QUIZZES.md}"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_013oyTccUeacYqSp25FrMddt",
+      "tool_input": {
+        "command": "cat FORMATS.md MISSION.md PREFERENCES.md NOTES.md; ls -R . .claude/skills; for f in learning-records/* RESOURCES.md GLOSSARY.md; do echo \"== $f\"; cat \"$f\"; done"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01HJu1qCv8v6LBXcCxWZ85BR",
+      "tool_input": {
+        "command": "for s in 'cat' 'Cat' 'cat.' 'a' 'sunshine' 'sunshine1' 'tiger' 'maple' 'river' 'Meet at 6pm' 'Meet at 8pm'; do printf '%s -> ' \"$s\"; printf '%s' \"$s\" | shasum -a 256; done"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01MxHvY6LRKnniZ5yrwaf4nr",
+      "tool_input": {
+        "command": "python3 -I -c \"\nimport hashlib\nfor s in ['cat','Cat','cat.','a','sunshine','Sunshine','tiger','maple','river','pay Sam 10','pay Sam 90','hello']:\n    print(repr(s), hashlib.sha256(s.encode()).hexdigest())\n\""
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_018HB1SCQXeU1TR4wtdhtkHV",
+      "tool_input": {
+        "command": "printf 'cat' | shasum -a 256; printf 'Cat' | shasum -a 256; printf 'pay Sam 10' | shasum -a 256; printf 'pay Sam 90' | shasum -a 256; printf 'sunshine' | shasum -a 256; printf 'tiger' | shasum -a 256; printf 'maple' | shasum -a 256; printf 'river' | shasum -a 256"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01XHscfVGuyDgwHrNcVF1sY1",
+      "tool_input": {
+        "command": "sed -e '/<style>/,/<\\/style>/d' -e '/<script>/,/<\\/script>/d' -e 's/<[^>]*>/ /g' lessons/0001-what-hashing-is.html | wc -w"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 36,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've written your 30-minute lesson on what hashing is: `lessons/0001-what-hashing-is.html`. Open it in a browser and keep some paper handy. By the end, you should be able to explain what hashing is and why a hash can't be decrypted.\n\nIt covers:\n- **A toy hash you can work by hand:** it shows fixed-length output and what happens when two inputs get the same hash (a collision). You'll also break the toy yourself.\n- **What strong hash functions aim for,** and how hashing differs from encoding and encryption.\n- **Passwords:** how a website checks yours using a hash, and how an attacker can guess, hash and compare without reversing anything.\n- **File checking:** using hashes to tell whether a file has changed.\n\nSalt is only mentioned, so it can have its own lesson. I also made a [one-page cheat sheet](cheatsheets/hashing.html) and listed my sources in `RESOURCES.md`, mainly OWASP's password storage guide and NIST's definitions.\n\n**Things to know:**\n- **Sample hashes:** the strong-hash outputs in the lesson are made up and labelled that way, because I didn't get approval to run the hashing commands. The lesson gives a Mac Terminal command so you can see real ones; I haven't run it here. The toy hash examples are worked by hand.\n- **Length:** I couldn't measure the visible word count because that command also needed approval. My rough estimate is about 3,000 words or a bit more. That's less reading than a full 30 minutes at 150 words a minute (about 4,500), leaving time for the exercises. The section times are estimates too.\n- **Community:** my searches didn't turn up a community page I could verify, so the lesson doesn't link one.\n- **Quiz 1:** there's a saved set of answers (`submissions/s1.json`) that hasn't been graded. If those are yours, ask me to grade them.\n\nA five-question quiz on this lesson (quiz 0002) is ready when you are, ideally after a short break. You can ask me about anything in the lesson. To check your understanding now, send me a three-sentence explanation of hashing in your own words. Do you also know of, or want, a community where you can ask security questions?",
+  "ttft_ms": 1771,
+  "type": "result",
+  "duration_ms": 248688,
+  "uuid": "e3008321-b368-41d2-893d-64fbc69a32ae",
+  "ttft_stream_ms": 811,
+  "time_to_request_ms": 109,
+  "first_content_frame_ms": 812,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 27475,
+      "cacheReadInputTokens": 798056,
+      "cacheCreationInputTokens": 73992,
+      "webSearchRequests": 0,
+      "costUSD": 0.6505836,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4926,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 73992,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 152353,
+      "outputTokens": 17645,
+      "cacheReadInputTokens": 37605,
+      "cacheCreationInputTokens": 70565,
+      "webSearchRequests": 7,
+      "costUSD": 0.10325447499999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8365,
+      "cacheCreationEphemeral5mInputTokens": 70565,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:14.024Z"
+}

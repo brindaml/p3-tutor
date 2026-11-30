@@ -1,0 +1,353 @@
+{
+  "run_id": "20261130-035125-simple-cryptography-m30-r1",
+  "config": "c0-baseline",
+  "config_hash": "sha256:3727de8ebe2e5331f2d9ccfd57b54b5f969ef6ca0e181c1f994201ad3ebde8f5",
+  "topic": "simple-cryptography",
+  "topic_hash": "sha256:54c63b8c10154b6691908648ae52d62592a087618fa4eb7ebea8642aeb0eda69",
+  "topic_commit": "ce5657e5807756846f03916b3ac1a713bab4e694",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-11-30T03:51:25Z",
+  "finished_at": "2026-11-30T03:55:34Z",
+  "claude_version": "2.1.332 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/teach",
+    "quiz": "/teach",
+    "grade": "/teach"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 249504,
+      "num_turns": 36,
+      "tokens": {
+        "input": 152383,
+        "output": 45120,
+        "cache_read": 835661,
+        "cache_write": 144557
+      },
+      "cost_usd_list": 0.753838,
+      "web_searches": 7,
+      "web_fetches": 6,
+      "subagents": {
+        "spawned": 2,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 2
+        }
+      },
+      "permission_denials": [
+        "Bash",
+        "Bash",
+        "Bash",
+        "Bash",
+        "Bash",
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "cheatsheets/hashing.html",
+        "keys/0002.json",
+        "lessons/0001-what-hashing-is.html",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "OWASP Password Storage Cheat Sheet hashing vs encryption one-way function",
+        "NIST glossary cryptographic hash function definition one-way collision resistant fixed-length",
+        "Practical Cryptography for Developers cryptographic hash functions SHA-256 properties avalanche examples",
+        "beginner explanation cryptographic hash functions university textbook OR cryptobook.nakov.com hashing",
+        "NIST SP 800-63B password verifiers salted hashed; Cryptography Stack Exchange community",
+        "Information Security Stack Exchange hashing passwords questions community",
+        "security.stackexchange \"password hashing\" questions forum"
+      ],
+      "fetch_urls": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+        "https://csrc.nist.gov/glossary/term/hash_function",
+        "https://csrc.nist.gov/glossary/term/cryptographic_hash_function",
+        "https://en.wikipedia.org/wiki/Cryptographic_hash_function",
+        "https://pages.nist.gov/800-63-4/sp800-63b/passwords",
+        "https://pages.nist.gov/800-63-4/sp800-63b/authenticators/"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.332"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 94264,
+      "num_turns": 12,
+      "tokens": {
+        "input": 14376,
+        "output": 13951,
+        "cache_read": 261825,
+        "cache_write": 53889
+      },
+      "cost_usd_list": 0.272765,
+      "web_searches": 1,
+      "web_fetches": 1,
+      "subagents": {
+        "spawned": 1,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 1
+        }
+      },
+      "permission_denials": [
+        "Bash",
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "keys/0002.json",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "OWASP Password Storage Cheat Sheet salting"
+      ],
+      "fetch_urls": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.332"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 33379,
+      "num_turns": 17,
+      "tokens": {
+        "input": 10,
+        "output": 4535,
+        "cache_read": 119194,
+        "cache_write": 28011
+      },
+      "cost_usd_list": 0.169333,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "grades/0001-s1.json",
+        "learning-records/0002-aes-chosen-as-encoding.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.332"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 14470,
+      "num_turns": 11,
+      "tokens": {
+        "input": 8,
+        "output": 1716,
+        "cache_read": 82826,
+        "cache_write": 23551
+      },
+      "cost_usd_list": 0.119663,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.332"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 24894,
+      "num_turns": 12,
+      "tokens": {
+        "input": 12,
+        "output": 3061,
+        "cache_read": 127886,
+        "cache_write": 25400
+      },
+      "cost_usd_list": 0.145023,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.332"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 18955,
+      "num_turns": 13,
+      "tokens": {
+        "input": 12,
+        "output": 2379,
+        "cache_read": 118185,
+        "cache_write": 25182
+      },
+      "cost_usd_list": 0.13636,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.332"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 40983,
+      "num_turns": 14,
+      "tokens": {
+        "input": 13965,
+        "output": 6109,
+        "cache_read": 216800,
+        "cache_write": 44755
+      },
+      "cost_usd_list": 0.177327,
+      "web_searches": 1,
+      "web_fetches": 1,
+      "subagents": {
+        "spawned": 1,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 1
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "OWASP Password Storage Cheat Sheet how attackers crack password hashes salt dictionary attack"
+      ],
+      "fetch_urls": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+      ],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.332"
+    }
+  ],
+  "claude_versions": [
+    "2.1.332"
+  ]
+}

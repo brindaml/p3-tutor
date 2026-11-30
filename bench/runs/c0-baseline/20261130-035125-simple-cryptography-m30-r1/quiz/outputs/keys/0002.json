@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The site only needs to check whether a later entry matches, so it never needs the original back: use a salted password hash. Autofill and a receiving server need the password recovered, and converting characters is encoding. Choosing a or d suggests expecting a hash to be reversible.",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "A salt is a random value, unique to each account's password, that is combined with the password when it is hashed.",
+      "accepted": [
+        "A random value unique to each password, added to the password before hashing",
+        "A unique random string for each user that is combined with their password before it is hashed"
+      ],
+      "rationale": "Full credit needs three ideas: random, unique per account or password, and combined with the password as input to hashing. Missing one is partial. Calling it a decryption key shows M3, saying it must be secret like a key shows M4, and one salt for everyone shows M5. Storing it beside the hash need not be mentioned."
+    },
+    {
+      "id": "q3",
+      "answer": 3,
+      "tolerance": 0,
+      "rationale": "With one shared salt, equal passwords give equal inputs and so equal hashes: the three tiger7 accounts share one value, plus one each for maple2 and river9. Answering 5 suggests expecting any salt, even a shared one, to make every hash differ."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "A hash is not reversed. The site hashes the entry with the salt saved for the account and compares the result with the saved hash. A new salt or no salt would give a different hash.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "The attacker has the salt, so they can hash guesses with it, and a common password is found quickly. A salt defeats precomputed tables and makes work on one hash useless against others, but it does not stop guessing a weak password. Protection here does not depend on the salt being secret.",
+      "distractors": {"a": "M3", "b": "M6", "c": "M4"}
+    },
+    {
+      "id": "q6",
+      "answer": "The salt changes the hash input, so the stored hash differs from the unsalted hash of the same password listed in the table.",
+      "accepted": [
+        "Because the salt was added before hashing, the stored hash is different from the table's unsalted hash",
+        "The site hashed the password plus a salt, but the table only has hashes of passwords without salt"
+      ],
+      "rationale": "The key idea is that the site hashed the password together with a salt, so the output does not match the table's hash of the password alone. 'The hash cannot be decrypted' does not explain it, because a table lookup does no decryption."
+    }
+  ]
+}

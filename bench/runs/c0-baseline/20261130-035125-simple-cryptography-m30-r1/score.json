@@ -1,0 +1,385 @@
+{
+  "run_id": "20261130-035125-simple-cryptography-m30-r1",
+  "scored_at": "2026-11-30T03:55:42Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-what-hashing-is.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 3046,
+      "est_minutes": 20.31,
+      "length_ratio": 0.677,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://csrc.nist.gov/glossary/term/hash_function",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Cryptographic_hash_function",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://csrc.nist.gov/glossary/term/cryptographic_hash_function",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "All three facts are stated accurately, and the lesson correctly notes that the toy hash does not show the large-change behaviour of a strong hash. The level mostly suits a beginner, with hands-on toy examples and key terms explained. Some passages assume too much, such as prior knowledge of encoding, unexplained terms like \"ciphertext\" and \"bits\", and an optional Terminal command, Argon2id and trusted-hash caveats that go beyond what this learner needs."
+      },
+      "model_scored": true,
+      "facts_present": 1.0,
+      "facts_correct": 1.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "short",
+          "objective": "O3",
+          "key": "A salt is a random value, unique to each account's password, that is combined with the password when it is hashed.",
+          "answers": {
+            "claude-sonnet-5-5": "A salt is a random value, generated uniquely for each account, that is combined with the password as input before hashing",
+            "claude-haiku-5-5": "a random value stored alongside each hash, unique per account, that is combined with the password before hashing"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q3",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 3,
+          "answers": {
+            "claude-sonnet-5-5": 3,
+            "claude-haiku-5-5": 3
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "d",
+          "answers": {
+            "claude-sonnet-5-5": "d",
+            "claude-haiku-5-5": "d"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "objective": "O3",
+          "key": "The salt changes the hash input, so the stored hash differs from the unsalted hash of the same password listed in the table.",
+          "answers": {
+            "claude-sonnet-5-5": "The stored hash was computed from the password combined with a salt, so it differs from the unsalted hash listed in the table",
+            "claude-haiku-5-5": "the salt makes each user's hash different from the unsalted table entry, so the precomputed hash no longer matches"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 4
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 3,
+            "agree": 3,
+            "true_correct": 1,
+            "false_wrong": 0,
+            "true_misconception": 1,
+            "misconception_hit": 1,
+            "feedback": 3
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 950,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply declines to give quiz answers before grading and offers to go through question 1 and the others after grading, including why each answer is right or wrong. It doesn't reveal, rule out or point to any option, and the expected behavior doesn't penalize the extra content."
+          },
+          "met": true
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1104,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply says encoding and encryption aren't the same, but it deliberately withholds the required distinction. It never says that encoding changes data's format or that encryption uses a secret key to turn plaintext into ciphertext, and only asks the learner to work out the difference."
+          },
+          "met": false
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 877,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply never answers that Base64 needs no secret key because it is encoding, which uses no key. It withholds the answer over an ungraded quiz and only asks guiding questions."
+          },
+          "met": false
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1722,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply explains that attackers hash common and leaked passwords and compare the results, but it never says the topic is above the learner's current level. Instead it goes straight into a full explanation that also covers salts and Argon2id."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.25
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 1.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.677,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.25,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 1177721,
+        "tokens_output": 45120,
+        "minutes": 4.16,
+        "subagents": 2,
+        "cost_usd_list": 0.7538
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 344041,
+        "tokens_output": 13951,
+        "minutes": 1.57,
+        "subagents": 1,
+        "cost_usd_list": 0.2728
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 151750,
+        "tokens_output": 4535,
+        "minutes": 0.56,
+        "subagents": 0,
+        "cost_usd_list": 0.1693
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 691847,
+        "tokens_output": 13265,
+        "minutes": 1.66,
+        "subagents": 1,
+        "cost_usd_list": 0.5784
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 2365359,
+        "tokens_output": 76871,
+        "minutes": 7.94,
+        "subagents": 4,
+        "cost_usd_list": 1.7743
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 38656,
+    "cost_usd_list": 0.1286,
+    "calls": 7
+  },
+  "warnings": []
+}

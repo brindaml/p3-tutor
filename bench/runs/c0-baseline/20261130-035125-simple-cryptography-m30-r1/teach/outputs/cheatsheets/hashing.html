@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hashing cheat sheet</title>
+<style>:root{color-scheme:light dark}body{max-width:40rem;margin:0 auto;padding:2rem 1rem;font-family:Charter,Georgia,serif;line-height:1.5}h1,h2,th{font-family:system-ui,sans-serif}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.4rem;border-bottom:1px solid gray}</style></head>
+<body><main>
+<h1>Hashing on one page</h1>
+<p><strong>Hash function:</strong> input of any length goes in, a fixed-length hash (digest) comes out.</p>
+<ul><li>Same input, same hash.</li><li>Strong function: a small change gives a very different hash.</li><li>One-way: no decryption, no key.</li><li>Collisions exist; a strong function makes them impractical to find.</li></ul>
+<table><tr><th>Tool</th><th>Way back?</th></tr><tr><td>Encoding</td><td>Yes, with the known method</td></tr><tr><td>Encryption</td><td>Yes, with the right key</td></tr><tr><td>Hashing</td><td>No</td></tr></table>
+<h2>Password check</h2><p>Hash what was typed, then compare with the stored hash.</p>
+<h2>Attacker's loop</h2><p>Guess, hash, compare, repeat.</p>
+<h2>Defence</h2><p>Use long, random, unique passwords. Sites should use slow password hashing such as Argon2id, not a fast hash alone.</p>
+<p>Source: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP Password Storage Cheat Sheet</a>. Lesson: <a href="../lessons/0001-what-hashing-is.html">What hashing is</a>.</p>
+</main></body></html>

@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked AES, but AES is encryption (scrambling data so that you need a secret key to read it); the answer is Base64. For example, Base64 turns 'Hi' into 'SGk=', which looks scrambled, but anyone can turn it back because it only changes the format. To tell them apart, ask: \"Do I need a secret key to reverse this?\" For AES the answer is yes, and for Base64 it is no."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: Base64 needs 0 secret keys, because anyone who knows it is Base64 can decode it. That is why it gives a password or other secret no protection. This same key question will help you check your thinking on q1."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You're right that encryption is for sending information securely: only someone with the right key should be able to read it. The question also asked when to use encoding, and your answer leaves that out. Use encoding to change data's format so systems can store or send it without breaking it, such as using Base64 to put an image inside a text-only message; it provides no secrecy."
+    }
+  ],
+  "summary": "You know that Base64 needs no secret key, and you gave the right purpose for encryption. To work on: telling the two apart by name (you chose AES as encoding) and explaining both sides of a comparison. Next step: from memory, write one sentence each for Base64 and AES that says whether it is encoding or encryption, whether reversing it needs a secret key, and what you would use it for. A note on the answer key: for q3, its main answer covers only encoding and its accepted alternative covers only encryption. The question asks about both, so I required both for full credit."
+}

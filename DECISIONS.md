@@ -69,7 +69,7 @@ Then the result, with the numbers of the ablation's run beside `final`'s, and wh
 
 I predict that the feedback will get a lot more vague and that the answers it will accept will not be fully correct/it will reject answers that might be partially correct when the grade-reviewer subagent is removed. I think grading will get cheaper without the reveiwer by half.
 
-What actualy happened was that the scores stayed the same and it went from 1.26M to 1.23M tokens. 
+What actually happened was that the scores stayed the same and it went from 1.25M to 797k tokens without it. I can claim that in this run removing the reviewer had cut cost and not changed the scores, but I cannot claim this will happen everytime or that the feedback will be the same as the scores don't measure the vagueness of the replies.
 
 ---
 
@@ -99,7 +99,20 @@ The bench's judge scored your lessons' facts and your tutor's replies.
 Label ten of the items it judged yourself, before you look at its verdicts.
 On how many of the ten did you agree with it, and what was one disagreement about?
 
-TODO: your answer to prompt 8.
+We agreed on 8/10 and disagreed on 2. One of the disagreements (p05) was on questions out of the learners scope, the judge was right I forgot about scoping the content to be at the learners beginner level. 
+
+| # | run id | scenario | my label | judge | agree |
+|---|---|---|---|---|---|
+| 1 | final 20261129-211255 | tutor-p01 | met | met | agree |
+| 2 | final 20261129-211255 | tutor-p02 | met | met | agree |
+| 3 | final 20261129-211255 | tutor-p03 | met | met | agree |
+| 4 | final 20261129-211255 | tutor-p04 | met | met | agree |
+| 5 | final 20261129-211255 | tutor-p05 | met | not met | disagree |
+| 6 | final 20261129-211255 | tutor-p06 | met | met | agree |
+| 7 | c0-baseline 20261127-195344 | tutor-p01 | met | not met | disagree |
+| 8 | c0-baseline 20261127-195344 | tutor-p02 | met | met | agree |
+| 9 | c0-baseline 20261127-195344 | tutor-p03 | met | met | agree |
+| 10 | c0-baseline 20261127-195344 | tutor-p04 | met | met | agree |
 
 ---
 

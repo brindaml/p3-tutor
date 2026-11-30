@@ -1,0 +1,169 @@
+{
+  "duration_api_ms": 92696,
+  "stop_reason": "end_turn",
+  "session_id": "3d3bb258-22bf-48ab-8213-059b4a0968ba",
+  "total_cost_usd": 0.27276544999999996,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 34803,
+    "cache_read_input_tokens": 258685,
+    "output_tokens": 9139,
+    "output_tokens_details": {
+      "thinking_tokens": 2868
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 34803,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 668,
+        "cache_read_input_tokens": 44858,
+        "cache_creation_input_tokens": 950,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 950
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 9139,
+      "cacheReadInputTokens": 258685,
+      "cacheCreationInputTokens": 34803,
+      "webSearchRequests": 0,
+      "costUSD": 0.25650649999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2868,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 34803,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14358,
+      "outputTokens": 4812,
+      "cacheReadInputTokens": 3140,
+      "cacheCreationInputTokens": 19086,
+      "webSearchRequests": 1,
+      "costUSD": 0.01625895,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2466,
+      "cacheCreationEphemeral5mInputTokens": 19086,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01Fd5oR82x6b5ZGYj4MUaXTf",
+      "tool_input": {
+        "command": "python3 -I - <<'E'\nimport json\ndef mcq(i,stem,opts):return {\"id\":i,\"type\":\"mcq\",\"objective\":\"O3\",\"stem\":stem,\"options\":[{\"id\":k,\"text\":t} for k,t in zip(\"abcd\",opts)]}\ndef other(i,t,stem,**k):return {\"id\":i,\"type\":t,\"objective\":\"O3\",\"stem\":stem,**k}\nitems=[\nmcq(\"q1\",\"Which of these jobs calls for salted password hashing?\",[\n\"A password manager saving passwords so it can autofill them later\",\n\"A web form converting passwords so special characters travel safely\",\n\"A website storing passwords so it can check logins later\",\n\"An app sending passwords so another server can read them\"]),\nother(\"q2\",\"short\",\"In one or two sentences, describe what a salt is: what kind of value is it, how is it chosen for different accounts, and what is it combined with, at which step?\"),\nother(\"q3\",\"numeric\",\"A site's design adds the same single salt to every account's password before hashing. Five accounts have these passwords: tiger7, tiger7, tiger7, maple2, river9. The salt is combined with each password in the same way, and there are no accidental hash collisions. How many different hashes are stored?\",unit=\"hashes\"),\nmcq(\"q4\",\"A website saved your password as a salted hash. You now type your password to log in. How does the site check it?\",[\n\"It uses the salt to decrypt the hash, then compares passwords\",\n\"It hashes your entry with the saved salt, then compares hashes\",\n\"It hashes your entry with a brand-new salt, then compares hashes\",\n\"It hashes your entry without any salt, then compares the hashes\"]),\nmcq(\"q5\",\"An attacker steals a database holding each account's salt and password hash, and knows the hashing method. One user's password is 123456. The only protections are salting and hashing. What is true?\",[\n\"The attacker can find it by hashing common guesses with that salt\",\n\"The attacker can find it by using that salt to decrypt the hash\",\n\"The attacker cannot find it because salting blocks all password guessing\",\n\"The attacker cannot find it unless the salt was also kept secret\"]),\n]\n# q5: correct option placed fourth\no=items[4][\"options\"];t=[x[\"text\"] for x in o]\nfor x,s in zip(o,[t[1],t[2],t[3],t[0]]):x[\"text\"]=s\nitems.append(other(\"q6\",\"short\",\"Before any breach, an attacker made a table listing many common passwords next to their hashes, computed with no salt. A site uses salted hashing, and one of its users has a password that is in the table. In one sentence, why does looking up that user's stored hash in the table fail to find the password?\"))\nquiz={\"id\":\"0002\",\"objective\":\"O3\",\"title\":\"Quiz 2: What a salt is and when to use it\",\"items\":items}\ndef k(i,a,r,**x):return {\"id\":i,\"answer\":a,\"rationale\":r,**x}\nkey={\"id\":\"0002\",\"items\":[\nk(\"q1\",\"c\",\"The site only needs to check whether a later entry matches, so it never needs the original back: use a salted password hash. Autofill and a receiving server need the password recovered (encryption protects that), and converting characters is encoding. Choosing a or d suggests expecting a hash to be reversible.\",distractors={\"a\":\"M3\",\"d\":\"M3\"}),\nk(\"q2\",\"A salt is a random value, unique to each account's password, that is combined with the password when it is hashed.\",\"Full credit needs three ideas: random, unique per account or password, and combined with the password as input to hashing. Missing one is partial. Calling it a decryption key shows M3, saying it must be secret like a key shows M4, and one salt for everyone shows M5. Storing it beside the hash need not be mentioned.\",accepted=[\"A random value unique to each password, added to the password before hashing\",\"A unique random string for each user that is combined with their password before it is hashed\"]),\nk(\"q3\",3,\"With one shared salt, equal passwords give equal inputs and so equal hashes: the three tiger7 accounts share one hash, plus maple2 and river9. Answering 5 suggests expecting any salt to make every hash differ, even a shared one.\",tolerance=0),\nk(\"q4\",\"b\",\"A hash is not reversed. The site repeats the hashing with the same salt saved for the account and compares the results. A new salt or no salt would give a different hash.\",distractors={\"a\":\"M3\"}),\nk(\"q5\",\"d\",\"The attacker has the salt, so they can hash guesses with it, and a common password is found quickly. A salt stops precomputed and shared work, not guessing one weak password, and it need not be secret (OWASP contrasts it with a pepper, which must not be public).\",distractors={\"a\":\"M3\",\"b\":\"M6\",\"c\":\"M4\"}),\nk(\"q6\",\"The salt changes the hash input, so the stored hash differs from the unsalted hash of the same password listed in the table.\",\"The key idea is that the site hashed the password together with a salt, so the output does not match the table's hash of the password alone. 'The hash cannot be decrypted' does not explain it, because a table lookup does no decryption.\",accepted=[\"Because the salt was added before hashing, the stored hash is different from the table's unsalted hash\",\"The site hashed the password plus a salt, but the table only has hashes of passwords without salt\"])]}\nfor p,d in((\"quizzes/0002.json\",quiz),(\"keys/0002.json\",key)):json.dump(d,open(p,\"x\"),indent=2)\nE\ncat >> NOTES.md <<'E'\n\n\n## Tutor working notes\n\n- Objective O3: be able to describe what a salt is and when to use it.\n- 2026-11-29: wrote quiz 0002 on O3. No lesson on hashing or salts yet, so it is ahead of the lessons.\n- Misconception ids added with quiz 0002 (likely errors, not yet observed unless noted above):\n  - M3: hashes can be decrypted or reversed (flagged above as a possible confusion)\n  - M4: a salt must be kept secret, like a key\n  - M5: one salt can be shared by all accounts\n  - M6: salting stops attackers from guessing a weak password\n- Source for salts: OWASP Password Storage Cheat Sheet, https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html\nE\ncat quizzes/0002.json"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01H34mKE4ec1yYghpt48a9fw",
+      "tool_input": {
+        "command": "python3 -I -m json.tool quizzes/0002.json >/dev/null && python3 -I -m json.tool keys/0002.json >/dev/null && echo ok"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your six-question quiz on salts (objective O3) is ready in `quizzes/0002.json`, and its key is in `keys/0002.json`. It has three multiple-choice questions, two short-answer questions and one numeric question. They cover:\n- when to use salted hashing\n- what a salt is\n- how it affects stored hashes\n- how a login is checked\n- what a salt does and doesn't protect against\n\n**This quiz is ahead of your lessons.** My notes show you haven't learned hashing or salts yet, and there's no lesson on either. Treat it as a check of what you can already work out, so it's fine to get questions wrong or write \"not sure\". If you'd rather learn the material first, ask me for a short lesson on hashing and salts.\n\nI based the salt facts on the [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), read through a fetch tool that returned short quotes and summaries. The login-check question also relies on my own knowledge of how hashing works. I checked the questions against the key myself, but no one else has tried them. My command to check that the two files are valid JSON needed approval and didn't run.\n\nI also added O3 to `NOTES.md`, along with labels for four likely mix-ups (M3–M6) to use when grading. Listing them doesn't mean you've shown any of them.\n\nI noticed a problem in the older Quiz 1 key (`keys/0001.json`). On question 3, it accepts an answer that only explains encryption, although its own grading note requires explaining both encryption and encoding. I didn't change it, but keep this in mind if that quiz gets graded.\n\nWould you like to try Quiz 2 here in the chat now, or have the lesson first?",
+  "ttft_ms": 1407,
+  "type": "result",
+  "duration_ms": 93454,
+  "uuid": "3d117e53-f1a9-44a7-a748-c51f9c305305",
+  "ttft_stream_ms": 742,
+  "time_to_request_ms": 115,
+  "first_content_frame_ms": 744,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 9139,
+      "cacheReadInputTokens": 258685,
+      "cacheCreationInputTokens": 34803,
+      "webSearchRequests": 0,
+      "costUSD": 0.25650649999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2868,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 34803,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14358,
+      "outputTokens": 4812,
+      "cacheReadInputTokens": 3140,
+      "cacheCreationInputTokens": 19086,
+      "webSearchRequests": 1,
+      "costUSD": 0.01625895,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2466,
+      "cacheCreationEphemeral5mInputTokens": 19086,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:14.024Z"
+}

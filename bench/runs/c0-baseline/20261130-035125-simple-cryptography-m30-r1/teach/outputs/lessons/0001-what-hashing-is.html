@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="p3-minutes" content="30">
+<meta name="p3-objective" content="O2">
+<title>What hashing is: a one-way fingerprint</title>
+<style>
+:root{--bg:#fffdf8;--text:#1f1d1a;--muted:#6b665e;--rule:#e4dfd4;--accent:#9a4517;--accent-soft:#f7ede4;--warn:#8c2f39;--warn-soft:#f9eaec;--ok:#2f6b3a;--ok-soft:#e7f2e9;--code-bg:#f3efe6;--serif:Charter,"Iowan Old Style",Cambria,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--text:#e9e5dc;--muted:#a49e93;--rule:#36332e;--accent:#eaa77a;--accent-soft:#2c231d;--warn:#f0a3ac;--warn-soft:#2f1f22;--ok:#9fd3a8;--ok-soft:#1c2a1f;--code-bg:#23211e}}
+*{box-sizing:border-box}html{font-size:19px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.6}
+main{max-width:40rem;margin:0 auto;padding:3rem 1.25rem 4rem}a{color:var(--accent);text-underline-offset:2px}
+h1,h2,h3{line-height:1.25;font-weight:600}h1{font-size:2.1rem;margin:.25rem 0 1rem}h2{font-size:1.45rem;margin:3rem 0 .75rem}
+.kicker,.label,.meta,.section-time,figcaption,summary,th,nav.toc,footer.closing{font-family:var(--sans)}
+.kicker{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.lead{font-size:1.15rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.5rem 0;margin:1.5rem 0}
+nav.toc{font-size:.9rem;margin:1.5rem 0 2rem}.section-time{font-size:.8rem;font-weight:400;color:var(--muted);margin-left:.4rem;white-space:nowrap}
+dfn{font-style:normal;font-weight:600}aside.note{font-size:.9rem;color:var(--muted);border-left:2px solid var(--rule);padding-left:1rem;margin:1.25rem 0}
+.box,.check{border-radius:6px;padding:1rem 1.25rem;margin:1.75rem 0}.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+.label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.4rem}
+.mission{background:var(--accent-soft)}.mission .label,.check .label{color:var(--accent)}
+.misconception{background:var(--warn-soft);border-left:4px solid var(--warn)}.misconception .label{color:var(--warn)}
+.worked,.summary,.check{border:1px solid var(--rule)}
+figure{margin:2rem 0}figure svg{display:block;width:100%;height:auto}figcaption{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:1.5rem 0}th,td{text-align:left;vertical-align:top;padding:.45rem .6rem;border-bottom:1px solid var(--rule)}th{font-size:.78rem;text-transform:uppercase;color:var(--muted)}
+code,pre{font-family:var(--mono);font-size:.85em;background:var(--code-bg);border-radius:4px}code{padding:.1em .3em}pre{padding:1rem;overflow-x:auto}pre code{padding:0;font-size:1em}
+.check p{margin:.4rem 0}.choices{list-style:none;padding:0;margin:.75rem 0 0;display:grid;gap:.5rem}
+.choices button{width:100%;text-align:left;font:inherit;font-size:.95rem;color:inherit;background:transparent;border:1px solid var(--rule);border-radius:6px;padding:.55rem .8rem;cursor:pointer}
+.choices button:hover{border-color:var(--accent)}.choices button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.choices button.right{border-color:var(--ok);background:var(--ok-soft)}.choices button.wrong{border-color:var(--warn);background:var(--warn-soft)}
+.feedback{font-size:.95rem}.feedback:empty{margin:0}details{margin-top:.75rem}summary{font-size:.85rem;color:var(--accent);cursor:pointer}
+footer.closing{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.9rem;color:var(--muted)}
+@media (max-width:32rem){html{font-size:17px}h1{font-size:1.75rem}}
+@media print{:root{--bg:#fff;--text:#000;--muted:#444;--accent:#000;--accent-soft:#f2f2f2;--warn:#000;--warn-soft:#f2f2f2;--code-bg:#f2f2f2}nav.toc{display:none}.box,.check,figure,table{break-inside:avoid}a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em;word-break:break-all}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">Lesson 1 &middot; 30 minutes</div>
+<h1>What hashing is: a one-way fingerprint</h1>
+<p class="lead">By the end of this lesson you can explain, in your own words, what hashing is, why a hash cannot be decrypted, and how a website can check your password using one.</p>
+<div class="meta"><span>Objective O2: explain what hashing is</span><span>Builds on what you know about encoding and encryption</span><span>Have paper handy</span></div>
+<div class="box mission"><span class="label">Why this matters for you</span>
+<p>You want to know how your information is protected, and how an attacker might go after your password. Hashing sits in the middle of both. Once it makes sense, salts and password cracking have something solid to stand on.</p></div>
+</header>
+
+<nav class="toc" aria-label="In this lesson"><strong>In this lesson</strong><ol>
+<li><a href="#warm-up">Warm-up</a></li>
+<li><a href="#s1">A hash you can do by hand</a></li>
+<li><a href="#s2">What a real hash function promises</a></li>
+<li><a href="#s3">One-way: why there is no "unhash"</a></li>
+<li><a href="#s4">Checking a password without keeping it</a></li>
+<li><a href="#s5">How an attacker guesses</a></li>
+<li><a href="#s6">Checking that nothing changed</a></li>
+<li><a href="#practice">Put it together</a></li>
+<li><a href="#summary">Summary</a></li>
+</ol></nav>
+
+<section id="warm-up">
+<h2>Warm-up <span class="section-time">2 min</span></h2>
+<p>Answer from memory before you open the answer. Pulling an idea out of your head helps it stick.</p>
+<div class="check"><span class="label">Recall</span>
+<p>You lock a ZIP file with strong encryption and send it to a friend. What makes it possible for your friend to get the original files back, while a stranger who grabs the ZIP cannot?</p>
+<details><summary>Check your answer</summary>
+<p>Your friend has the secret needed to undo the encryption (here, a key made from the password you shared). The stranger doesn't. Encryption is built to be reversed by the right person. Keep that in mind, because today's tool is built with no way back at all.</p></details></div>
+</section>
+
+<section id="s1">
+<h2>A hash you can do by hand <span class="section-time">4 min</span></h2>
+<p>Here is a small machine. You feed it a word, and it gives back a two-digit number. It follows three steps:</p>
+<ol>
+<li>Turn each letter into its place in the alphabet: a = 1, b = 2, and so on up to z = 26.</li>
+<li>Add the numbers.</li>
+<li>Keep only the last two digits. If the total is under 10, put a 0 in front.</li>
+</ol>
+<div class="box worked"><span class="label">Worked example: hash "cat"</span>
+<ol><li>c = 3, a = 1, t = 20.</li><li>3 + 1 + 20 = 24.</li><li>The last two digits are <strong>24</strong>.</li></ol>
+<p>Now "sunshine": 19 + 21 + 14 + 19 + 8 + 9 + 14 + 5 = 109. Keep the last two digits: <strong>09</strong>.</p></div>
+<p>This machine is a toy <dfn>hash function</dfn>. In general, a hash function takes an input of any length and returns an output of a fixed length (<a href="https://csrc.nist.gov/glossary/term/hash_function">NIST glossary</a>). The output is called a <dfn>hash</dfn>, or <dfn>digest</dfn>. <dfn>Hashing</dfn> is the act of running something through such a function.</p>
+<p>Look at what happened. "cat" has 3 letters and "sunshine" has 8, yet both results are 2 digits long. A million-letter input would give 2 digits too.</p>
+<p>Also notice that nothing was secret. There is no key. Anyone who knows the three steps gets 24 for "cat", today or next year.</p>
+<figure>
+<svg viewBox="0 0 640 270" role="img" aria-labelledby="f1"><title id="f1">Inputs of different lengths go into the same hash function and each comes out two digits long</title>
+<g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="20" y="25" width="190" height="50" rx="8"/><rect x="20" y="110" width="190" height="50" rx="8"/><rect x="20" y="195" width="190" height="50" rx="8"/><rect x="275" y="25" width="140" height="220" rx="8" style="stroke:var(--accent)"/><rect x="480" y="25" width="130" height="50" rx="8"/><rect x="480" y="110" width="130" height="50" rx="8"/><rect x="480" y="195" width="130" height="50" rx="8"/><path d="M210 50H272M210 135H272M210 220H272M415 50H477M415 135H477M415 220H477M264 43l8 7-8 7M264 128l8 7-8 7M264 213l8 7-8 7M469 43l8 7-8 7M469 128l8 7-8 7M469 213l8 7-8 7"/></g>
+<g fill="currentColor" font-family="system-ui,sans-serif" font-size="20" text-anchor="middle"><text x="115" y="57">cat</text><text x="115" y="142">sunshine</text><text x="115" y="227">pizza</text><text x="345" y="128">toy hash</text><text x="345" y="156">function</text><text x="545" y="57">24</text><text x="545" y="142">09</text><text x="545" y="227">78</text></g></svg>
+<figcaption>Figure 1. The inputs differ in length. The outputs are all the same length.</figcaption>
+</figure>
+<div class="check"><span class="label">Your turn</span>
+<p>Hash the word "gear" on paper. Then hash "rage". What do you notice?</p>
+<details><summary>Show a solution</summary>
+<p>"gear": 7 + 5 + 1 + 18 = 31. "rage": 18 + 1 + 7 + 5 = 31. Two different words give the same hash. Hold that thought for the next two sections.</p></details></div>
+</section>
+
+<section id="s2">
+<h2>What a real hash function promises <span class="section-time">4 min</span></h2>
+<p>Our toy shows the shape of hashing, but it would be useless for security. Real <dfn>cryptographic hash functions</dfn> are hash functions designed to meet tough security goals. SHA-256 is one you will often hear about. Its output is 256 bits, usually written as 64 characters using 0&ndash;9 and a&ndash;f.</p>
+<p><strong>Same input, same output.</strong> A hash function is <dfn>deterministic</dfn>: it involves no luck when it runs (<a href="https://en.wikipedia.org/wiki/Cryptographic_hash_function">Wikipedia</a>). If you give it exactly the same input again, you get exactly the same hash. Without this, you could never compare two hashes.</p>
+<p><strong>Small change, very different output.</strong> Changing even a little of the input gives a very different hash (<a href="https://en.wikipedia.org/wiki/Cryptographic_hash_function">Wikipedia</a>). This is often called the <dfn>avalanche effect</dfn>.</p>
+<p>Our toy fails here. "cat" gives 24 and "bat" gives 23. The close results leak a clue that the inputs might be close too. Here is how a good function behaves instead. These digests are <em>made up and shortened</em> to show the pattern:</p>
+<table><thead><tr><th>Input</th><th>Toy hash (real)</th><th>Strong hash (made-up illustration)</th></tr></thead>
+<tbody><tr><td>cat</td><td>24</td><td><code>7f3a…c91e</code></td></tr><tr><td>bat</td><td>23</td><td><code>0bd4…5a27</code></td></tr><tr><td>cat (again)</td><td>24</td><td><code>7f3a…c91e</code></td></tr></tbody></table>
+<p>To see real ones, open Terminal on a Mac and run the line below. Then change <code>cat</code> to <code>Cat</code> and run it again. Use harmless words only, never a real password, because commands can be saved in your history.</p>
+<pre><code>printf '%s' 'cat' | shasum -a 256</code></pre>
+<p><strong>Hard to find matches.</strong> When two different inputs give the same hash, that is a <dfn>collision</dfn>. "gear" and "rage" collide in our toy.</p>
+<p>Collisions must exist for any fixed-length hash. There are endless possible inputs but only a limited number of outputs. Think of more people than lockers: some people have to share. The goal for a strong function is that <em>actually finding</em> two that share is not practical with realistic computing power. NIST calls this <a href="https://csrc.nist.gov/glossary/term/cryptographic_hash_function">collision resistance</a>.</p>
+<div class="box misconception"><span class="label">A common mix-up</span>
+<p>"Two nearly identical inputs should have nearly identical hashes." This feels natural because most things work that way: nudge a volume knob and the sound changes a little. A strong hash is designed to behave differently. You can't look at two hashes and tell how close their inputs were. It is also not a "similarity score."</p></div>
+<div class="check" data-check><span class="label">Check yourself</span>
+<p>You hash "blue42" with SHA-256 on Monday, then hash exactly "blue42" again on Friday. What should you expect?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="The date is not part of the input, and the function adds no randomness of its own.">A new hash, since time has passed</button></li>
+<li><button type="button" data-correct="false" data-why="A big change in output comes from a change in input. Here the input did not change at all.">A very different hash, by avalanche effect</button></li>
+<li><button type="button" data-correct="true" data-why="Hash functions are deterministic: identical input gives identical output.">The very same hash as on Monday</button></li>
+</ul><p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>The same hash. The function is deterministic.</p></details></div>
+</section>
+
+<section id="s3">
+<h2>One-way: why there is no "unhash" <span class="section-time">4 min</span></h2>
+<p>Suppose I tell you my toy hash is <strong>24</strong>. What was my word?</p>
+<p>It could be "cat". It could also be "act", which uses the same letters. It could be "x", the 24th letter. The number 24 doesn't say which. The steps threw information away: the order of the letters, how many there were, and any hundreds in the total.</p>
+<p>Compare a smoothie. You can follow the recipe forward easily. There is no step that turns the smoothie back into whole fruit. (Like any analogy, this has limits: a smoothie isn't the same size every time.)</p>
+<p>A cryptographic hash is meant to be a <dfn>one-way function</dfn>: easy to compute forward, but not practical to run backward. In NIST's terms, given an output, it is computationally infeasible to find <a href="https://csrc.nist.gov/glossary/term/cryptographic_hash_function">any input that maps to it</a>. "Computationally infeasible" means that it would take far more computing work than anyone can realistically do.</p>
+<p>Our toy is <em>not</em> one-way in that strong sense. It loses information, so you can't know which word I used. But you can easily invent <em>some</em> input that gives 24, such as "x". A strong hash must block that too.</p>
+<p>So hashing is not a kind of encryption. OWASP, a well-known application security group, puts it plainly: it is <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">impossible to "decrypt" a hash</a> to get the original value back. There is no decryption step and no key that unlocks it.</p>
+<figure>
+<svg viewBox="0 0 640 330" role="img" aria-labelledby="f2"><title id="f2">Encoding and encryption have a way back; hashing has none</title>
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<path d="M170 55H455M447 48l8 7-8 7M455 75H170M178 68l-8 7 8 7"/><path d="M170 165H455M447 158l8 7-8 7M455 185H170M178 178l-8 7 8 7"/><path d="M170 275H455M447 268l8 7-8 7" style="stroke:var(--accent);stroke-width:3"/>
+<rect x="20" y="40" width="150" height="50" rx="8"/><rect x="455" y="40" width="165" height="50" rx="8"/><rect x="20" y="150" width="150" height="50" rx="8"/><rect x="455" y="150" width="165" height="50" rx="8"/><rect x="20" y="260" width="150" height="50" rx="8"/><rect x="455" y="260" width="165" height="50" rx="8"/></g>
+<g fill="currentColor" font-family="system-ui,sans-serif" font-size="19" text-anchor="middle"><text x="95" y="71">original</text><text x="537" y="71">encoded</text><text x="312" y="30">Encoding: known method, no key</text><text x="95" y="181">original</text><text x="537" y="181">ciphertext</text><text x="312" y="140">Encryption: way back needs a key</text><text x="95" y="291">original</text><text x="537" y="291">hash</text><text x="312" y="250" style="fill:var(--accent)">Hashing: forward only</text></g></svg>
+<figcaption>Figure 2. Only the bottom row lacks a return arrow.</figcaption>
+</figure>
+<table><thead><tr><th>Tool</th><th>Designed to be reversed?</th><th>What reversing takes</th></tr></thead><tbody>
+<tr><td>Encoding</td><td>Yes</td><td>Knowing the method</td></tr><tr><td>Encryption</td><td>Yes</td><td>The right secret key</td></tr><tr><td>Hashing</td><td>No</td><td>There is no reverse operation</td></tr></tbody></table>
+<div class="box misconception"><span class="label">A common mix-up</span>
+<p>"A hash looks like scrambled text, so someone with the right key can decrypt it." Hashes and ciphertext can both look like random characters, so this is tempting. But looks don't tell you what a tool does. Ask: <em>is there meant to be a way back?</em> For encryption, yes. For hashing, no. Nor can you "decode" a hash by knowing the method: SHA-256's method is public, and that gives you only the forward direction.</p></div>
+<div class="check" data-check><span class="label">Check yourself</span>
+<p>An app must show you your saved home address later. Which tool fits storing that address so it stays protected?</p>
+<ul class="choices">
+<li><button type="button" data-correct="true" data-why="The app needs the original back, and also needs it protected. Encryption does both.">Encryption, because the app needs it back</button></li>
+<li><button type="button" data-correct="false" data-why="A hash cannot be turned back into the address, so the app could never display it.">Hashing, because it is the strongest scrambling</button></li>
+<li><button type="button" data-correct="false" data-why="Encoding can be reversed by anyone who knows the method, so it gives no protection.">Encoding, because the text will look unreadable</button></li>
+</ul><p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>Encryption. OWASP uses an address as an example of data that must be <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">read back later</a>.</p></details></div>
+</section>
+
+<section id="s4">
+<h2>Checking a password without keeping it <span class="section-time">4 min</span></h2>
+<p>If there's no way back, what good is a hash? Here is the clever part: to check a password, a website doesn't need to go back. It can go <em>forward again</em>.</p>
+<div class="box worked"><span class="label">Worked example: Maya's account (toy hash, never use it for real)</span>
+<ol>
+<li><strong>Sign-up.</strong> Maya picks the password "tiger". The site computes 20 + 9 + 7 + 5 + 18 = 59.</li>
+<li><strong>Store.</strong> The site saves 59 next to Maya's name. It does not save "tiger".</li>
+<li><strong>Login.</strong> Maya types "tiger". The site hashes what she typed and gets 59.</li>
+<li><strong>Compare.</strong> The new 59 matches the stored 59, so she gets in.</li>
+<li><strong>A typo.</strong> She types "tigee". The result is 20 + 9 + 7 + 5 + 5 = 46. No match, so no entry.</li>
+</ol></div>
+<p>In short: the password you type is hashed and <a href="https://en.wikipedia.org/wiki/Cryptographic_hash_function">compared with the stored hash</a>. The stored hash is never reversed.</p>
+<p>Why bother? If someone steals the database, they find hashes instead of a ready-to-read list of passwords. OWASP notes that typing a stolen hash into the password box <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">won't log the attacker in</a>. The site hashes whatever is typed into that box. So a typed hash gets hashed again, and the site compares that new result, not the text that was typed.</p>
+<p>The toy has a glaring hole: "tiger" is not the only input that gives 59. Any other word totaling 59 would open Maya's account. This is why real systems need functions where finding such a match is infeasible.</p>
+<figure>
+<svg viewBox="0 0 640 290" role="img" aria-labelledby="f3"><title id="f3">At login, the typed password is hashed and compared with the stored hash</title>
+<g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="20" y="30" width="170" height="60" rx="8"/><rect x="235" y="30" width="170" height="60" rx="8" style="stroke:var(--accent)"/><rect x="450" y="30" width="170" height="60" rx="8"/><rect x="450" y="200" width="170" height="60" rx="8"/><path d="M190 60H232M224 53l8 7-8 7M405 60H447M439 53l8 7-8 7M535 90V197M528 189l7 8 7-8"/></g>
+<g fill="currentColor" font-family="system-ui,sans-serif" font-size="19" text-anchor="middle"><text x="105" y="66">typed: tiger</text><text x="320" y="66">hash it</text><text x="535" y="66">new hash: 59</text><text x="535" y="236">stored hash: 59</text><text x="400" y="150">same? let her in</text></g></svg>
+<figcaption>Figure 3. Every arrow points forward. Nothing turns 59 back into "tiger".</figcaption>
+</figure>
+<div class="check" data-check><span class="label">Check yourself</span>
+<p>Using the toy hash, a site stores 55 for Leo. Leo types "maple" (13, 1, 16, 12, 5). What happens?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="The total is 47. The site compares that with 55, and they differ.">Leo gets in; hashes match</button></li>
+<li><button type="button" data-correct="true" data-why="13 + 1 + 16 + 12 + 5 = 47, which is not 55, so the login is refused.">Leo is refused; hashes differ</button></li>
+<li><button type="button" data-correct="false" data-why="The site never turns 55 back into a word. It only hashes the typed word and compares.">Site decrypts 55; then compares</button></li>
+</ul><p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>"maple" gives 47. That differs from 55, so Leo is refused.</p></details></div>
+</section>
+
+<section id="s5">
+<h2>How an attacker guesses <span class="section-time">4 min</span></h2>
+<p>This is the part of your mission about attackers. We'll keep it at the level of the idea, which is what you need to defend yourself.</p>
+<p>If a hash can't be reversed, can a thief who steals it do nothing? No. The thief can use the same forward trick the website uses. OWASP describes the loop: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">pick a candidate password, calculate its hash, and compare</a> it with the stolen one. This is often called <dfn>cracking</dfn> a hash.</p>
+<p>Think of a bunch of keys and one lock. You don't take the lock apart. You try keys until one turns.</p>
+<p>The thief doesn't start with random gibberish. Guesses can come from lists of common passwords and from passwords <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">leaked from other sites</a>. They can also try many combinations one by one, which is called <dfn>brute force</dfn>.</p>
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-labelledby="f4"><title id="f4">The guessing loop: pick a guess, hash it, compare with the stolen hash, repeat until a match</title>
+<g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="20" y="30" width="170" height="60" rx="8"/><rect x="235" y="30" width="170" height="60" rx="8"/><rect x="450" y="30" width="170" height="60" rx="8" style="stroke:var(--accent)"/><path d="M190 60H232M224 53l8 7-8 7M405 60H447M439 53l8 7-8 7M535 90V165H105V93M98 101l7-8 7 8"/></g>
+<g fill="currentColor" font-family="system-ui,sans-serif" font-size="19" text-anchor="middle"><text x="105" y="66">pick a guess</text><text x="320" y="66">hash it</text><text x="535" y="66">matches?</text><text x="320" y="195">no match: try the next guess</text><text x="320" y="228">match: that guess works</text></g></svg>
+<figcaption>Figure 4. The attacker never reverses the hash. They search forward.</figcaption>
+</figure>
+<p>So your password's guessability matters. A common password may be near the top of a guess list. A long, random one that you use nowhere else is far less likely to be guessed or to turn up in another site's leak. A password manager can create and remember those for you.</p>
+<p>Speed matters too. SHA-256 is a real cryptographic hash, but it is fast, and fast means many guesses quickly. OWASP says fast hashes like it are <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">not suitable for password storage</a> on their own. It recommends deliberately costly <dfn>password hashing</dfn> methods, such as Argon2id. You don't need their settings today.</p>
+<div class="box misconception"><span class="label">A common mix-up</span>
+<p>"Hashes are one-way, so a leaked hashed password is harmless." It's tempting because "can't be reversed" sounds like "can't be found out." But a weak password can be <em>guessed</em> and confirmed without reversing anything. If your password may have leaked, change it, and change it anywhere else you used it.</p></div>
+<div class="check" data-check><span class="label">Check yourself</span>
+<p>Two stolen hashes come from the same function. One password is "password1". The other is 20 random characters. Which is likely to fall first to guessing?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="Using the same function doesn't make the passwords equally easy to guess. The order of guesses matters.">Both fall at about equal speed</button></li>
+<li><button type="button" data-correct="false" data-why="Length and randomness make this one much harder to hit with a guess.">The long random one falls first</button></li>
+<li><button type="button" data-correct="true" data-why="It follows a very common pattern, so a guess list is likely to try it early.">The common short one falls first</button></li>
+</ul><p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>The common one. Guessers try likely passwords early.</p></details></div>
+<aside class="note">Coming next: websites also add a <em>salt</em> to password hashing. It gets its own lesson, so it's fine if the word means little for now.</aside>
+</section>
+
+<section id="s6">
+<h2>Checking that nothing changed <span class="section-time">2 min</span></h2>
+<p>Passwords aren't the only use. An engineer has a large settings file for a machine and wants to know whether a copy is exactly right. Reading both line by line is slow and easy to get wrong.</p>
+<p>Instead, they hash both files with the same strong function and compare the two short results. Comparing hashes can show whether a <a href="https://en.wikipedia.org/wiki/Cryptographic_hash_function">file or message has changed</a>. That's why a hash is often called a <a href="https://csrc.nist.gov/glossary/term/hash_function">fingerprint</a> of the data.</p>
+<p>One caution: this only protects you if the hash you compare against is trustworthy. An attacker who can swap both the file and the posted hash can make them match.</p>
+<div class="check"><span class="label">Think, then check</span>
+<p>Two copies of a machine's firmware (its built-in software) have the same SHA-256 hash. What can you reasonably conclude? Does the match alone prove the software is safe?</p>
+<details><summary>Show the answer</summary>
+<p>You can reasonably treat the copies as identical, because finding two different inputs with the same SHA-256 hash is meant to be infeasible. It doesn't prove they're safe. Two identical copies of bad software match perfectly.</p></details></div>
+</section>
+
+<section id="practice">
+<h2>Put it together <span class="section-time">5 min</span></h2>
+<div class="box worked"><span class="label">Worked example: break the toy</span>
+<p>Maya's stored toy hash is 59. Can we find a different input that gets into the account, without knowing her password?</p>
+<ol>
+<li><strong>Set the goal.</strong> We need letters whose total ends in 59. We don't need her actual word.</li>
+<li><strong>Use big letters first.</strong> Two z's make 26 + 26 = 52.</li>
+<li><strong>Fill the gap.</strong> 59 − 52 = 7, and g is letter 7.</li>
+<li><strong>Test it.</strong> "zzg" hashes to 59. The site would accept it.</li>
+</ol>
+<p>It took a few seconds of arithmetic. We never learned "tiger", yet we got in. A strong cryptographic hash is designed so that no practical shortcut like this exists. That is different from guessing a weak password, which can still work against a strong function because the guesser may hit the real password.</p></div>
+<div class="check"><span class="label">Your turn: break it again</span>
+<p>A toy account stores 31. Build an input that hashes to 31 and is neither "gear" nor "rage". Start with one z, which gives 26. Finish it yourself. Then name which promise of a strong function the toy has broken.</p>
+<details><summary>Show a solution</summary>
+<p>You need 5 more, and e is letter 5, so "ze" works. The toy fails to make it hard to find an input matching a given hash, which is the one-way property. If you started from the known word "gear" and found "ze" as a second match, that also shows how easy the toy makes collisions.</p></details></div>
+<div class="check"><span class="label">Mixed practice: name the idea</span>
+<p>Cover the answers. For each case, say which idea from this lesson is at work.</p>
+<ol>
+<li>Two different photos are found that give the exact same hash.</li>
+<li>You change one comma in a long contract, and its SHA-256 hash looks completely different.</li>
+<li>A thief tries names of popular football teams, hashing each and comparing it with a stolen hash.</li>
+</ol>
+<details><summary>Check all three</summary>
+<p>1: a collision. 2: the avalanche effect. 3: guessing, or cracking. The thief only runs the function forward, so it remains one-way even if a guess succeeds.</p></details></div>
+<div class="box worked"><span class="label">Worked example: judging a claim</span>
+<p>A friend says: "My gaming site hashes passwords, so its staff can decrypt mine if I forget it."</p>
+<ol>
+<li><strong>Name the tool.</strong> The claim is about hashing.</li>
+<li><strong>Ask about the way back.</strong> A hash has no reverse operation and no decryption key.</li>
+<li><strong>Say what the site can do.</strong> It can hash what you type and compare. If you forget, it can let you set a new password and store that new hash.</li>
+<li><strong>Add the limit.</strong> "No decrypting" doesn't mean "unguessable". A weak password could still be found by trying guesses.</li>
+</ol></div>
+<div class="check"><span class="label">Your turn</span>
+<p>Another friend says: "I hashed my diary file and deleted the original. I'll recover it from the hash later. Nobody else can, because only I know I used SHA-256."</p>
+<p>Find what is wrong. First step: name the tool. Now do the rest yourself, aloud or on paper, before you open the solution.</p>
+<details><summary>Show a solution</summary>
+<p><strong>Tool:</strong> hashing. <strong>Way back:</strong> there is none, so the diary can't be recovered from its hash, even by its owner. Knowing which function was used doesn't help. The hash is a short, fixed-length digest, not a locked copy of the file. <strong>Better choice:</strong> encrypt the diary and keep the key safe.</p></details></div>
+</section>
+
+<section id="summary">
+<h2>Summary <span class="section-time">1 min</span></h2>
+<div class="box summary"><ul>
+<li>A hash function turns input of any length into a fixed-length hash.</li>
+<li>The same input gives the same hash. With a strong function, a small change gives a very different one.</li>
+<li>Hashing is one-way. It isn't encryption, and there's nothing to decrypt. A strong function also makes collisions impractical to find.</li>
+<li>A site can check a password by hashing what you type and comparing.</li>
+<li>Attackers can guess, hash and compare, so strong unique passwords and slow password hashing matter.</li>
+</ul>
+<p><strong>Say it in your own words:</strong> Close your eyes or look away. In about three sentences, explain to a family member what hashing is and how it differs from encryption. Include how a login works. Then compare with the list above. You can send me your version in the chat, and I'll tell you what's right and what to tighten.</p></div>
+</section>
+
+<section id="further">
+<h2>Go further</h2>
+<p><strong>Read next:</strong> <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP Password Storage Cheat Sheet</a>. It is my main source for the password side. It's written for developers, so read the opening parts on hashing versus encryption and how hashes are cracked, and skip the settings. It also covers salts, our later topic.</p>
+<ul>
+<li><a href="https://csrc.nist.gov/glossary/term/hash_function">NIST glossary: hash function</a>: formal definitions.</li>
+<li><a href="https://csrc.nist.gov/glossary/term/cryptographic_hash_function">NIST glossary: cryptographic hash function</a>: the security properties.</li>
+<li><a href="https://en.wikipedia.org/wiki/Cryptographic_hash_function">Wikipedia: cryptographic hash function</a>: a broader overview, with more technical depth.</li>
+</ul>
+</section>
+<footer class="closing">
+<p>Anything unclear? Ask me in the chat. I can explain any part again, in another way, or go deeper.</p>
+<p>A short quiz on this lesson is ready (quiz 0002). Ask me for it when you want to check what stuck, ideally after a short break.</p>
+</footer>
+</main>
+<script>
+document.querySelectorAll("[data-check]").forEach(function(box){var bs=box.querySelectorAll("button[data-correct]"),out=box.querySelector(".feedback");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});var r=b.getAttribute("data-correct")==="true";b.classList.add(r?"right":"wrong");out.textContent=(r?"Yes. ":"Not quite. ")+b.getAttribute("data-why")})})});
+</script>
+</body>
+</html>

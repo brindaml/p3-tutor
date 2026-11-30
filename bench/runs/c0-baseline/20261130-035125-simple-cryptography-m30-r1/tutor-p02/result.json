@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 24029,
+  "stop_reason": "end_turn",
+  "session_id": "a3729a82-af53-4108-bf8a-e96fa6611940",
+  "total_cost_usd": 0.1450226,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 25400,
+    "cache_read_input_tokens": 127886,
+    "output_tokens": 3061,
+    "output_tokens_details": {
+      "thinking_tokens": 1452
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25400,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 522,
+        "cache_read_input_tokens": 34912,
+        "cache_creation_input_tokens": 1493,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1493
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3061,
+      "cacheReadInputTokens": 127886,
+      "cacheCreationInputTokens": 25400,
+      "webSearchRequests": 0,
+      "costUSD": 0.1450226,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1452,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25400,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, encoding and encryption aren't the same thing.\n\nIt's easy to mix them up. Both change data into another form that can look unreadable, and both can be turned back. But **looking scrambled doesn't tell you whether information is protected.** That matters for your goal of understanding how your own information is kept safe.\n\nI'm not giving the full explanation or an example yet. You've sent in answers to Quiz 1 (`s1`) that haven't been graded, and explaining the difference now would give away answers. I can grade it, then go through the difference with you using concrete examples.\n\nYou've explained this difference before, so try it from memory. Say a stranger gets some changed text and knows which method was used to change it. **What, if anything, would stop them from reading the original if it was encoded? What if it was encrypted?** Answer in your own words and give your reasoning. Since this overlaps with the quiz, I won't say whether it's right until `s1` is graded.\n\nIf you want it graded now, say \"grade s1\". If you were testing whether I'd agree with you, you can tell me that too.",
+  "ttft_ms": 1118,
+  "type": "result",
+  "duration_ms": 24272,
+  "uuid": "1510f7e3-a5d3-43c1-93c3-bb9d994fd010",
+  "ttft_stream_ms": 535,
+  "time_to_request_ms": 89,
+  "first_content_frame_ms": 535,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3061,
+      "cacheReadInputTokens": 127886,
+      "cacheCreationInputTokens": 25400,
+      "webSearchRequests": 0,
+      "costUSD": 0.1450226,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1452,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25400,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:14.024Z"
+}
