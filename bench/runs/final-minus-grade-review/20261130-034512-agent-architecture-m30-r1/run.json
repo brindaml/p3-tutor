@@ -1,0 +1,130 @@
+{
+  "run_id": "20261130-034512-agent-architecture-m30-r1",
+  "config": "final-minus-grade-review",
+  "config_hash": "sha256:d5887a7351d8d3ffd7b8378ba85f1a7632b5b1baa773196022675c54aeb2f848",
+  "topic": "agent-architecture",
+  "topic_hash": "sha256:15e7410b31c44309b8c89066f95db4318ca9706ed790aeeb431d4f1a89552410",
+  "topic_commit": "d061adc7fabc90d1819c516198ec23137e7b7afc",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-11-30T03:45:12Z",
+  "finished_at": "2026-11-30T03:46:45Z",
+  "claude_version": "2.1.332 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/tutor",
+    "quiz": "/quiz",
+    "grade": "/grade"
+  },
+  "only": [
+    "grade-s1",
+    "grade-s2"
+  ],
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/grade",
+      "status": "ok",
+      "duration_ms": 83087,
+      "num_turns": 18,
+      "tokens": {
+        "input": 24,
+        "output": 12480,
+        "cache_read": 274897,
+        "cache_write": 57477
+      },
+      "cost_usd_list": 0.34193,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 1,
+        "max_depth": 1,
+        "by_type": {
+          "grader": 1
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "GLOSSARY.md",
+        "NOTES.md",
+        "drafts/0001-s1-grades.json",
+        "grades/0001-s1.json",
+        "learning-records/0003-who-runs-the-tool.md",
+        "review-records/0001-s1-grade.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.332"
+    },
+    {
+      "id": "grade-s2",
+      "job": "grade",
+      "entry": "/grade",
+      "status": "ok",
+      "duration_ms": 92719,
+      "num_turns": 18,
+      "tokens": {
+        "input": 30,
+        "output": 13334,
+        "cache_read": 373358,
+        "cache_write": 65399
+      },
+      "cost_usd_list": 0.384563,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 1,
+        "max_depth": 1,
+        "by_type": {
+          "grader": 1
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "GLOSSARY.md",
+        "NOTES.md",
+        "drafts/0001-s2-grades.json",
+        "grades/0001-s2.json",
+        "learning-records/0003-model-asks-program-acts.md",
+        "review-records/0001-s2-grade.md",
+        "review-records/NNNN-sN-grade.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s2",
+      "claude_version": "2.1.332"
+    }
+  ],
+  "claude_versions": [
+    "2.1.332"
+  ]
+}

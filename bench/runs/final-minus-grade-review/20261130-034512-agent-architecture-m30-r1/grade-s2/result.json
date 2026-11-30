@@ -1,0 +1,122 @@
+{
+  "duration_api_ms": 91114,
+  "stop_reason": "end_turn",
+  "session_id": "aa6b361a-5635-49b8-8c9e-ef1134583bcd",
+  "total_cost_usd": 0.3845628,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 33553,
+    "cache_read_input_tokens": 214141,
+    "output_tokens": 4074,
+    "output_tokens_details": {
+      "thinking_tokens": 592
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 33553,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 861,
+        "cache_read_input_tokens": 42787,
+        "cache_creation_input_tokens": 1771,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1771
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 13334,
+      "cacheReadInputTokens": 373358,
+      "cacheCreationInputTokens": 65399,
+      "webSearchRequests": 0,
+      "costUSD": 0.3845628,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2405,
+      "cacheCreationEphemeral5mInputTokens": 31846,
+      "cacheCreationEphemeral1hInputTokens": 33553,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 18,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've graded your second attempt (`s2`): **3 correct, 2 partial, 1 wrong.** The feedback for each answer is in `grades/0001-s2.json`.\n\n| Question | Result | What to know |\n|---|---|---|\n| q1: what makes an agent | ✅ Correct | |\n| q2: what the model outputs | ✅ Correct | |\n| q3: agent stuck for 40 steps | ❌ Wrong | The program needs a step limit that stops the loop and reports what happened. |\n| q4: number of model calls | 🟡 Partial | 4 is right, but the model doesn't run the tools. The program does. |\n| q5: what happens to a tool result | ✅ Correct | |\n| q6: how the model picks a tool | 🟡 Partial | The name is only one clue. It also uses the tool's description and parameters. |\n\n**Summary:** Four days later and from memory, you still knew what makes an agent, that the model sends a tool request, and why the result goes back to it. The main thing to work on is **which jobs belong to the model and which to the program**. Your q2 answer was right, but your q4 reason had the model running the tools. On q3, you also left a stuck loop running without the program stepping in.\n\n```\nrequest → MODEL asks → PROGRAM runs → result → MODEL again → ... → final answer\n                    (PROGRAM can stop the loop at a step limit)\n```\n\n**Next step:** Sketch this loop for the q4 question about the laser cutter:\n1. Label each step **MODEL** or **PROGRAM**.\n2. Mark where a step limit would stop the loop.\n3. For each of the three tools, write a three-line card: its name, what it does and what it needs.\n\nI also added a learning record (`learning-records/0003-model-asks-program-acts.md`), updated `NOTES.md` and started `GLOSSARY.md` with \"agent\" and \"tool request\". I didn't grade your first attempt, `s1`.\n\nThe grader also saved a file under the wrong name, `review-records/NNNN-sN-grade.md`. It says it couldn't delete it, and that the file now only points to the correct one, `review-records/0001-s2-grade.md`. You can safely delete the misnamed file. A draft copy of the grades is also still in `drafts/`.\n\nDo you want to try the sketch here in the chat so I can check it?",
+  "ttft_ms": 1233,
+  "type": "result",
+  "duration_ms": 92058,
+  "uuid": "507b492b-03f2-40ec-8fda-d2830a2fb112",
+  "ttft_stream_ms": 672,
+  "time_to_request_ms": 88,
+  "first_content_frame_ms": 673,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 13334,
+      "cacheReadInputTokens": 373358,
+      "cacheCreationInputTokens": 65399,
+      "webSearchRequests": 0,
+      "costUSD": 0.3845628,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2405,
+      "cacheCreationEphemeral5mInputTokens": 31846,
+      "cacheCreationEphemeral1hInputTokens": 33553,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:14.024Z"
+}
