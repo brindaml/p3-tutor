@@ -122,4 +122,6 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-TODO: your answer to prompt 9.
+I tried the cheaper-tutor stretch so it switched the visual designer from Sonnet to Haiku and everything else was the same. 
+The scores did not change after doing this, and I found the figures to be comparable and not really worth the price difference, so I would have kept cheaper. 
+Final use 7.0M tokens and cheaper used 6.1M tokens averaged between two runs, and I think that saving the 1M tokens was worth the slight drop in visual designer. 
