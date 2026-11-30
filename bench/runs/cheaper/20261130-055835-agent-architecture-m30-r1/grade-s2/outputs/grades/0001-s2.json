@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. You picked the loop, and that's the thing that makes an agent:\n\nmodel picks an action → PROGRAM runs it → PROGRAM sends the result back → model picks again (until it stops)\n\n'A longer, more detailed prompt' only changes what the model reads. By itself, nothing gets run or fed back.\n\n'Automatic memory of every earlier conversation' is wrong because memory isn't automatic: it has to be built around the model, and remembering past chats doesn't make anything act.\n\n'A larger model' with a huge context window can take in more per call, but one big call is still one call."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model outputs a request: the tool's name plus the arguments (laser cutter, tomorrow's date). Think of a server at SUR writing an order ticket: writing the ticket doesn't cook the food. The kitchen does that, and here the program is the kitchen.\n\nmodel: writes request → program: runs check_calendar → result goes back to the model\n\n'The calendar entries, which it read by opening the booking system' is wrong because the model only produces text. It can't open anything, and entries it wrote before any tool ran would be made up.\n\n'Nothing yet; the program notices' is wrong because the model makes the decision to use the tool and has to say so in its output.\n\n'The Python code inside check_calendar, so it can run it' is wrong because the model never runs tools; the program already has the code."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong. You picked 'No change; left to run longer, it will eventually fix the bug.' The belief behind it is that an agent will get there if it keeps going, so it doesn't need a way to stop. That's tempting because the loop does let an agent try, see a failure and adjust. But here it has made the same edit and hit the same failing test, with all of it in view. Nothing suggests step 41 will differ, and every extra model call costs money from your team's small budget.\n\nThe right choice is 'A step limit that stops the loop and reports.' It won't fix the bug, but it ends the waste so a person can step in.\n\nstep → under the limit? yes: keep going | no: STOP and report\n\nThink of the five-minute clock in NHL regular-season overtime: when it runs out, overtime ends, even if a team looks close to scoring.\n\n'A model with a larger context window' doesn't help because all 40 steps already fit.\n\n'A longer system prompt' telling it to try harder is just more text for the model to read. It gives the program no way to end the loop."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your number, 4, is right, and so is your count: three calls that each lead to one tool, then a 4th that writes the answer.\n\nYour reason is wrong: the model runs none of the tools. It only writes requests, like the one you picked in q2. That's why this isn't full credit: the number is right, but who does the work is wrong. Back at SUR, the server writes the ticket and the kitchen cooks. Your reason has the server cooking.\n\ncall 1: model asks for check_calendar → PROGRAM runs it\ncall 2: model asks for search_manuals → PROGRAM runs it\ncall 3: model asks for check_training_record → PROGRAM runs it\ncall 4: model writes the final answer\n\nIt's tempting to say the model runs them because from the outside, 'the assistant checked the calendar' looks like one actor doing everything.\n\nThat same picture can lead to the answer 1: one question, one reply, so all three lookups must happen inside one call. They can't: the model needs a new call to see each result."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and you got both halves. What happens: the result goes back in as input for the model's next turn; the program puts it there and calls the model again. Why: so the model can use it to figure out what to do next. That next move can be another tool request or the final answer.\n\ntool result → into the model's input → model called again → next request OR final answer\n\nYour group chat comparison works for taking turns.\n\nA tempting wrong idea is that the program just shows the result to the user. It's tempting because the user is the one waiting for an answer. But then the model never gets to use the result."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right. The name is one thing the model sees, and a clear name like check_calendar does help it choose. But 'By the name' is incomplete: you left out the description. The program gives the model each tool's description: what it does and what parameters it takes. The model picks the one that fits what it needs.\n\ntool = name + what it does + parameters (e.g. machine, date)\n\nA name alone can mislead. 'check_calendar' could mean machine bookings, staff shifts or workshop events. A description such as 'Looks up whether a machine is booked on a given date' settles it. It's like a Minecraft chest labelled 'iron': ore, ingots or armor? A second sign that spells it out tells you without opening the chest.\n\nAnother tempting idea is that the model reads or runs the tool's code to work out what it does, since that's where a programmer might look to check a function. It doesn't: it goes on the text it's given. This matters for your mission, because writing clear tool descriptions is one of your goals."
+    }
+  ],
+  "summary": "Blunt version: you've got the core loop. You identified what makes an agent, you know the model outputs a tool request, and you explained why the result goes back to it.\n\nThe one thing to work on is the split between the MODEL and the PROGRAM around it. Your q4 reason had the model running the tools, but the program runs every one.\n\nmodel: requests or answers ⇄ program: runs tools, returns results\n\nAlso, q3 was wrong: more steps don't guarantee a fix, so a loop needs a stopping rule such as a step limit. A smaller fix for q6: the model goes on each tool's description, not only its name.\n\nNext step: sketch the loop for 'Is the laser cutter free tomorrow at 3 pm, and do I need training?' Label every arrow MODEL or PROGRAM, then mark where the step limit is checked and what gets reported if it's hit."
+}

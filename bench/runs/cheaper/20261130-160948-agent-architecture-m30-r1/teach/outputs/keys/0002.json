@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A stored log affects the model only when its content is put in the call's input. Picking a treats saved as known; b assumes the model remembers earlier calls; d is false because stored logs can be loaded."
+    },
+    {
+      "id": "q2",
+      "answer": 500,
+      "tolerance": 0,
+      "rationale": "8,000 - 1,500 - 4,200 - 3 x 600 = 500. An answer of 2,300 leaves out the chunks; 6,500 leaves out the history and chunks."
+    },
+    {
+      "id": "q3",
+      "answer": "keyword search",
+      "accepted": ["keyword", "keyword search.", "key word search", "keyword-based search", "BM25"],
+      "rationale": "Keyword search matches the words or codes themselves; embedding search matches meaning and can miss an exact string."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "The exact wording must come from the stored original and be placed back in context. A summary or a larger window cannot restore text that is not sent."
+    },
+    {
+      "id": "q5",
+      "answer": "save it outside the context, then load it into the new session's context",
+      "accepted": ["save it and load it", "save it and then load it back into context", "store it and put it back into the model's input"],
+      "rationale": "Both halves are needed: persist the fact outside the window, and later put it into the model's input (loading or retrieving it). Naming only saving is partial."
+    }
+  ]
+}

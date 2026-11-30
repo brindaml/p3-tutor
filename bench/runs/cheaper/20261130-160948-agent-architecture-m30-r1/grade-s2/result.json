@@ -1,0 +1,123 @@
+{
+  "duration_api_ms": 213721,
+  "stop_reason": "end_turn",
+  "session_id": "00d21f22-824f-4204-9754-e13d1b644411",
+  "total_cost_usd": 0.6876513999999999,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 31744,
+    "cache_read_input_tokens": 213850,
+    "output_tokens": 4407,
+    "output_tokens_details": {
+      "thinking_tokens": 866
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31744,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 773,
+        "cache_read_input_tokens": 40720,
+        "cache_creation_input_tokens": 2029,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2029
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 31514,
+      "cacheReadInputTokens": 478414,
+      "cacheCreationInputTokens": 110788,
+      "webSearchRequests": 0,
+      "costUSD": 0.6876513999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8495,
+      "cacheCreationEphemeral5mInputTokens": 79044,
+      "cacheCreationEphemeral1hInputTokens": 31744,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 2,
+    "spawned_by_subagents": 2,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded `s2`: 3 correct, 2 partial and 1 wrong. The feedback for each answer is in `grades/0001-s2.json`.\n\n| Question | Topic | Verdict |\n|---|---|---|\n| q1 | What makes something an agent | Correct |\n| q2 | What the model outputs when it uses a tool | Correct |\n| q3 | Safeguard for a stuck agent | **Wrong:** running longer won't necessarily fix it |\n| q4 | Counting model calls | **Partial:** 4 is right, but the model never runs tools; the program does |\n| q5 | What happens to a tool's result | Correct |\n| q6 | How the model picks a tool | **Partial:** the name helps, but you left out the description, especially what the tool does |\n\n**Summary:** You've got the basic shape of the agent loop. The model asks for a tool, and the result goes back in so it can decide what to do next. On q4, your reason mixed up who runs the tools, even though you got that split right on q2. \n\nThe main thing to work on is **stopping conditions**. An agent repeating the same failed step needs the program to end the run. Otherwise it can keep using up your model budget.\n\n**Next step:** on paper, draw your laser cutter request as a loop. Label each box **MODEL** or **PROGRAM**, then add a step limit and what it reports when reached. Here's the basic shape to build from:\n\n```\nMODEL: ask for a tool, or give the final answer ──final answer──> done\n  │ tool request\n  ▼\nPROGRAM: run the tool and keep the result\n  │\n  ▼\nPROGRAM: step limit reached? ──yes──> STOP and report what happened\n  │ no\n  └──> back to MODEL, with the result\n```\n\nI also added learning record 0003, updated `NOTES.md` and started `GLOSSARY.md` with \"model call\" and \"tool result\". Your first attempt, `s1`, is still ungraded.\n\nThe grades went through the limit of two reviews. The fixes from the second one are in the final file, but they weren't reviewed again.",
+  "ttft_ms": 1125,
+  "type": "result",
+  "duration_ms": 215002,
+  "uuid": "d0fec203-7603-4b15-a28a-0e1f401c49da",
+  "ttft_stream_ms": 619,
+  "time_to_request_ms": 110,
+  "first_content_frame_ms": 619,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 31514,
+      "cacheReadInputTokens": 478414,
+      "cacheCreationInputTokens": 110788,
+      "webSearchRequests": 0,
+      "costUSD": 0.6876513999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8495,
+      "cacheCreationEphemeral5mInputTokens": 79044,
+      "cacheCreationEphemeral1hInputTokens": 31744,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:13.256Z"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent? Picture an AI helper that handles jobs, including guest messages, at SUR, Lisa Vanderpump's West Hollywood restaurant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In one proposed design for guest messages to SUR, a model call tags each as booking, allergy or complaint. A developer has already coded what happens, step by step, under each tag, and the program follows it. What is this whole design, and why?",
+      "options": [
+        {"id": "a", "text": "Agent, because the model's tag selects the steps"},
+        {"id": "b", "text": "Agent, because the program can take different paths"},
+        {"id": "c", "text": "Workflow, because code fixes what each tag runs"},
+        {"id": "d", "text": "Workflow, because each message gets only one tag"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "SUR compares two designs for menu questions. In Design 1, code makes one model call to identify the dish, code looks up the dish, then code makes a second model call to write the reply. In Design 2, each model call either requests one tool or writes the final reply; a typical question takes 4 tool requests, then the reply. With 300 typical questions a night at 1 cent per model call, how many more dollars per night does Design 2 cost?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "At every closing, SUR's AI helper pulls the register sales, then has a model summarize servers' messy shift notes, then emails Lisa both. In trials, a fixed workflow and an agent both did this correctly. What is the strongest reason to choose the workflow?",
+      "options": [
+        {"id": "a", "text": "It can invent new steps when nights get unusual"},
+        {"id": "b", "text": "It runs the same path, so testing is easier"},
+        {"id": "c", "text": "It needs no model, even for the messy notes"},
+        {"id": "d", "text": "It never makes any mistakes when summarizing the notes"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Lisa has four more jobs for SUR's AI helper. For which job is an agent's extra cost most justified, compared with a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Find who started a rumor, with no known list of witnesses"},
+        {"id": "b", "text": "Read every guest's free-written party RSVP and update the list"},
+        {"id": "c", "text": "Sort each long, angry complaint email into one of three folders"},
+        {"id": "d", "text": "Turn each server's rambling voice memo into a short shift report"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "SUR's AI helper has a part built as an agent that chats with unhappy guests and can offer a free bottle of rosé. Lisa's rule is that no offer may ever be sent without a manager's approval on record, which code can look up. Which design makes sure of this while the agent still runs the chat?",
+      "options": [
+        {"id": "a", "text": "Prompt the agent to confirm approval before sending any offer"},
+        {"id": "b", "text": "Have the send tool's code block any offer lacking approval"},
+        {"id": "c", "text": "Have code audit each night for offers sent without approval"},
+        {"id": "d", "text": "Give the agent an approval-check tool to use before offering"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "SUR is considering two designs for separate jobs. In A, code has a model draft a party toast, then keeps asking it for a redraft until the code counts under 60 words or reaches 5 tries. In B, a model gets the goal of covering a server's shift, plus schedule and texting tools. Tonight it checked the schedule, chose to text one server, read their yes, and decided it was done. Which is an agent? Answer with only A, B, both or neither."
+    }
+  ]
+}

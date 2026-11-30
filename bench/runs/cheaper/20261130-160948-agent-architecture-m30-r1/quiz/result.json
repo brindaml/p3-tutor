@@ -1,0 +1,178 @@
+{
+  "duration_api_ms": 315598,
+  "stop_reason": "end_turn",
+  "session_id": "6c3978b9-0027-4a29-bc9b-c16ce3799a0c",
+  "total_cost_usd": 0.798514905,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 57496,
+    "cache_read_input_tokens": 496106,
+    "output_tokens": 21897,
+    "output_tokens_details": {
+      "thinking_tokens": 7128
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 57496,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 621,
+        "cache_read_input_tokens": 64324,
+        "cache_creation_input_tokens": 4177,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4177
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 40,
+      "outputTokens": 41145,
+      "cacheReadInputTokens": 596201,
+      "cacheCreationInputTokens": 95438,
+      "webSearchRequests": 0,
+      "costUSD": 0.7959891000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 16833,
+      "cacheCreationEphemeral5mInputTokens": 37942,
+      "cacheCreationEphemeral1hInputTokens": 57496,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2075,
+      "cacheReadInputTokens": 3128,
+      "cacheCreationInputTokens": 11653,
+      "webSearchRequests": 0,
+      "costUSD": 0.002525805,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 785,
+      "cacheCreationEphemeral5mInputTokens": 11653,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01MrpTmLYbbzwoBagkvzWAme",
+      "tool_input": {
+        "file_path": "/private/var/folders/05/3_w91ql165q60sf86bxd3y0c0000gn/T/p3-7fyedkah/keys/0001.json"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01XTSicmyk8a665qcvYKcnc2",
+      "tool_input": {
+        "command": "cd /private/var/folders/05/3_w91ql165q60sf86bxd3y0c0000gn/T/p3-7fyedkah/drafts && python3 -I - <<'E'\np='0002-quiz.json';s=open(p).read()\na=\"Send the host tonight's reservation list at 4 pm\";c=\"Trace a rumor's source by following leads in replies\"\ns=s.replace(a,'@@').replace(c,a).replace('@@',c);open(p,'w').write(s)\nk='0002-key.json';s=open(k).read().replace('\"id\": \"q4\",\\n      \"answer\": \"c\"','\"id\": \"q4\",\\n      \"answer\": \"a\"');open(k,'w').write(s)\nE",
+        "description": "Move the correct option in question four"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01YQkB6pZt6ASxxMgo9S2Msv",
+      "tool_input": {
+        "file_path": "/private/var/folders/05/3_w91ql165q60sf86bxd3y0c0000gn/T/p3-7fyedkah/keys/0001.json"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 31,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your quiz is ready whenever you are: `quizzes/0002.json`. It has six questions on O4, telling workflows and agents apart and deciding when a fixed workflow is better. All six are about an imagined AI helper at SUR, Lisa Vanderpump's restaurant.\n\n**This quiz is ahead of your lessons.** You haven't had one on workflows and agents yet, so treat it as a check of what you can already work out. I based it on the objective and Anthropic's article [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents).\n\n- **Reviews:** it went through both allowed reviews. I made more changes after the second one, and only I have checked those. The reviewer might still find some right answers too easy to spot from their wording, especially where a question depends on the main workflow-versus-agent difference. A high score alone won't show you've mastered it.\n- **Old answer key:** I was blocked from reading the key for quiz 0001, so I left it alone. The reviewer said a search during its first review still showed it a few lines of that key. It said it didn't use them, and its report didn't include them. If you maintain this tutor setup, that gap in the block is worth fixing, since searches can get past it.\n- **Mistake tracking:** the new key doesn't tag wrong options with misconception IDs. I found none in the files I read, and new ones might clash with IDs in the old key. It describes the likely mistakes in words instead.\n\nMy notes on both reviews are in `review-records/0002-quiz.md`.\n\n**Question for you:** do you want to take the quiz here in the chat now, or after a lesson on O4?",
+  "ttft_ms": 1235,
+  "type": "result",
+  "duration_ms": 317401,
+  "uuid": "ff32b693-9347-42bf-9e17-99dbc72ad6d2",
+  "ttft_stream_ms": 616,
+  "time_to_request_ms": 120,
+  "first_content_frame_ms": 616,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 40,
+      "outputTokens": 41145,
+      "cacheReadInputTokens": 596201,
+      "cacheCreationInputTokens": 95438,
+      "webSearchRequests": 0,
+      "costUSD": 0.7959891000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 16833,
+      "cacheCreationEphemeral5mInputTokens": 37942,
+      "cacheCreationEphemeral1hInputTokens": 57496,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2075,
+      "cacheReadInputTokens": 3128,
+      "cacheCreationInputTokens": 11653,
+      "webSearchRequests": 0,
+      "costUSD": 0.002525805,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 785,
+      "cacheCreationEphemeral5mInputTokens": 11653,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:13.256Z"
+}

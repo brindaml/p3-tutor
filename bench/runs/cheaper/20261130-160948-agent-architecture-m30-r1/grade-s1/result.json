@@ -1,0 +1,123 @@
+{
+  "duration_api_ms": 213602,
+  "stop_reason": "end_turn",
+  "session_id": "0fddae15-4ed8-4387-a76c-daeed09cae85",
+  "total_cost_usd": 0.7047866000000003,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 31436,
+    "cache_read_input_tokens": 174047,
+    "output_tokens": 3867,
+    "output_tokens_details": {
+      "thinking_tokens": 522
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31436,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 653,
+        "cache_read_input_tokens": 40269,
+        "cache_creation_input_tokens": 2172,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2172
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 30824,
+      "cacheReadInputTokens": 460186,
+      "cacheCreationInputTokens": 121316,
+      "webSearchRequests": 0,
+      "costUSD": 0.7047866000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8305,
+      "cacheCreationEphemeral5mInputTokens": 89880,
+      "cacheCreationEphemeral1hInputTokens": 31436,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 2,
+    "spawned_by_subagents": 2,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've saved the grades and updated your notes, glossary and learning records. Next is your summary.\n\nRiley, you got **2 correct (q1, q3), 2 partial (q5, q6) and 2 wrong (q2, q4)**. Feedback for each answer is in `grades/0001-s1.json`.\n\n**What you've got:**\n- You picked the loop as what makes something an agent.\n- You picked a step limit as the safeguard for a stuck agent.\n- You explained that the model chooses a tool using the list of names and descriptions.\n- You know a tool's result goes back to the model, but you didn't say why.\n\n**What to work on: who does what.** The model only produces output, such as a request for a tool. It doesn't run the tool itself, which is where q2 and q4 went wrong. Your program does these jobs:\n1. It runs the tool.\n2. It adds the result to the model's input.\n3. It calls the model again, so the model can request another tool or write the final answer (the \"why\" missing from q5).\n\nThe model also doesn't remember earlier sessions on its own (q6). Your program has to save that information and give it back to the model.\n\n`model: asks → program: runs the tool → program: sends the result back → model: asks again or answers`\n\n**Next step:** sketch the laser cutter request from q4 in two columns, \"model\" and \"program\". Draw an arrow for each handoff, number each model call and say why each result goes back. The feedback for q4 walks through this, so try your sketch before rereading it.\n\n**About the files:**\n- **Review:** the grader's draft went through the limit of two reviews, and neither changed a verdict or misconception label. The fixes made after the second review weren't reviewed again. The details are in `review-records/0001-s1-grade.md`.\n- **Your second attempt:** `submissions/s2.json`, taken four days later, is still ungraded. This feedback only reflects your first attempt, so you may have improved since then.\n\nDo you want me to grade `s2` next, to see whether the who-does-what mix-up still shows up?",
+  "ttft_ms": 1125,
+  "type": "result",
+  "duration_ms": 214864,
+  "uuid": "f377d67c-40a3-47af-9c6c-6a06439413d1",
+  "ttft_stream_ms": 587,
+  "time_to_request_ms": 121,
+  "first_content_frame_ms": 587,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 30824,
+      "cacheReadInputTokens": 460186,
+      "cacheCreationInputTokens": 121316,
+      "webSearchRequests": 0,
+      "costUSD": 0.7047866000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8305,
+      "cacheCreationEphemeral5mInputTokens": 89880,
+      "cacheCreationEphemeral1hInputTokens": 31436,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:13.256Z"
+}

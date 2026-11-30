@@ -1,0 +1,74 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent at SUR?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In a made-up twist on Vanderpump Rules, Lisa is adding model-powered helpers at her restaurant SUR. In one, a model call labels each guest message, and a Python if/else checks the label. For \"reservation\", the program checks the booking calendar; for \"private party\", it looks up open party dates; for \"complaint\", it saves the message to the manager's log. In every case, it then makes a second model call to draft a reply. Which answer correctly classifies this helper and says why?",
+      "options": [
+        {"id": "a", "text": "Agent, since the model routes each message"},
+        {"id": "b", "text": "Agent, since different labels get different steps"},
+        {"id": "c", "text": "Workflow, since the program fixes what follows"},
+        {"id": "d", "text": "Workflow, since the model runs only twice"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "SUR's party-request agent gets two kinds of request. Each month, 300 are standard quotes: every one needs the date checked, a price copied from the set party menu, and a quote email drafted. Another 100 are custom parties, where each answer from the guest or a vendor changes what must be looked up next. Lisa moves only the kind suited to a fixed workflow onto one, and the agent keeps the other. On the moved kind, the agent averaged 7 model calls per request, the workflow uses 2, and both do the job equally well. Every model call costs $0.02. How many dollars a month does the move save?",
+      "unit": "dollars per month"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Each night, a SUR helper must total the register's sales, split tips by hours worked, then email Lisa a summary written by a model. In tests, a fixed workflow and an agent both did this correctly. Setting cost aside, which is a sound reason to choose the workflow?",
+      "options": [
+        {"id": "a", "text": "It runs the same testable path every night"},
+        {"id": "b", "text": "It makes the model's written summary more accurate"},
+        {"id": "c", "text": "It makes the model write identical summaries nightly"},
+        {"id": "d", "text": "It lets the helper use more tool types"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "SUR's bill-adjustment helper is an agent with a tool that takes money off a guest's bill. Its prompt says to get a manager's approval before taking off more than $50, but one night it took off $80 without asking. Which change makes sure that rule holds every time?",
+      "options": [
+        {"id": "a", "text": "Rewrite the prompt to stress the limit"},
+        {"id": "b", "text": "Have code reject unapproved discounts over $50"},
+        {"id": "c", "text": "Have code remind the model about limits"},
+        {"id": "d", "text": "Have the model double-check before each discount"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "SUR's menu helper writes a description for a new cocktail. One model call writes a draft, and a second model call marks it \"pass\" or \"fail\" against the house style. The program's code sends each failed draft back for a rewrite, and stops after a pass or the third draft. Some cocktails need one draft and others need three. Which answer correctly classifies this helper and says why?",
+      "options": [
+        {"id": "a", "text": "Agent, since it loops until a draft passes"},
+        {"id": "b", "text": "Agent, since a model judges every single draft"},
+        {"id": "c", "text": "Workflow, since a three-draft limit caps its cost"},
+        {"id": "d", "text": "Workflow, since code decides what happens after marking"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "SUR's stock helper is asked why Saturday's lime count came up short. It has tools for reading sales records, delivery notes and staff messages. After each result, the model chooses which tool to use next, with what search, or whether to report an answer. The program's code runs each requested tool and stops the run after 15 steps if no answer has come. Which answer correctly classifies this helper and says why?",
+      "options": [
+        {"id": "a", "text": "Workflow, since code is what runs each tool"},
+        {"id": "b", "text": "Workflow, since code can force it to stop"},
+        {"id": "c", "text": "Agent, since the model chooses each next move"},
+        {"id": "d", "text": "Agent, since it has several tools to use"}
+      ]
+    }
+  ]
+}

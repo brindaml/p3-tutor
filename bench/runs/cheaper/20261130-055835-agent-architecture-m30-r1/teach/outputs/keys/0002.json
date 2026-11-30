@@ -1,0 +1,10 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "c", "rationale": "Everything in the request counts, including instructions and tool definitions, and so does the reply being generated."},
+    {"id": "q2", "answer": 13500, "tolerance": 0, "rationale": "3,000 + 5,000 + 5,500 = 13,500. An answer of 5,500 counts only the last call."},
+    {"id": "q3", "answer": "a", "rationale": "A fact carries across sessions only if it is saved and loaded back into the input."},
+    {"id": "q4", "answer": "the summary can lose a detail that matters later", "accepted": ["important details can be lost", "it may drop information needed later", "loss of important detail"], "rationale": "A summary may omit or distort details, so later answers can be missing information or be wrong."},
+    {"id": "q5", "answer": "d", "rationale": "Only the retrieved chunks from the manual are in view, and search can miss a relevant page."}
+  ]
+}

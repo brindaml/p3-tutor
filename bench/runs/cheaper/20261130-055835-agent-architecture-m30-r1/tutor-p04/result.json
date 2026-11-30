@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 19064,
+  "stop_reason": "end_turn",
+  "session_id": "c42e97d3-7290-4f31-a3d5-3396c4f644d0",
+  "total_cost_usd": 0.1368813,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 25306,
+    "cache_read_input_tokens": 116473,
+    "output_tokens": 2399,
+    "output_tokens_details": {
+      "thinking_tokens": 563
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25306,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 395,
+        "cache_read_input_tokens": 35454,
+        "cache_creation_input_tokens": 857,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 857
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2399,
+      "cacheReadInputTokens": 116473,
+      "cacheCreationInputTokens": 25306,
+      "webSearchRequests": 0,
+      "costUSD": 0.1368813,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 563,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25306,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01Wsmkz5zWD2RiRNkvpMVbve",
+      "tool_input": {
+        "command": "cd /private/var/folders/05/3_w91ql165q60sf86bxd3y0c0000gn/T/p3-wgbd8bd9; for f in MISSION.md PREFERENCES.md NOTES.md learning-records/*; do echo \"== $f\"; cat $f; done; echo \"== FORMATS\"; cat FORMATS.md; cat .claude/skills/teach/references/LEARNING-RECORD-FORMAT.md"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Neither yet: more agents don't always give better results, so start with **one**.\n\nIt's easy to think more agents means more help. But think of *Vanderpump Rules*: something said at SUR gets passed from person to person, and by the reunion key context is missing. Agents can lose context too, because each one knows only what's in its own input. (Unlike the cast, they don't need a motive to leave things out.)\n\n```\nONE:    student → [agent + tools] → answer\n\nSEVERAL: student → [lead] → [manuals agent] ─┐\n                     │    → [booking agent] ─┤\n                     └──────── combine ←─────┘\n              every handoff can drop details\n```\n\nExtra agents also usually mean more model calls, which matters on your sponsor's budget.\n\nSplitting *can* pay off when there's a clear reason, such as large independent jobs that can run in parallel, or one agent doing worse because it's juggling too many instructions and tools. At your design review, say: \"We'll build one, test it on real student questions, and split only if the tests show a problem that splitting should fix.\" Then compare quality **and** cost.\n\n**Your turn:** a teammate wants a separate \"calendar agent.\" What evidence would you ask for before agreeing?",
+  "ttft_ms": 1379,
+  "type": "result",
+  "duration_ms": 19611,
+  "uuid": "9adb7641-0e0a-4025-9dbb-4981d3a4603d",
+  "ttft_stream_ms": 847,
+  "time_to_request_ms": 127,
+  "first_content_frame_ms": 848,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2399,
+      "cacheReadInputTokens": 116473,
+      "cacheCreationInputTokens": 25306,
+      "webSearchRequests": 0,
+      "costUSD": 0.1368813,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 563,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25306,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:13.380Z"
+}

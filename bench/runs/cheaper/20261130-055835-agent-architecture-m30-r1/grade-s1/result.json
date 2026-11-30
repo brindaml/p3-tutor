@@ -1,0 +1,123 @@
+{
+  "duration_api_ms": 225899,
+  "stop_reason": "end_turn",
+  "session_id": "548f73ba-3052-489b-8dfa-7d0e5e29579a",
+  "total_cost_usd": 0.7059667999999999,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 31403,
+    "cache_read_input_tokens": 166102,
+    "output_tokens": 4362,
+    "output_tokens_details": {
+      "thinking_tokens": 917
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31403,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 849,
+        "cache_read_input_tokens": 40096,
+        "cache_creation_input_tokens": 2312,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2312
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 40,
+      "outputTokens": 32794,
+      "cacheReadInputTokens": 430723,
+      "cacheCreationInputTokens": 115108,
+      "webSearchRequests": 0,
+      "costUSD": 0.7059667999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9814,
+      "cacheCreationEphemeral5mInputTokens": 83705,
+      "cacheCreationEphemeral1hInputTokens": 31403,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 2,
+    "spawned_by_subagents": 2,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 18,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded your first attempt at quiz 0001: **2 correct, 2 partly right, 2 wrong.** Feedback for each answer is in `grades/0001-s1.json`.\n\n| Question | Result |\n|---|---|\n| q1: what makes something an agent | ✅ Correct |\n| q2: what the model outputs to use a tool | ❌ Wrong: the model doesn't run tools itself (M4) |\n| q3: stopping a stuck agent | ✅ Correct |\n| q4: number of model calls | ❌ Wrong: it's 4, not 1 (M4) |\n| q5: what happens to a tool result | 🟡 Partly right: you didn't say why it goes back to the model |\n| q6: how the model picks a tool | 🟡 Partly right: tool descriptions are right, but the model doesn't remember past sessions on its own (M3) |\n\n**Summary:** you know an agent works in a loop (q1) and needs a way to stop (q3). The main thing to work on is **who does what**. The model only *asks* for a tool. Your program runs it, sends the result back and calls the model again. Mixing up those jobs caused both wrong answers.\n\n```\nModel: asks for a tool → Program: runs it → Program: calls the model again with the result\n        ↑___________________________________________________________________|\n                         (repeats until the model writes its final answer)\n```\n\n**Next step:** trace this request: \"Check whether the 3D printer is free Saturday, and if it is, book it for me.\" You have `check_calendar`, and assume there's also a booking tool, `book_machine`.\n- Make two columns, **Model** and **Program**, and put each action in one of them.\n- Number each model call.\n- Write down everything that goes into the model's input on each call.\n\nSend me your trace and we can go through it.\n\n**Records:** I added learning record 0003 and updated `NOTES.md` with what you know and what still needs work. I didn't add any glossary terms; I'd like to see you use them correctly in your own words first.\n\n**Review:** the grades went through two reviews, and neither disputed a result or misconception label. The grader made some fixes after the second review, and those weren't reviewed again.\n\nYour later attempt, `submissions/s2.json`, hasn't been graded, so this shows where you were on your first try. Do you want me to grade it too, to see what changed?",
+  "ttft_ms": 1244,
+  "type": "result",
+  "duration_ms": 227121,
+  "uuid": "3164f6dc-320e-4a81-b72c-a1bb1f913229",
+  "ttft_stream_ms": 750,
+  "time_to_request_ms": 149,
+  "first_content_frame_ms": 750,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 40,
+      "outputTokens": 32794,
+      "cacheReadInputTokens": 430723,
+      "cacheCreationInputTokens": 115108,
+      "webSearchRequests": 0,
+      "costUSD": 0.7059667999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9814,
+      "cacheCreationEphemeral5mInputTokens": 83705,
+      "cacheCreationEphemeral1hInputTokens": 31403,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:13.380Z"
+}

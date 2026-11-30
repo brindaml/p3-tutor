@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+ body{max-width:40rem;margin:0 auto;padding:1.5rem 1rem;font-family:Charter,Georgia,serif;line-height:1.5;background:#fffdf8;color:#1f1d1a}
+ table{width:100%;border-collapse:collapse} th,td{text-align:left;vertical-align:top;padding:.35rem .5rem;border-bottom:1px solid #ccc}
+ a{color:#9a4517}
+ @media (prefers-color-scheme:dark){body{background:#171614;color:#e9e5dc}a{color:#eaa77a}}
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<p><a href="../lessons/0001-what-your-agent-can-see-and-remember.html">Back to the lesson</a></p>
+<h2>Where does it go?</h2>
+<table>
+<tr><th>If the information is…</th><th>Do this</th></tr>
+<tr><td>Needed for the next decision</td><td>Keep it in context</td></tr>
+<tr><td>Useful on later visits, stored nowhere else</td><td>Save a dated note, then load it when relevant</td></tr>
+<tr><td>A large reference (manuals)</td><td>Consider retrieval; price it against pasting it all</td></tr>
+<tr><td>Changing (calendar, training status)</td><td>Look it up at the source you trust</td></tr>
+</table>
+<h2>Window and cost</h2>
+<ul>
+<li>One call's window: system prompt + tool definitions + all messages (incl. tool results) + output.</li>
+<li>Check the limit per call. Add up input and output across all calls for cost.</li>
+<li>Cost = input tokens × input rate + output tokens × output rate (caching can change it).</li>
+</ul>
+<h2>Shrinking history</h2>
+<p>Compaction (summarize) or clear old tool results. Keep the goal, confirmed facts, open questions and exact safety wording. Keep originals in storage.</p>
+<h2>Retrieval checks</h2>
+<ul>
+<li>Keyword search for exact codes; embedding search for different wording; combine them.</li>
+<li>Label each chunk with machine, section and page.</li>
+<li>Show sources and test that safety warnings come back.</li>
+</ul>
+</body>
+</html>

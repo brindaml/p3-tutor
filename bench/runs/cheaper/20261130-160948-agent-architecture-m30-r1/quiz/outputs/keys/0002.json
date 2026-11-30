@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model chooses a tag, but developer-written code fixes which steps each tag runs. Picking an agent suggests that any model choice, or any branching, makes one, while d rests on a detail that does not show who controls the steps."
+    },
+    {
+      "id": "q2",
+      "answer": 9,
+      "tolerance": 0.01,
+      "rationale": "Design 1 makes 2 model calls and Design 2 makes 5, so 3 extra calls x 300 questions x 1 cent = 9 dollars. An answer of 6 counts only 4 calls for Design 2 (missing the final reply), 15 is Design 2's whole cost, and 900 is in cents."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "When the steps are known and both designs work, a path fixed in code is more predictable and easier to test and debug. The other options credit a workflow with run-time flexibility, with handling messy text without a model, or with error-free model output."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "With no known witness list, what each person says decides whom to ask or what to check next, so the path cannot be written in advance. Picking b, c or d suggests that high volume or messy text alone justifies an agent, although those jobs have steps known beforehand."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "A block inside the send tool's code stops every unapproved offer whatever the agent decides, while a prompt or an optional check tool still relies on the model to comply. A nightly audit is in code but finds violations only after the offers are sent."
+    },
+    {
+      "id": "q6",
+      "answer": "B",
+      "accepted": ["B.", "only B", "B only", "design B", "design B only", "only design B", "just B", "just design B", "B alone", "B is the agent", "B is an agent", "design B is the agent", "only B is an agent", "option B", "system B"],
+      "rationale": "B's model chooses each action and when to finish, whereas A's code controls its loop. A or both treats a loop as enough for an agent; for a right choice with an added wrong reason, such as that having tools is what makes B an agent, grade partial."
+    }
+  ]
+}

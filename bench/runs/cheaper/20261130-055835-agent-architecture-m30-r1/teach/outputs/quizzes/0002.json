@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant's request holds long standing instructions, several tool definitions and a one-line student question. What takes up room in the context window?",
+      "options": [
+        {"id": "a", "text": "Only the student question, plus the reply being written"},
+        {"id": "b", "text": "Only the instructions and question, but never the reply"},
+        {"id": "c", "text": "The instructions, tools, question and reply being written"},
+        {"id": "d", "text": "The question and reply, plus tools only after being used"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A task takes three model calls. The first has 3,000 input tokens. Before the second, 2,000 tokens are added to the history. Before the third, another 500 are added. Each call sends the whole history so far, nothing is removed, and there is no caching. How many input tokens are processed across all three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant they are building a birdhouse. On Friday they start a new session. No service or code carries the old conversation over automatically. What would let the model use the birdhouse fact on Friday?",
+      "options": [
+        {"id": "a", "text": "Your program saved it Monday and adds it to Friday's input"},
+        {"id": "b", "text": "The model absorbed it Monday and recalls it during Friday's chat"},
+        {"id": "c", "text": "Your program saved it Monday in a file left unopened Friday"},
+        {"id": "d", "text": "The model's window stayed open from Monday until Friday's chat"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "To save room, your program replaces a long conversation history with a short summary and discards the originals from the model's input. In one sentence, what is the main risk to the model's later answers?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant searches a 300-page machine manual and puts the two best-matching chunks in the context. Nothing else from the manual is in the input. Which statement is correct?",
+      "options": [
+        {"id": "a", "text": "The model now sees all pages, because search has scanned them"},
+        {"id": "b", "text": "The two top chunks must contain whatever warning the student needs"},
+        {"id": "c", "text": "The model has now been retrained on the manual's two chunks"},
+        {"id": "d", "text": "The model sees those two chunks, and a needed page may be missing"}
+      ]
+    }
+  ]
+}

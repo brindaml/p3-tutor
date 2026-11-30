@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student told your makerspace assistant that their project uses only acrylic. The program stored the full chat log in a database. On Friday the student starts a new chat, and the model is sent only the instructions, the tool descriptions and the new question. No server-side memory is used, and the model has not been retrained. What is true on that first Friday call?",
+      "options": [
+        {"id": "a", "text": "The model knows about acrylic, because the log is saved in the database"},
+        {"id": "b", "text": "The model knows about acrylic, because it read that message on Monday"},
+        {"id": "c", "text": "The model lacks the acrylic detail, because nothing put it in this input"},
+        {"id": "d", "text": "The model lacks the acrylic detail, because chat logs cannot be loaded later"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A made-up model has a context window of 8,000 tokens, shared by input and output. For the next call, the instructions and tool descriptions take 1,500 tokens, the message history takes 4,200, and your program adds 3 manual chunks of 600 tokens each. What is the largest answer, in tokens, that still fits in the window?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student asks about the part number KX-220, which appears exactly once in a long manual. Which kind of search is specifically suited to matching that exact string: keyword search or embedding search?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your program compacted a long chat, and the summary only loosely paraphrases a safety warning shown earlier. The program also kept the original messages in its own storage. The student now asks for the warning's exact wording. What is the best next step?",
+      "options": [
+        {"id": "a", "text": "Ask the model to rebuild the exact wording from the summary it has"},
+        {"id": "b", "text": "Fetch the original warning from storage and add it to the next input"},
+        {"id": "c", "text": "Send the same summary again so the model can recall the original text"},
+        {"id": "d", "text": "Switch to a larger context window so the dropped wording comes back"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your program wants a fact from today's session to be usable by the model in a new session next week. In one sentence, name the two things the program must do with that fact."
+    }
+  ]
+}

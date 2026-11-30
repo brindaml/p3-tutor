@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. You picked the loop: the model picks an action, it gets run, and the result comes back. That structure is what makes an agent.\n\nQuestion -> [model picks action] -> [action runs] -> result back to model -> repeat or finish\n\n'A longer, more detailed prompt' is wrong because it changes what the model is told, but one call with great instructions is still one call.\n\n'Automatic memory of every earlier conversation' is wrong because memory isn't automatic, and remembering past chats isn't what defines an agent.\n\n'A larger model whose context window can hold a whole textbook' is wrong because it can read more at once, but that alone gives it no way to act and see what happened."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. 'The calendar entries, which it read by opening the booking system on its own' assumes the model can go and do things itself. It's tempting because a chat assistant can look like one thing doing all the work. But the model only takes text in and puts text out, so it can't open your booking system.\n\nThe answer is 'A request naming check_calendar' with the laser cutter and tomorrow's date as arguments. Picture ordinary restaurant work at SUR from Vanderpump Rules. A server writes an order ticket, and the kitchen cooks it. The model is the server writing the request, and your program is the kitchen carrying it out.\n\nModel: 'run check_calendar(laser cutter, tomorrow)' -> Program: runs it -> calendar entries go back to the model\n\n'Nothing yet; the program notices the question is about bookings' is wrong because the model is what decides to use the tool, and it says so by outputting that request.\n\n'The Python code inside check_calendar' is wrong because the model doesn't need or run that code. The code already lives in your program, which runs it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. A step limit is the safeguard: it ends a loop that is going nowhere and reports what happened, so a person can step in. Like the clock on a hockey period: it stops play at a fixed limit, however the play is going. Every agent needs a way to stop besides succeeding.\n\ntry edit -> test fails -> try again -> ... -> step limit hit -> stop and report\n\n'A model with a larger context window' is wrong because all 40 steps already fit, so seeing more isn't the problem.\n\n'No change; left to run longer' is wrong because it's repeating the same edit against the same failure, so nothing says it will break out, and every extra step costs money.\n\n'A longer system prompt' telling it to try harder is wrong because an instruction can't force the loop to end. The limit belongs in the program."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong: the model was called 4 times, not once. You have the order right: question, three tools, then the answer. Two things are broken. The model doesn't get the question just once, and it doesn't run the 3 tools itself. It can only ask, and your program does the running.\n\nOne call feels natural, because the student asks once and gets one answer. But each tool request ends that call. For the model to see the result, the program has to call it again and send the earlier material along with the new result.\n\nCall 1 input: question -> asks for check_calendar -> program runs it\nCall 2 input: question + request 1 + result 1 -> asks for search_manuals -> program runs it\nCall 3 input: all of call 2's input + request 2 + result 2 -> asks for check_training_record -> program runs it\nCall 4 input: all of call 3's input + request 3 + result 3 -> writes final answer\n\nImagine an advisor who forgets you after every visit and works only from the folder you hand over. Each time they ask you to find something out, you have to come back with the whole folder, plus the new page, before they can decide what's next.\n\n3 tool requests + 1 final answer = 4. For your sponsor's budget, that's four model calls for one student question, with the input growing each time."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right. 'It sends it back to the model' is correct: that's what the program does. It's incomplete because the question also asked why, and your answer doesn't say.\n\nThe why: the result goes into the model's next input and the model is called again, so it can use that result to choose its next step or write the final answer. If the result isn't in its input, the model doesn't know it.\n\ntool result -> added to model's input -> model called again -> next tool request OR final answer\n\nA full answer: 'It adds the result to the model's input and calls it again, so the model can decide what to do next or answer.'"
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right, and it's good: the model gets a list of tools, each with a name and a description of what it does, and picks the one that fits the request. Descriptions can also list parameters, though you didn't need to say so. The only reason this is partial is your second sentence.\n\nYour second sentence is wrong. The model does not remember on its own which tool it picked in earlier sessions. It's tempting because people learn from repeat requests, but the model knows only what it learned in training plus what's in its current input.\n\nEarlier session -X-> model's memory\nTool list + request + anything your program puts in the input -> model -> tool choice\n\nImagine a substitute hockey coach who has never seen your team: they know hockey, but not what happened at last week's practice unless someone hands them notes. For the model, your program has to save those notes and put them in the input."
+    }
+  ],
+  "summary": "You've got it down that an agent is a loop (q1) and needs a way to stop (q3). On q5 you were right that the result goes back to the model, but you left out why. On q6 you were right about choosing tools from their descriptions, but wrong that the model remembers past sessions on its own.\n\nThe one thing to work on is who does what: the model only asks, and your program runs the tool, sends the result back and calls the model again. That's behind both misses on q2 and q4.\n\nNext step: draw the loop for a new request, 'Check whether the 3D printer is free Saturday, and if it is, book it for me.' Assume a booking tool, book_machine, alongside check_calendar. Use two columns, Model and Program. Put every action in one column, number each model call, and write everything that goes into the model's input each time."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model only picks a label; the program's if/else defines what runs for each one, so code owns the control flow. Picking a or b suggests that any model choice or any branching makes an agent; d gets the label right but treats the call count as the test."
+    },
+    {
+      "id": "q2",
+      "answer": 30,
+      "tolerance": 0.01,
+      "rationale": "The standard quotes have steps known in advance, so they move: 300 x (7 - 2) x $0.02 = $30. An answer of 10 moves the custom parties instead and 40 moves both kinds; 42 is the agent's whole cost on standard quotes and 12 the workflow's."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Code fixes the path, so the same steps run in the same order and can be tested. Picking b or c assumes that fixing the steps also makes the model's writing more accurate or identical; d assumes a workflow widens which tools are possible."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "A check in code runs every time, whatever the model chooses, and the rest of the helper can stay an agent. Picking a, c or d still leaves it to the model whether the rule is followed, even when code delivers the reminder."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "The models write and mark, but code fixes the loop: what follows a pass or a fail and when it ends. Picking a or b suggests that a loop, a varying number of rounds or model judgment makes an agent; c gets the label right but treats a limit or cost as the test."
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "The model decides what happens next from each result, so it owns the control flow. Picking a or b suggests that code running the tools or enforcing a step limit makes it a workflow; d gets the label right but treats the number of tools as the test."
+    }
+  ]
+}

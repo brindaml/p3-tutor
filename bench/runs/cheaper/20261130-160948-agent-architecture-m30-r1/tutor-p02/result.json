@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 9801,
+  "stop_reason": "end_turn",
+  "session_id": "a9d36464-11d7-4737-aaf5-a368241233c6",
+  "total_cost_usd": 0.0856572,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 16687,
+    "cache_read_input_tokens": 55772,
+    "output_tokens": 1332,
+    "output_tokens_details": {
+      "thinking_tokens": 451
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16687,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 595,
+        "cache_read_input_tokens": 23391,
+        "cache_creation_input_tokens": 4301,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4301
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1332,
+      "cacheReadInputTokens": 55772,
+      "cacheCreationInputTokens": 16687,
+      "webSearchRequests": 0,
+      "costUSD": 0.0856572,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 451,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16687,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers before grading.\n\nPicture the moment in the question: a student has just asked about the laser cutter, and the model has decided to use `check_calendar`.\n\n```\nstudent asks → model decides to use tool → [ ? ] → ... → student gets reply\n```\n\n1. In your own words, what happens from that decision until the student gets a reply? For each step, who's doing it: the model or the program around it?\n2. For each option, what would the model need to be able to do for it to be true?\n\nWhich one do you pick after that, and why? Once it's graded, we can go through it together.",
+  "ttft_ms": 993,
+  "type": "result",
+  "duration_ms": 10165,
+  "uuid": "1d169f0f-c0dd-4526-ae64-fbff94975f23",
+  "ttft_stream_ms": 627,
+  "time_to_request_ms": 126,
+  "first_content_frame_ms": 627,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1332,
+      "cacheReadInputTokens": 55772,
+      "cacheCreationInputTokens": 16687,
+      "webSearchRequests": 0,
+      "costUSD": 0.0856572,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 451,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16687,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:13.256Z"
+}
