@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A salt is a random value, new for each account, that is combined with the password before hashing; it is not a secret key. a confuses salting with encryption, b misses that salts must be random and differ by account, and d misses that the salt must go into the hash."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The salt was part of what got hashed, so her hash differs from the table's hash of the password alone. a confuses salting with encryption, c thinks the salt changes what she types, and d misses the effect of the salt."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The app needs the same salt at each login, so it stores it with the hash, and a salt does not need to be secret. b and c show a belief that it must be thrown away or kept private, and d that it can be recovered from a one-way hash."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Salted hashing is for a password the app only has to check, because hashing is one-way. Picking a, b or c overlooks that the app or Lisa must get that value back in its original form."
+    },
+    {
+      "id": "q5",
+      "answer": 5,
+      "tolerance": 0,
+      "rationale": "Five different salts make five different hash inputs, so the same password gives five different hashes. An answer of 1 shows a belief that matching passwords still give matching hashes when salted."
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "With his salt and the hashing method, the attacker can hash common guesses and compare them with his hash, without using SUR's login. a overtrusts salting, c assumes guessing needs the live login, and d thinks a salt can reverse a one-way hash."
+    }
+  ]
+}

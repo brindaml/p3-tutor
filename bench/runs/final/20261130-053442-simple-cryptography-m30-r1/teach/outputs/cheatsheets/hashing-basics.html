@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: hashing basics</title>
+<style>
+  body { max-width:40rem; margin:0 auto; padding:1.5rem 1rem; font-family:Charter, Georgia, serif; line-height:1.5; background:#fffdf8; color:#1f1d1a; }
+  table { width:100%; border-collapse:collapse; } th,td { text-align:left; vertical-align:top; padding:.4rem; border-bottom:1px solid #ccc; }
+</style>
+</head>
+<body>
+<h1>Hashing basics</h1>
+<ul>
+  <li><strong>Fixed length:</strong> any size in, same size out (SHA-256: 64 characters).</li>
+  <li><strong>Deterministic:</strong> same input, same hash.</li>
+  <li><strong>Avalanche effect:</strong> tiny change, very different hash.</li>
+  <li><strong>One-way:</strong> no decrypt step.</li>
+  <li><strong>Collision:</strong> two inputs, one hash. Must be infeasible to find in a secure hash.</li>
+</ul>
+<table>
+  <tr><th></th><th>Encryption</th><th>Hashing</th></tr>
+  <tr><td>Get original back?</td><td>Yes, with the key</td><td>Not by reversing</td></tr>
+  <tr><td>Use when you need to</td><td>read it again</td><td>check a match</td></tr>
+</table>
+<p><strong>Login:</strong> hash what was typed, then compare with the stored hash.</p>
+<p><strong>Attack:</strong> guess, hash, compare. Defend with long, random, unique passwords. Sites should use a slow password-hashing method, not plain SHA-256.</p>
+<p>Source: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP Password Storage Cheat Sheet</a>. Lesson: <a href="../lessons/0001-what-hashing-is.html">What hashing is</a>.</p>
+</body>
+</html>

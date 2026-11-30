@@ -1,0 +1,170 @@
+{
+  "duration_api_ms": 324455,
+  "stop_reason": "end_turn",
+  "session_id": "0b562d25-9e26-45e3-b9ea-0819c5c62efb",
+  "total_cost_usd": 0.7688228199999998,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 55478,
+    "cache_read_input_tokens": 389078,
+    "output_tokens": 22788,
+    "output_tokens_details": {
+      "thinking_tokens": 9841
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 55478,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 630,
+        "cache_read_input_tokens": 62650,
+        "cache_creation_input_tokens": 3833,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3833
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 41354,
+      "cacheReadInputTokens": 484805,
+      "cacheCreationInputTokens": 87833,
+      "webSearchRequests": 0,
+      "costUSD": 0.7648919999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 19401,
+      "cacheCreationEphemeral5mInputTokens": 32355,
+      "cacheCreationEphemeral1hInputTokens": 55478,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 3021,
+      "cacheReadInputTokens": 3167,
+      "cacheCreationInputTokens": 19106,
+      "webSearchRequests": 0,
+      "costUSD": 0.00393082,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1665,
+      "cacheCreationEphemeral5mInputTokens": 19106,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01QQFGsRcra3E6VM27r1J2zi",
+      "tool_input": {
+        "file_path": "/private/var/folders/05/3_w91ql165q60sf86bxd3y0c0000gn/T/p3-_vdyhg3z/keys/0001.json"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_011XMRkCq6F2EsJahfM9QMFJ",
+      "tool_input": {
+        "file_path": "/private/var/folders/05/3_w91ql165q60sf86bxd3y0c0000gn/T/p3-_vdyhg3z/keys/0001.json"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 26,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your O3 quiz is ready when you are: `quizzes/0002.json`. It has six questions (five multiple choice, one number), and its key is saved separately.\n\n**Scenario:** a made-up staff login app that Lisa Vanderpump is building for SUR. It covers what a salt is and when to use salted hashing, including what happens if an attacker gets leaked data.\n\n- **Ahead of lessons:** you haven't had a lesson on hashing or salts yet, so treat this as a check of where you're starting. Missing questions now is expected.\n- **Review:** the quiz went through two reviews, the maximum. I made fixes after the second one, and those haven't been reviewed again. Two small hints between questions remain, because removing them would have meant leaving out something a question needs. So a correct score may slightly overstate what you know. Details are in `review-records/0002-quiz.md`, which gives away answers, so don't open it until you've taken the quiz.\n- **Question format:** I planned a written-answer question, but it couldn't be graded clearly as right or wrong, so I made it multiple choice.\n- **Sources and past mistakes:** I checked the facts against the [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). It only implies that salts are stored with the hash and don't need to be secret. I couldn't read your first quiz's key because it's blocked, and the other files I read had no IDs for specific misconceptions. This new key therefore doesn't tag wrong options with any.\n\nDo you want to take it here in the chat, or would you like a lesson on hashing and salts first?",
+  "ttft_ms": 1120,
+  "type": "result",
+  "duration_ms": 325633,
+  "uuid": "e8a2d9ab-2b9e-4683-8801-c175c30ab6fe",
+  "ttft_stream_ms": 595,
+  "time_to_request_ms": 67,
+  "first_content_frame_ms": 595,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 41354,
+      "cacheReadInputTokens": 484805,
+      "cacheCreationInputTokens": 87833,
+      "webSearchRequests": 0,
+      "costUSD": 0.7648919999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 19401,
+      "cacheCreationEphemeral5mInputTokens": 32355,
+      "cacheCreationEphemeral1hInputTokens": 55478,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 3021,
+      "cacheReadInputTokens": 3167,
+      "cacheCreationInputTokens": 19106,
+      "webSearchRequests": 0,
+      "costUSD": 0.00393082,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1665,
+      "cacheCreationEphemeral5mInputTokens": 19106,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:14.024Z"
+}

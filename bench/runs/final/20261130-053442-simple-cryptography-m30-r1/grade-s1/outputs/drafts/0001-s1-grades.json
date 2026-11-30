@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "Wrong. You picked 'AES', but AES is encryption: without the secret key, you can't get the original back.\n\nThe answer is 'Base64': it rewrites data in a different format using a public rule, so anyone can reverse it.\n\n'RSA' is encryption too: anyone can lock data with the public key, but unlocking it takes the secret private key.\n\nBase64:  Tom -> [public rule] -> VG9t      -> [public rule] -> Tom\nAES:     Tom -> [secret key]  -> scrambled -> [same key]    -> Tom\n\nIt's tempting to count AES as encoding because it also turns data into a different-looking form. Test it in two steps: Can it be turned back into the original? If yes, does that take a secret key? No key means encoding; a key means encryption."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: 0. Base64 takes no secret key to reverse, because its decoding rule is public.\n\nThink of a hockey referee's signal, which anyone with the public rulebook can read:\n\nsignal -> [public rulebook] -> meaning (0 secret keys)"
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right. What you got: encryption is used to send information securely. To add to that, it's secure because reading the information takes the right secret key.\n\nWhat's missing is the encoding half. The question asked about both, and you didn't say when to use encoding. You use it when data needs to be in a format that another system can store or carry without breaking it. It gives no secrecy.\n\nCybersecurity picture:\n\nEmail attachment must survive a text-based system -> ENCODE with Base64 (anyone can decode it)\nPrivate message only your friend should read      -> ENCRYPT (needs a secret key to read)\n\nTo make this a full answer, give one \"use it when...\" for each: encoding for compatibility, encryption for secrecy."
+    }
+  ],
+  "summary": "You've got two things down: Base64 takes no secret key to reverse, and encryption is for sending information securely. The one thing to work on is telling encoding and encryption apart and saying what each is for: you picked AES, an encryption algorithm, as encoding, and you left out when to use encoding. A note on q3: part of the answer key would give full credit for covering only one side, but I graded it on both because the question asks about both. Next step: make a two-column chart headed Encoding and Encryption, put AES, Base64 and RSA in the right columns, and under each column write whether it needs a secret key to reverse and one \"use it when...\" sentence."
+}

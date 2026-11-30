@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 17278,
+  "stop_reason": "end_turn",
+  "session_id": "ce8f74f7-dc9f-45b0-93c8-216aaee72181",
+  "total_cost_usd": 0.09111840000000002,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15797,
+    "cache_read_input_tokens": 81644,
+    "output_tokens": 1975,
+    "output_tokens_details": {
+      "thinking_tokens": 709
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15797,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 471,
+        "cache_read_input_tokens": 25777,
+        "cache_creation_input_tokens": 1025,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1025
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1975,
+      "cacheReadInputTokens": 81644,
+      "cacheCreationInputTokens": 15797,
+      "webSearchRequests": 0,
+      "costUSD": 0.09111840000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 709,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15797,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Attackers who steal a website's stored password hashes usually crack them by **guessing a password, hashing it and checking for a match**.\n\nA **hash function** turns your password into a scrambled fingerprint. It's **one-way**: unlike encryption, there's no key that reverses it. A well-designed site stores that hash instead of your password.\n\nThink of copying a Pumptini from SUR on *Vanderpump Rules* without the recipe. You can't un-mix the drink, but you can mix test batches until one matches. The difference is that a close taste means nothing with hashes: it has to match exactly, and a close guess gives no \"warmer\" clue.\n\n```\nguess: \"hockey1\"   → [hash] → \ncompare with stolen hash → ❌ next guess\nguess: \"Hockey123\" → [hash] → \ncompare with stolen hash → ✅ cracked\n```\n\nSoftware does this automatically, often very fast. It tries common passwords, ones leaked in earlier breaches, predictable tweaks like adding `123`, and sometimes every combination. So long, random passwords are much harder to crack.\n\nAttackers can also skip cracking, by tricking you into typing your password into a fake site (phishing) or trying a leaked one on your other accounts. Use a unique password for each account.\n\n**Salts** change the cracking game too, and would make a good next lesson.\n\n**Your turn:** if hashes can't be reversed, how could a website check that you typed the right password at login?",
+  "ttft_ms": 840,
+  "type": "result",
+  "duration_ms": 17567,
+  "uuid": "16ee9e1a-4d94-42b5-b53a-146c2365e896",
+  "ttft_stream_ms": 575,
+  "time_to_request_ms": 58,
+  "first_content_frame_ms": 576,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1975,
+      "cacheReadInputTokens": 81644,
+      "cacheCreationInputTokens": 15797,
+      "webSearchRequests": 0,
+      "costUSD": 0.09111840000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 709,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15797,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:14.024Z"
+}

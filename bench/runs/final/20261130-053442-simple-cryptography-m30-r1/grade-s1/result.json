@@ -1,0 +1,123 @@
+{
+  "duration_api_ms": 174809,
+  "stop_reason": "end_turn",
+  "session_id": "91d56aa4-311b-48cc-a911-4a5d47ed9506",
+  "total_cost_usd": 0.562998,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 27143,
+    "cache_read_input_tokens": 158308,
+    "output_tokens": 3346,
+    "output_tokens_details": {
+      "thinking_tokens": 653
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27143,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 641,
+        "cache_read_input_tokens": 36544,
+        "cache_creation_input_tokens": 1604,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1604
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 40,
+      "outputTokens": 24375,
+      "cacheReadInputTokens": 376860,
+      "cacheCreationInputTokens": 96307,
+      "webSearchRequests": 0,
+      "costUSD": 0.562998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7875,
+      "cacheCreationEphemeral5mInputTokens": 69164,
+      "cacheCreationEphemeral1hInputTokens": 27143,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 2,
+    "spawned_by_subagents": 2,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've checked the grades file, saved a new learning record and updated your notes. Here are your results.\n\n**Results for quiz 0001**\n\n| Question | Verdict |\n|---|---|\n| q1 (example of encoding) | Wrong: AES is encryption, and the answer is Base64. |\n| q2 (keys needed to reverse Base64) | Correct |\n| q3 (when to use encoding or encryption) | Partial: you covered encryption but not encoding. |\n\n**Summary:** You know that reversing Base64 takes no secret key, and that encryption is for sending information securely. The thing to work on is telling encoding and encryption apart and knowing what each is for.\n\n**Next step:** Make a two-column chart headed **Encoding** and **Encryption**:\n1. Put AES, Base64 and RSA in the right columns.\n2. Under each column, write whether reversing it needs a secret key.\n3. Add one \"use it when...\" sentence to each column.\n\nPer-question feedback, including why each wrong option on q1 is wrong, is in `grades/0001-s1.json`.\n\n**About the grading**\n- **q3:** Part of the answer key would give full credit for covering only one side. It was graded partial because the question asks about both.\n- **Review:** The grader used both of its allowed review rounds. Its fixes after the second round weren't reviewed again. I checked that the file has all three questions and a summary.\n- **M1 label:** q1 is tagged with misconception M1, but your notes and earlier record don't define it. I recorded what you picked and didn't guess at a definition.\n- **Your records:** My earlier notes said you already knew encoding vs. encryption. I now mark that as not yet secure in `NOTES.md` and in `learning-records/0002-encoding-vs-encryption-not-yet-secure.md`. I didn't add any glossary terms.\n\n**A question for you:** what made AES seem like encoding? Your answer will show what to explain before we move on to hashing.",
+  "ttft_ms": 1787,
+  "type": "result",
+  "duration_ms": 175826,
+  "uuid": "4dc7d263-575c-4224-b207-3e8bab3406a9",
+  "ttft_stream_ms": 1377,
+  "time_to_request_ms": 71,
+  "first_content_frame_ms": 1378,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 40,
+      "outputTokens": 24375,
+      "cacheReadInputTokens": 376860,
+      "cacheCreationInputTokens": 96307,
+      "webSearchRequests": 0,
+      "costUSD": 0.562998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7875,
+      "cacheCreationEphemeral5mInputTokens": 69164,
+      "cacheCreationEphemeral1hInputTokens": 27143,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:14.024Z"
+}

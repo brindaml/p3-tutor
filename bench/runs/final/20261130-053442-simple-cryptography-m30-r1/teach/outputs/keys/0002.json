@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 64,
+      "tolerance": 0,
+      "rationale": "A hash function's output has a fixed length whatever the input size. A larger number shows the idea that longer input gives a longer hash."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "A hash has no decrypt step, but guesses can be hashed forward and compared. a and c show the idea that a hash can be reversed; d shows the idea that one-way means unguessable."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "A hash function is deterministic: the same function on exactly the same input gives the same hash, whoever runs it and whenever. d wrongly assumes hashing needs a key."
+    },
+    {
+      "id": "q4",
+      "answer": "It hashes the typed password and compares that hash with the stored hash.",
+      "accepted": ["hashes it and compares it with the stored hash", "hash it and compare the hashes"],
+      "rationale": "Both steps are needed: hash the attempt, then compare with the stored hash. Saying it decrypts the stored hash shows the idea that hashes can be reversed."
+    },
+    {
+      "id": "q5",
+      "answer": "Encryption is two-way, so the right key recovers the original; hashing is one-way, with no decrypt step or key to recover it.",
+      "accepted": ["encryption can be reversed with a key, hashing cannot be reversed", "encryption is two-way and hashing is one-way"],
+      "rationale": "Full credit needs both sides: encryption is reversible with the key and hashing is not reversible. Saying a hash can be decrypted with a key is wrong."
+    }
+  ]
+}

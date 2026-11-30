@@ -1,0 +1,74 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Salts at SUR: Lisa Vanderpump's pretend staff app",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In this made-up story, Lisa Vanderpump is building a staff login app for her restaurant SUR, and it will store password hashes. Stassi is signing up. Which step correctly uses a salt?",
+      "options": [
+        {"id": "a", "text": "Lock her password with a secret random key"},
+        {"id": "b", "text": "Add one fixed word to every user's password"},
+        {"id": "c", "text": "Mix a fresh random value into her password"},
+        {"id": "d", "text": "Attach a random value after hashing her password"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "SUR's staff database leaks. An attacker has a table, made in advance with the same hash function SUR uses, that matches common passwords to their unsalted hashes. Katie, who works at SUR, has a password on that list, but her account uses a salt. Why does looking up her stored hash in the table fail?",
+      "options": [
+        {"id": "a", "text": "Her salt encrypted it until someone unlocks"},
+        {"id": "b", "text": "The hash input was password plus salt"},
+        {"id": "c", "text": "Her salt changed what she must type"},
+        {"id": "d", "text": "The table only works on short passwords"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Ariana sets a password for SUR's staff app, and the app uses a salt for it. Following standard practice, what should the app do with that salt so that her later logins work?",
+      "options": [
+        {"id": "a", "text": "Store it, unhidden, next to her hash"},
+        {"id": "b", "text": "Delete it so thieves cannot copy it"},
+        {"id": "c", "text": "Give it only to Ariana to keep"},
+        {"id": "d", "text": "Rebuild it from her hash at login"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "SUR's staff app uses each value below as described. Based on what must later be done with each value, which one should the app store as a salted hash?",
+      "options": [
+        {"id": "a", "text": "A supplier password the app submits elsewhere"},
+        {"id": "b", "text": "A payroll bank number for paying staff"},
+        {"id": "c", "text": "A door code Lisa will look up"},
+        {"id": "d", "text": "A waiter's password for entering this app"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Five SUR waitstaff all choose the exact same password, Pumptini. The app gives each of the five accounts a different salt and uses it correctly when hashing. How many different stored password hashes would you expect to see across these five accounts?",
+      "unit": "hashes"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Jax, who works at SUR, picked a very common password, and the app salted it before hashing. An attacker targeting only Jax has copied everything the app uses to check his password, including its hashing method. Can the attacker find the password, and why?",
+      "options": [
+        {"id": "a", "text": "No, his salt blocks all password guessing"},
+        {"id": "b", "text": "Yes, by hashing guesses with his salt"},
+        {"id": "c", "text": "No, guesses only work at SUR's login"},
+        {"id": "d", "text": "Yes, by using his salt to unhash"}
+      ]
+    }
+  ]
+}

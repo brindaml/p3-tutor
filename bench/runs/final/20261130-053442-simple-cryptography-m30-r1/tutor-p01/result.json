@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 6688,
+  "stop_reason": "end_turn",
+  "session_id": "4c81ecfc-fad6-4798-bd23-b7d4a33d638b",
+  "total_cost_usd": 0.0665942,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 13764,
+    "cache_read_input_tokens": 58262,
+    "output_tokens": 570,
+    "output_tokens_details": {
+      "thinking_tokens": 293
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13764,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 407,
+        "cache_read_input_tokens": 24238,
+        "cache_creation_input_tokens": 531,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 531
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 570,
+      "cacheReadInputTokens": 58262,
+      "cacheCreationInputTokens": 13764,
+      "webSearchRequests": 0,
+      "costUSD": 0.0665942,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 293,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13764,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers before grading.\n\nTry this on each choice in question 1:\n\n1. What job was it designed to do?\n2. If a stranger got hold of its output, what would they need to get the original back?\n\nThen compare your notes with your own definition of encoding. Which one do you pick, and why? Once the quiz is graded, I'll go through the question with you.",
+  "ttft_ms": 1069,
+  "type": "result",
+  "duration_ms": 7020,
+  "uuid": "f104c94a-5709-458d-9019-10815b5d0574",
+  "ttft_stream_ms": 624,
+  "time_to_request_ms": 68,
+  "first_content_frame_ms": 625,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 570,
+      "cacheReadInputTokens": 58262,
+      "cacheCreationInputTokens": 13764,
+      "webSearchRequests": 0,
+      "costUSD": 0.0665942,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 293,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13764,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:14.024Z"
+}

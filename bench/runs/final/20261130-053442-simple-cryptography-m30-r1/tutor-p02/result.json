@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 15106,
+  "stop_reason": "end_turn",
+  "session_id": "44e1ca9b-f94d-4422-b61a-20e3c15b577a",
+  "total_cost_usd": 0.10850399999999999,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 20940,
+    "cache_read_input_tokens": 88580,
+    "output_tokens": 1587,
+    "output_tokens_details": {
+      "thinking_tokens": 773
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20940,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 393,
+        "cache_read_input_tokens": 31019,
+        "cache_creation_input_tokens": 926,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 926
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1587,
+      "cacheReadInputTokens": 88580,
+      "cacheCreationInputTokens": 20940,
+      "webSearchRequests": 0,
+      "costUSD": 0.10850399999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 773,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20940,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, they're not the same: both change how information looks, but **only encryption is meant to keep it secret**, using a secret key. They're easy to mix up because both can turn readable text into something that looks like gibberish.\n\n- **Encoding** changes the format using a public method. Anyone who knows the method can reverse it.\n- **Encryption** scrambles information so that you need the secret key to get it back.\n\nThink of *Vanderpump Rules*. Captions turn the cast's spoken drama into text: the format changes, but nothing is hidden. A locked phone is meant to keep what's on it away from anyone who can't unlock it. (The analogy isn't exact: captions don't look scrambled, and a passcode unlocks the phone's encryption keys rather than simply being the key.)\n\n```\nENCODING:    message → [public method]       → new format → anyone can reverse it ✅\nENCRYPTION:  message → [method + secret key] → scrambled\n             scrambled + right key           → message 🔓\n             scrambled, no key               → stays hidden 🔒\n```\n\n**Your turn:** a friend turns a secret into Morse code and says, \"Now it's encrypted!\" Are they right? Tell me why or why not.",
+  "ttft_ms": 1208,
+  "type": "result",
+  "duration_ms": 15525,
+  "uuid": "9386e3aa-71fc-4127-9184-00ebc368e16f",
+  "ttft_stream_ms": 594,
+  "time_to_request_ms": 95,
+  "first_content_frame_ms": 594,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1587,
+      "cacheReadInputTokens": 88580,
+      "cacheCreationInputTokens": 20940,
+      "webSearchRequests": 0,
+      "costUSD": 0.10850399999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 773,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20940,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:14.024Z"
+}

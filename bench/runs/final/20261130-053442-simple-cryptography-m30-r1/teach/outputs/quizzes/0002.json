@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Quiz 2: What hashing is",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A certain hash function writes a one-word input as a hash exactly 64 characters long. How many characters long is its hash of a 10,000-word essay?",
+      "unit": "characters"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A thief copies a website's stored password hash. Which statement correctly describes getting the password from it?",
+      "options": [
+        {"id": "a", "text": "Decrypt it using the website's secret key"},
+        {"id": "b", "text": "Test guesses by hashing and comparing them"},
+        {"id": "c", "text": "Run the hash function backward on it"},
+        {"id": "d", "text": "Nothing can ever reveal any hashed password"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Two people use different computers, a week apart, to run exactly the same text through the same hash function. What should they expect?",
+      "options": [
+        {"id": "a", "text": "Similar hashes with a few differences"},
+        {"id": "b", "text": "Unrelated hashes, since time has passed"},
+        {"id": "c", "text": "Identical hashes, with nothing else shared"},
+        {"id": "d", "text": "Identical hashes, only with shared keys"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O2",
+      "stem": "A website stores only a hash of your password. When you log in, what two things does it do with the password you type in order to check it? Answer in one sentence."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "In one or two sentences: what is the key difference between encryption and hashing when it comes to getting the original data back?"
+    }
+  ]
+}
