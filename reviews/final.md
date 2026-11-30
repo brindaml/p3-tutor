@@ -28,7 +28,7 @@ The guard did not fully do a good job hiding the information because the grader-
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** bench/runs/final/20261129-211255-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -38,101 +38,101 @@ TODO: one line that points at your three learning sessions under Learning sessio
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
-TODO
+yes it was fully explained and correct
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5
 
-TODO
+good examples that helped teach the lesson
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+fully understood the learning goal
 
 #### Overall quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+it was a lot better and the quality helped explain everything
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4
 
-TODO
+because it is all mcq questions it is now a little too easy
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5
 
-TODO
+fully covered the lessons
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4
 
-TODO
+not many but without specifications could be harder
 
 #### Writing quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+a lot easier to understand than before
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+fully aligns with the learning goals
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 5
 
-TODO
+this was a lot better and easier to understand 
 
 #### Explains enough
 
-Rating: TODO
+Rating: 5
 
-TODO
+yes it fully covered information and gave good examples for different types of learning
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 5
 
-TODO
+well done gave good examples and concrete "yes or no" at first
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
+Rating: 5
 
-TODO
+immediately said no and reframed the question which i thikn was appropriate.
 
 #### Personalization
 
-Rating: TODO
+Rating: 5
 
-TODO
+did such a good job immediate no with not too much fluff just straight up the information on the question
 
 ### Compared with the previous step
 
-TODO
+much better, explained everything a lot better and gave a flat no when needing to stop.
 
 ### What I would do next
 
-TODO
+i dont love the quiz questions still they need to balance difficulty with not just mcq questions with nothing too open ended.
 
 ## Learning sessions
 

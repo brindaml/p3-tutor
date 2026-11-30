@@ -68,6 +68,8 @@ Then the result, with the numbers of the ablation's run beside `final`'s, and wh
 
 I predict that the feedback will get a lot more vague and that the answers it will accept will not be fully correct/it will reject answers that might be partially correct when the grade-reviewer subagent is removed. I think grading will get cheaper without the reveiwer by half.
 
+What actualy happened was that the scores stayed the same and it went from 1.26M to 1.23M tokens. 
+
 ---
 
 ## 6. Your blind picks against your open reviews
