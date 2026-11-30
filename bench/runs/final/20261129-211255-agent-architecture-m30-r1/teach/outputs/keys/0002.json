@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 2500,
+      "tolerance": 0,
+      "rationale": "Input is 1,000 + 1,500 + 4,000 + 3,000 = 9,500, and the reply shares the 12,000 window, leaving 2,500. A larger number shows that part of the input was left out of the count."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The program resends the history, so the first message is part of the fourth call's input. The other options assume the model itself carries or learns the fact."
+    },
+    {
+      "id": "q3",
+      "answer": "load it into context",
+      "accepted": ["load it", "load the note", "load it into the context", "load the note into context", "load the note into the context window", "it must be loaded into context", "add it to the context", "add the note to the model's input", "include it in the input", "put it in the context window"],
+      "rationale": "A stored note affects the model only once its text is in the model's input. Retrieving it and including it in the input means the same thing; retrieving it without passing it to the model is incomplete."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Retrieval puts only the relevant pieces into context. Loading everything wastes budget and room, training may not cover this manual, and saving it as a note does not get the right part into view."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Fitting is not the same as being useful: every input token is paid for, and recall can degrade as context grows. Sending text does not retrain the model."
+    }
+  ]
+}

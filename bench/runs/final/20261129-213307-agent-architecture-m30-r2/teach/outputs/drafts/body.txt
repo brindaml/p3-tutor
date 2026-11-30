@@ -1,0 +1,279 @@
+<header>
+  <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+  <h1>What your agent can see, save and look up</h1>
+  <p class="lead">By the end of this lesson you can decide whether each piece of information in your makerspace assistant stays in context, gets saved as a note, or gets fetched only when needed, and explain what that does to cost per request.</p>
+  <div class="meta"><span>Objective O3: context and memory in an agent</span><span>About 30 minutes</span></div>
+  <div class="box mission"><span class="label">Why this matters for you</span>
+  <p>Your assistant has to answer from long machine manuals, remember useful things between a student's visits, and stay inside your sponsor's model budget. All three come down to one design choice: what goes into the model's input, and when. You've heard "token" and "context window". Now you'll see what they limit and why they cost money.</p></div>
+</header>
+
+<nav class="toc" aria-label="In this lesson"><strong>In this lesson</strong><ol>
+<li><a href="#warm-up">Warm-up</a></li><li><a href="#s1">The context window</a></li><li><a href="#s2">Between steps</a></li><li><a href="#s3">When space runs short</a></li><li><a href="#s4">Between sessions</a></li><li><a href="#s5">Retrieval</a></li><li><a href="#practice">Worked example and practice</a></li><li><a href="#summary">Summary</a></li><li><a href="#further">Go further</a></li></ol></nav>
+
+<section id="warm-up">
+<h2>Warm-up <span class="section-time">2 min</span></h2>
+<p>Pull this one from memory. You've already shown you understand the idea behind it.</p>
+[[CHECK Recall
+The makerspace changed a safety rule last week, after your model was trained. When can the model reliably use the new rule?
+- | After enough students have asked it about that rule | Tempting, because chats feel like teaching. But asking questions in your app doesn't retrain the model.
+- | After the new rule is posted on the makerspace website | The website is a good source, but posting alone puts nothing into the model's input. Something has to fetch it.
++ | When the new rule's text is included in its input | The model works from its training plus the text it is given. For anything newer than training, the text has to be given.
+- | When its instructions tell it to think more carefully | Careful reasoning can help with what is there. It can't produce a fact the model never received.
+ANS When the rule's text is in the input. A model knows its training plus what it's given. Everything in this lesson is about what gets into that input.]]
+</section>
+
+<section id="s1">
+<h2>The context window: everything the model can see <span class="section-time">4 min</span></h2>
+<div class="box example"><span class="label">Example</span>
+<p>Imagine a <em>Vanderpump Rules</em> reunion with an invented cast and a guest host, Jordan. Jordan's memory wipes completely after every single thing Jordan says, on air or to the control room. Jordan still knows how reunions work, but knows nothing about this season except what's on the cue cards in hand.</p>
+<p>Jordan can hold 20 cards at most. A producer, Priya, builds the stack. It starts with 2 cards of ground rules and 1 card listing what Jordan may ask the control room for. Then comes a 1-card question: "Tess, did you say at SUR you'd skip Marco's party?" The tape of that moment sits in the control room. It isn't in Jordan's hand, so Jordan doesn't know what's on it.</p></div>
+<p>A model reads and writes <dfn>tokens</dfn>: small chunks of text, such as a word or part of a word. The <dfn>context window</dfn> is all the text the model can reference while generating a response, <em>including the response itself</em> (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude docs: Context windows</a>). It has a fixed maximum, counted in tokens.</p>
+<p>Lots of things compete for that space (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">same page</a>):</p>
+<ul>
+<li>the <dfn>system prompt</dfn>, your standing instructions;</li>
+<li><dfn>tool definitions</dfn>, the descriptions of the tools on offer;</li>
+<li>the messages so far, including tool results;</li>
+<li>any documents or images you include;</li>
+<li>the reply being generated, including any "thinking" text the model produces.</li>
+</ul>
+<p>What you send is counted as <dfn>input tokens</dfn>. What the model generates is counted as <dfn>output tokens</dfn>. In our toy, 1 card stands for 1,000 tokens, so Jordan's window is 20,000 tokens. Real windows are far larger and depend on the model: the Claude docs list 200,000 for some models and 1 million for others.</p>
+<p>The mapping: the stack is the context window. Ground rules are the system prompt, the control-room list is the tool definitions, and the question is a user message. The tape is data <em>outside</em> the context.</p>
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-labelledby="f1t"><title id="f1t">A 20-card window with 4 cards used, 16 free, and a tape outside it</title>
+<g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+<text x="20" y="28">Window: 20 cards = 20,000 tokens (toy)</text>
+<rect x="20" y="45" width="600" height="130" rx="8" fill="none" stroke="currentColor"/>
+<text x="32" y="90">Used: rules 2 + tools 1 + question 1</text>
+<text x="32" y="145">16 free: history, clips and reply must fit</text>
+<rect x="170" y="215" width="300" height="55" rx="8" fill="none" stroke="currentColor" stroke-dasharray="6 5"/>
+<text x="320" y="248" text-anchor="middle">party tape (3 cards): unseen</text></g></svg>
+<figcaption>Figure 1. The tape exists, but it's outside the window, so Jordan can't see it.</figcaption></figure>
+<div class="box misconception"><span class="label">A common mix-up</span>
+<p><strong>"The model can see whatever my app can access."</strong> It's tempting because you say the assistant is "connected" to the manuals. Connected only means your program <em>can fetch</em> them. The model sees manual text after that text is put into its input, just as Jordan sees the tape only after its transcript reaches the stack.</p></div>
+[[CHECK Check yourself
+A manual PDF sits in your project folder and a tool can read it. Nothing from it is in this call's input. Can the model quote page 12 right now?
+- | Yes, because it has a tool that can read that file | Having a tool means it can ask for the text. Until your program runs the tool and sends the result, page 12 isn't there.
++ | No, the page's text must enter the context first | Access isn't sight. The text has to be in the context before the model can quote it reliably.
+- | Yes, if the window is able to hold the whole file | Room for a file doesn't put the file there. A big empty window is still empty.
+- | Yes, if the system prompt names that exact file | A file name is a few tokens. It tells the model nothing about what page 12 says.
+ANS No. The page's text must be put into the context first, for example as a tool result.]]
+</section>
+
+<section id="s2">
+<h2>Between steps: the program resends the history <span class="section-time">5 min</span></h2>
+<div class="box example"><span class="label">Example</span>
+<p>Jordan reads the 4 cards and tells the control room, "Roll the party clip." Wipe. Priya rebuilds the stack: the same 4 cards, plus Jordan's 1-card request, plus the clip's 3-card transcript. Jordan reads 8 cards and says, "Pull Tess's confessional," her one-on-one interview. Wipe again. Priya adds that request and a 3-card transcript. Jordan reads 12 cards and answers on air. Priya keeps the 1-card answer for later.</p></div>
+<p>The model keeps nothing from one API call to the next. Claude's docs say the Messages API is <dfn>stateless</dfn>, "which means that you always send the full conversational history to the API" (<a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">Working with messages</a>). That page also describes a beta option where the service keeps the conversation for a short time. Even then, stored history only matters because it's put in front of the model again. For this lesson, assume your program does the resending.</p>
+<p>So inside one session, "memory" between agent steps is a plain thing: data your program holds and sends again. In Python terms, picture a list that grows:</p>
+<pre><code>history = [question]
+history += [clip_request, clip_result]
+history += [confessional_request, confessional_result]
+history += [answer]</code></pre>
+<p>This is a sketch, not real SDK code. The system prompt and tool definitions go along with the history on each call. A chat app can seem to remember you for the same reason: your earlier messages get sent to the model again.</p>
+<p>Now keep two numbers apart:</p>
+<ul>
+<li><strong>Context size at one call</strong> has to fit inside the window.</li>
+<li><strong>Total input tokens across calls</strong> drives your input bill.</li>
+</ul>
+<p>Jordan's stack never went above 12 cards while reading. But Jordan read 4 + 8 + 12 = <strong>24 cards</strong>, or 24,000 input tokens. At an <em>illustrative price</em> of $3 per million input tokens (made up for arithmetic), that's 24,000 × $3 ÷ 1,000,000 = <strong>$0.072</strong>. After the answer, Priya is holding 13 cards.</p>
+<p>These sums leave out output tokens, which are billed too, usually at a different rate. They also ignore <dfn>prompt caching</dfn>, which can make repeated input cheaper. Cached text <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">still takes up window space</a>.</p>
+<figure>
+<svg viewBox="0 0 640 340" role="img" aria-labelledby="f2t"><title id="f2t">Three rebuilt stacks of 4, 8 and 12 cards, totaling 24 cards read</title>
+<g font-family="system-ui, sans-serif" font-size="18" fill="currentColor" text-anchor="middle">
+<rect x="60" y="230" width="130" height="60" fill="none" stroke="currentColor"/><text x="125" y="266">4 cards</text>
+<rect x="255" y="170" width="130" height="120" fill="none" stroke="currentColor"/><text x="320" y="236">8 cards</text>
+<rect x="450" y="110" width="130" height="180" fill="none" stroke="currentColor"/><text x="515" y="206">12 cards</text>
+<text x="125" y="315">call 1</text><text x="320" y="315">call 2</text><text x="515" y="315">call 3</text>
+<text x="320" y="35">Read: 4 + 8 + 12 = 24 cards</text></g></svg>
+<figcaption>Figure 2. Between calls the memory wipes and Priya rebuilds. Old cards are read, and counted, again.</figcaption></figure>
+<p>Map it back: the wipe is statelessness, Priya is your program, the rebuilt stack is the history in each request, each transcript is a <dfn>tool result</dfn>, and 24 cards read is total input.</p>
+<div class="box misconception"><span class="label">A common mix-up</span>
+<p><strong>"The model remembers earlier steps, so I send only the new part and pay for each piece once."</strong> Chat feels continuous, so this is easy to believe. It's wrong here. If Priya handed Jordan only the confessional transcript, Jordan wouldn't know what the question was. The 3 standing cards alone were read three times.</p></div>
+[[CHECK Check yourself
+Your program uses a stateless API. After the answer, Lena asks, "What did she say after that?" What should the next request contain?
+- | Only Lena's new question, since the model handled the earlier steps just now | Recent for you doesn't mean remembered by the model. It would have no idea who "she" is or what "that" was.
+- | Instructions, tool definitions and Lena's new question, without any history | You kept the standing material, which is right. But the clips and answer are gone, so "that" points at nothing.
+- | Lena's new question plus the session ID, with nothing supplying the history | An ID is only a label. With nothing using it to supply the history, the model gets just that label.
++ | Instructions, tool definitions, the earlier history and Lena's new question | The model can only resolve "she" and "that" from what it's given, so the program has to supply it.
+ANS Send the standing material, the earlier history (including the tool results, or an adequate stand-in for them) and the new question.]]
+</section>
+
+<section id="s3">
+<h2>When space runs short: keep, shrink or drop <span class="section-time">4 min</span></h2>
+<div class="box example"><span class="label">Example</span>
+<p>Priya holds 13 cards. Lena's follow-up makes 14. Jordan will need two more clips, and each adds a 1-card request plus a 3-card transcript. That's 14 + 4 + 4 = <strong>22 cards</strong>, over the limit of 20 before Jordan even replies.</p>
+<p>So at the commercial break, before those new requests, Priya swaps the two old transcripts (6 cards) for a 1-card summary that Jordan writes: "Party clip: Tess said she <em>might</em> skip. Confessional: she said she was hurt." Now it's 13 − 6 + 1 = 8 cards. With the follow-up and both new clips: 8 + 1 + 8 = <strong>17</strong>, leaving 3 free.</p></div>
+<p>First, there is a hard limit. In Claude's API, input that's too long by itself is rejected with a "prompt is too long" error. On Claude 4.5 and newer, a request can be accepted when the input fits but input plus the requested maximum reply doesn't; if the reply then hits the end of the window, it stops and reports why (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>). Other services may behave differently, so don't assume old messages quietly fall off.</p>
+<p>Second, trouble can start before the limit. As the token count grows, the model's ability to accurately recall what's in the context can drop. This is called <dfn>context rot</dfn>. It's a gradual slope, not a cliff. Anthropic's advice is to treat context as limited and aim for the smallest set of high-signal tokens that gets you the result you want (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a>).</p>
+<p>You have two basic tools (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">same article</a>):</p>
+<ul>
+<li><dfn>Clearing old tool results</dfn>: remove bulky results you no longer need. The article calls this one of the safest, lightest forms of compaction.</li>
+<li><dfn>Compaction</dfn>: summarize the history and continue in a fresh context with the summary.</li>
+</ul>
+<p>A summary loses detail. Decide what must survive: decisions, open questions, attempts and their results, exact values. Here the whole fight is "might skip" versus "will skip", so that wording has to stay. Her full sentence is gone from the stack. Priya can only get it back if the tape was saved somewhere outside. Real compaction also takes a model call to write the summary, which costs tokens; our card count ignores that.</p>
+<figure>
+<svg viewBox="0 0 640 330" role="img" aria-labelledby="f3t"><title id="f3t">Without trimming the session needs 22 cards; with trimming it needs 17 of 20</title>
+<g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+<text x="20" y="40">No trim: 13 + 9 new = 22 cards</text>
+<rect x="20" y="55" width="616" height="45" fill="none" style="stroke:var(--warn)"/>
+<text x="20" y="160">Trimmed: 8 + 9 new = 17 cards</text>
+<rect x="20" y="175" width="476" height="45" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<line x1="580" y1="20" x2="580" y2="240" style="stroke:var(--warn)" stroke-width="3"/><text x="575" y="260" text-anchor="end">limit: 20</text>
+<text x="20" y="295">6 transcript cards became 1 summary card.</text><text x="20" y="320">Exact wording is lost unless the summary keeps it.</text></g></svg>
+<figcaption>Figure 3. Same session, trimmed on purpose. The summary buys room and gives up detail.</figcaption></figure>
+<div class="box misconception"><span class="label">A common mix-up</span>
+<p><strong>"Just use a bigger window and put everything in."</strong> It sounds safe because nothing gets left out. But extra text still uses tokens in every call that sends it, and can make the important detail harder to recall. A bigger window raises the ceiling. It doesn't choose what matters.</p></div>
+[[CHECK Check yourself
+A student has been troubleshooting a 3D printer for a long session. Most of the history is old, long manual search results. Which compaction plan is best?
++ | Keep the problem, tried fixes, outcomes and settings; drop old pages | This keeps what shapes the next step and drops bulk that can be searched again.
+- | Keep only the latest few messages, and cut every message before those | Recent messages matter, but this can erase what was already tried, so the assistant may suggest it again.
+- | Keep every old search result, and drop all of the student's messages | Sources matter, but this keeps the bulk and throws away the problem and what happened.
+- | Keep one short line saying the student has some kind of printer trouble | It's tiny, which saves tokens, but it keeps almost no signal. Small isn't the goal on its own.
+ANS Keep the problem, the fixes tried with their outcomes, and exact settings. Drop the raw old search pages.]]
+</section>
+
+<section id="s4">
+<h2>Between sessions: notes and records <span class="section-time">5 min</span></h2>
+<div class="box example"><span class="label">Example</span>
+<p>Before the first reunion ends, Jordan asks Priya to file a 1-card note in the production office: "First reunion: Tess said she <em>might</em> skip Marco's party. Tess and Marco made up on stage."</p>
+<p>At next season's reunion, Jordan's stack starts fresh: 3 standing cards and a new question. Last season's cards aren't there. Priya pulls the note, so Jordan reads 5 cards. But Tess and Marco have fallen out again since then. The note is true about last time and stale about now. Jordan should say "at the last reunion" and check newer footage.</p></div>
+<p>A new <dfn>session</dfn>, such as a student's next visit, starts with a fresh history unless your program loads something into it. Anything that must survive has to be written to storage outside the context, then read back in. This is <dfn>persistent memory</dfn>: note files or database records.</p>
+<p><dfn>Structured note-taking</dfn> means the agent regularly writes notes outside the context window and pulls them back later. It helps across sessions, and also within one long task, because a saved note is still there after compaction (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a>).</p>
+<p>Claude's <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">memory tool</a> shows one concrete design. The model <em>requests</em> file operations, such as view or create. <strong>Your program runs them</strong> and controls where the files live. With the tool enabled, Claude is prompted to check its memory directory before starting a task. It can list the files first, then open the ones it needs. A later session sees the same memory only if you enable the tool and serve the same storage.</p>
+<figure>
+<svg viewBox="0 0 640 360" role="img" aria-labelledby="f4t"><title id="f4t">Only a filed note crosses from the first session to the second, through the production office file</title>
+<g font-family="system-ui, sans-serif" font-size="18" fill="currentColor" text-anchor="middle">
+<rect x="20" y="20" width="260" height="90" rx="8" fill="none" stroke="currentColor"/><text x="150" y="58">First reunion</text><text x="150" y="86">(session 1 context)</text>
+<rect x="360" y="20" width="260" height="90" rx="8" fill="none" stroke="currentColor"/><text x="490" y="58">Next season: 5 cards</text><text x="490" y="86">(session 2 context)</text>
+<text x="320" y="145" style="fill:var(--warn)">nothing carries over by itself</text>
+<rect x="150" y="250" width="340" height="90" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)"/><text x="320" y="288">Office file = persistent memory</text><text x="320" y="316">note "as of first reunion"</text>
+<g stroke="currentColor" stroke-width="2"><line x1="100" y1="110" x2="200" y2="245"/><line x1="440" y1="245" x2="540" y2="112"/></g>
+<text x="90" y="200">write</text><text x="555" y="200">load</text></g></svg>
+<figcaption>Figure 4. The only route between sessions goes through storage your program controls.</figcaption></figure>
+<p>For your assistant, sort information by who owns the truth. This is my design recommendation:</p>
+<table><tr><th>Information</th><th>What to do</th></tr>
+<tr><td>Training status, bookings</td><td>Fresh tool lookup in the official records</td></tr>
+<tr><td>"Prefers metric units", "working on a phone stand"</td><td>A short memory note, dated, with its source</td></tr>
+<tr><td>Passwords, unneeded personal details, full transcripts by default</td><td>Don't save them in memory</td></tr></table>
+<p>So "remember each student's training status" should really mean "look it up reliably for the right student". Training status can change while your note sits still.</p>
+<p>Guard the store too, and keep students' memories separate. The memory tool docs also say to block file paths that escape the memory directory (such as ones using <code>../</code>), cap file sizes, periodically delete long-unused files, and add your own check if sensitive data must never be written (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">docs</a>). My security advice on top: a saved note can be wrong or carry planted instructions, so treat it like any other user-influenced input.</p>
+<div class="box misconception"><span class="label">A common mix-up</span>
+<p><strong>"The model learns from our chats, so next week it'll remember this student."</strong> Some chat products have a memory feature, so it feels true. In your design, chatting doesn't retrain the model. What looks like remembering is saved text put back into context. No save or no load means no memory of that chat.</p></div>
+[[CHECK Check yourself
+Next week the assistant must know whether a student is cleared to use the CNC router. Where should that answer come from?
+- | A memory note the assistant saved during last week's chat | It may have been true then, which is the trap. Clearance can change, and a note doesn't update itself.
+- | Last week's full chat transcript, loaded back into context | Loading it would make it visible, but it's still old, and it isn't the official record.
++ | A fresh lookup in the official records for that student | The official record owns this fact, so read it when you need it.
+- | The model's own memory of what it told the student before | The model carries nothing from last week's chat into this one.
+ANS A fresh lookup in the official training records. Notes suit helpful background; changing official facts should be read from their source.]]
+</section>
+
+<section id="s5">
+<h2>Retrieval: fetch only the relevant pieces <span class="section-time">5 min</span></h2>
+<div class="box example"><span class="label">Example</span>
+<p>The season's footage transcripts fill 3,000 cards. Jordan holds 20. Priya's team cuts them into 1,000 scene segments of 3 cards each.</p>
+<p>Jordan asks for "Tess talking about Marco's party at SUR." The segment Jordan needs includes the line "Honestly? I might not go." and never says "Tess", "Marco" or "party". A keyword search on those words misses it, and by itself nobody can tell where "go" leads. Then an editor adds a log label: "SUR shift: Tess talks to Lena about Marco's party." Now the search can find it, and only that 3-card segment enters the stack (our toy treats the label as free).</p></div>
+<p><dfn>Retrieval</dfn> works as memory: keep material outside, then bring the relevant part into context. A common setup, called <dfn>RAG</dfn> (retrieval-augmented generation), goes like this (<a href="https://anthropic.com/news/contextual-retrieval">Contextual Retrieval</a>):</p>
+<ol>
+<li>Ahead of time, split documents into <dfn>chunks</dfn>, small passages usually no more than a few hundred tokens. (Our 3-card scenes are oversized toys.)</li>
+<li>Index the chunks so they can be searched.</li>
+<li>At question time, search the index and add the top matches to the model's input.</li>
+</ol>
+<p>Two kinds of search matter. <dfn>Keyword search</dfn> matches words; BM25 is a common method. It's strong for exact strings such as an error code. <dfn>Embedding search</dfn> turns text into lists of numbers that stand for meaning, then finds similar ones. It can match text worded differently from the question, such as "backing out of plans" and "I might not go", though no search is guaranteed to. You can combine both.</p>
+<p>A chunk can lose its surroundings, like that bare line. <dfn>Contextual retrieval</dfn> adds a short description of where each chunk comes from before indexing it. In Anthropic's own tests, this cut failed retrievals (<a href="https://anthropic.com/news/contextual-retrieval">article</a>). For manuals, that could mean tagging a warning with its machine and section.</p>
+<figure>
+<svg viewBox="0 0 640 340" role="img" aria-labelledby="f5t"><title id="f5t">A bare chunk is missed by keyword search; the same chunk with a label is found</title>
+<g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+<text x="20" y="28">Keyword query: Tess, Marco, party</text>
+<rect x="20" y="50" width="600" height="80" rx="8" fill="none" style="stroke:var(--warn)"/>
+<text x="35" y="82">Bare chunk: "Honestly? I might not go."</text><text x="35" y="114" style="fill:var(--warn)">0 words match: not retrieved</text>
+<rect x="20" y="160" width="600" height="120" rx="8" fill="none" style="stroke:var(--ok)"/>
+<text x="35" y="195" style="fill:var(--accent)">+ SUR shift: Tess talks about Marco's party</text>
+<text x="35" y="232">"Honestly? I might not go."</text><text x="35" y="264" style="fill:var(--ok)">words match: 3 cards enter the stack</text>
+<text x="20" y="318">Archive: 3,000 cards. Only 3 enter.</text></g></svg>
+<figcaption>Figure 5. The label is the one thing that changed. This shows keyword matching only.</figcaption></figure>
+<p>You can also retrieve <dfn>just in time</dfn>: keep lightweight pointers, such as file paths or links, and let the agent load content with tools when it needs it. Exploring this way is slower than fetching data prepared in advance, and you can mix both approaches (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a>).</p>
+<p>And sometimes you can skip retrieval. Anthropic's article says a knowledge base under 200,000 tokens, about 500 pages, can simply go in the prompt, with prompt caching to cut cost and delay (<a href="https://anthropic.com/news/contextual-retrieval">source</a>). That's a guide, not a law. On your budget, compare real costs and answer quality.</p>
+<div class="box misconception"><span class="label">A common mix-up</span>
+<p><strong>"With retrieval, the model has read and memorized the manual."</strong> It can answer from many parts of it, so it looks that way. In fact, the manual text it's given is only what got fetched into context. If search misses a safety warning, the model never got that warning from your manual. Have the assistant name the page it used and say when it found no support.</p></div>
+[[CHECK Check yourself
+A student types the exact error code "E-042" from a printer screen. Which approach should your assistant be sure to include?
+- | Meaning search alone, as it grasps what students mean | Meaning helps with vague descriptions. Alone, it may return text about similar errors with different codes.
+- | No search at all, as training covers printer errors | Training may include similar codes, but you need what your machine's manual says.
+- | Only the opening pages, as errors tend to come early | That saves tokens, but nothing says E-042 is on those pages.
++ | Keyword search, as it can match that exact code | An exact string is where keyword search is strong. You can still add meaning search for the rest.
+ANS Keyword search, because it can match the exact code. Combining it with embedding search is a sensible option.]]
+</section>
+
+<section id="practice">
+<h2>Worked example and practice <span class="section-time">3 min</span></h2>
+<div class="box example"><span class="label">Example</span>
+<p>Back at the reunion, Priya could try handing Jordan the whole archive, or fetch just the matching scene. With 3,000 cards and a 20-card limit, the first can't work. Your manuals might fit in a large window, so you have to compare.</p></div>
+<div class="box worked"><span class="label">Worked example</span>
+<p>An invented student, Jules, asks: "My 3D print keeps lifting off the bed. What does the manual say to check?" All sizes are made up. Six manuals × 80 pages × 500 tokens = 240,000 tokens. Instructions and tool definitions: 2,000. Jules's saved note: 200. Question: 100. Search request: 100. Search result: 3 chunks × 800 = 2,400. Answer: 300. Assume either plan fits the window. Count input only, no caching, at the illustrative price of $3 per million input tokens.</p>
+<ol>
+<li><strong>Sort the information.</strong> Every call: instructions and tool definitions. Session start: Jules's short note. When needed: manual passages. Training or bookings: fresh lookup, not needed here. After the session: save only what helps next visit.</li>
+<li><strong>Plan A, paste every manual:</strong> one call reads 2,000 + 200 + 100 + 240,000 = 242,300 tokens, about $0.73.</li>
+<li><strong>Plan B, retrieve:</strong> call one reads 2,000 + 200 + 100 = 2,300 and requests a search. Call two reads 2,300 + 100 + 2,400 = 4,800. Total: 7,100, about $0.021.</li>
+<li><strong>Scale it:</strong> for 1,000 such requests, about $727 versus $21.</li>
+<li><strong>Judge it:</strong> B is much cheaper here despite the extra call. It depends on search finding the right passage. Caching could narrow the cost gap. These manuals also exceed the 200,000-token guide. Start with B, test it on real student questions, and make answers cite the page.</li>
+</ol></div>
+<figure>
+<svg viewBox="0 0 640 220" role="img" aria-labelledby="f6t"><title id="f6t">Input tokens: Plan A 242,300 versus Plan B 7,100, drawn to scale</title>
+<g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+<text x="20" y="35">Plan A: 242,300 input tokens</text><rect x="20" y="48" width="600" height="38" style="fill:var(--accent)"/>
+<text x="20" y="135">Plan B: 7,100 input tokens (2,300 + 4,800)</text><rect x="20" y="148" width="17.6" height="38" style="fill:var(--accent)"/>
+<text x="20" y="212">Bars drawn to scale; no caching.</text></g></svg>
+<figcaption>Figure 6. Plan B makes more calls but reads far less.</figcaption></figure>
+<p><strong>Your turn.</strong> Same session, Plan B. The last call read 4,800, then the model wrote a 300-token answer. Jules says, "I did that and it still lifts. What else?" That message is 100 tokens. The program keeps the full history, untrimmed. The model searches once more (same request and result sizes), then answers.</p>
+[[CHECK Your turn: the bill
+How many input tokens does this follow-up add to the bill?
+- | 7,700 tokens | That's the second call's size, and you built it correctly if you got there. The first follow-up call is billed too.
+- | 2,600 tokens | That counts only the new search material and message. It misses all the resent history.
++ | 12,900 tokens | The two calls read 5,200 and 7,700. Both count.
+- | 5,200 tokens | That's the first follow-up call, correctly sized. The model still has to be called again to read the search result.
+ANS Call one: 4,800 + 300 + 100 = 5,200. Call two: 5,200 + 100 + 2,400 = 7,700. Total 12,900 input tokens, about $0.039.]]
+[[CHECK Your turn: the note
+The session is ending, still unsolved. Which memory entry is best to save for Jules's next visit?
+- | The full transcript with every search result, so nothing is lost | Nothing gets lost, true. But loading it each visit is bulky, and much of it is old manual text.
++ | A dated note: the problem, fixes tried, and what's still unsolved | Short, useful next time, and the date shows how old it is.
+- | The fetched manual pages, so they never need to be searched again | The pages can be searched again, and a saved copy can go out of date.
+- | A note stating that Jules is now cleared to use all the printers | Nothing established that, and clearance belongs in the official records.
+ANS A short dated note with the problem, the fixes tried and what's still unresolved.]]
+</section>
+
+<section id="summary">
+<h2>Summary <span class="section-time">2 min</span></h2>
+<div class="box summary"><ul>
+<li>The context window is a limited token budget covering a call's input and reply. A fact that's neither there nor learned in training isn't available to the model.</li>
+<li>With a stateless API, your program resends history. Repeated input adds up across calls.</li>
+<li>More context isn't automatically better. Clear or compact on purpose, and protect key details.</li>
+<li>Across sessions, rely only on what your program saves and loads. Date notes, separate users and look up official facts fresh.</li>
+<li>For big material, retrieve relevant pieces. For small material, including it all may be simpler.</li>
+</ul>
+<p><strong>Say it in your own words:</strong> your teammate says, "The model will just remember the manuals and each student." In two or three sentences, tell them what really happens. Say it out loud before you move on.</p></div>
+<figure>
+<svg viewBox="0 0 640 200" role="img" aria-labelledby="f7t"><title id="f7t">Saved notes, manuals and records stay outside until your program puts text into the context</title>
+<g font-family="system-ui, sans-serif" font-size="18" fill="currentColor" text-anchor="middle">
+<rect x="10" y="20" width="220" height="160" rx="8" fill="none" stroke="currentColor"/><text x="120" y="65">notes</text><text x="120" y="105">manuals</text><text x="120" y="145">official records</text>
+<rect x="410" y="20" width="220" height="160" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)"/><text x="520" y="105">context window</text>
+<text x="320" y="85">fetch what</text><text x="320" y="135">is needed</text><line x1="240" y1="105" x2="400" y2="105" stroke="currentColor" stroke-width="2"/></g></svg>
+<figcaption>Figure 7. Your design choice is what crosses this line, and when.</figcaption></figure>
+</section>
+
+<section id="further" class="go-further">
+<h2>Go further</h2>
+<p><strong>Read next:</strong> <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>. It's the best next step because it connects context limits, compaction, notes and just-in-time retrieval.</p>
+<p>All the sources here are one vendor's pages, used to show how the ideas work. API details vary.</p>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>: what counts and what happens at the limit.</li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a>: file-based memory and its safeguards.</li>
+<li><a href="https://anthropic.com/news/contextual-retrieval">Contextual Retrieval</a>: chunks, two kinds of search and chunk labels.</li>
+</ul>
+<p><strong>Test it with others:</strong> before your design review, give your team five pieces of assistant information. Have each person sort them: keep in context, save as a note, retrieve, or look up officially. Argue through any disagreements.</p>
+</section>
+
+<footer class="closing">
+<p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+<p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+</footer>

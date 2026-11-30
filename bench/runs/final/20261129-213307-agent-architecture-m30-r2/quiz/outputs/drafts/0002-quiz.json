@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "AI helpers at SUR: workflow or agent?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In this made-up Vanderpump Rules scenario, Lisa Vanderpump is adding AI helpers at her restaurant, SUR. One helper answers staff questions with one tool, which searches the booking notes. After each result, the model can search again with new words or answer, whichever it judges right. The program blocks any search after the tenth, so the model must then answer. Is this helper a workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "Workflow, because the helper has just one tool to use"},
+        {"id": "b", "text": "Workflow, because the program puts a limit on its searches"},
+        {"id": "c", "text": "Agent, because its next move is the model's own choice"},
+        {"id": "d", "text": "Agent, because any model that uses a tool is one"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "At SUR, a model labels each guest message as reservation, private party or complaint. The program then runs that label's own list of steps, written by the team. Is this system a workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "Agent, because the model's label changes which steps run next"},
+        {"id": "b", "text": "Agent, because the model reads messy messages written by guests"},
+        {"id": "c", "text": "Workflow, because the model only ever outputs one short label"},
+        {"id": "d", "text": "Workflow, because code already fixes what each label sets off"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Lisa wants help with four jobs at SUR. Each one uses a model and matters to the business. Which job is the best fit for a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Find why one guest's bill is wrong, using SUR's records"},
+        {"id": "b", "text": "Total the night's tips, then draft each server's pay note"},
+        {"id": "c", "text": "Rescue a party hit by several surprise problems at once"},
+        {"id": "d", "text": "Fill an empty Saturday shift by bargaining with several servers"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A SUR helper drafts private-party quotes. The program asks the model for a draft, then compares its total with the party menu prices. If the total is wrong, the program asks for a new draft, for at most three drafts. A correct total ends the loop, and after a third wrong total the program passes the quote to a manager. Which single change would turn this helper into an agent?",
+      "options": [
+        {"id": "a", "text": "Letting the model choose its next action, or to stop"},
+        {"id": "b", "text": "Raising the draft limit from three tries to twenty tries"},
+        {"id": "c", "text": "Adding two more price checks that the program must run"},
+        {"id": "d", "text": "Having the model write a reason alongside every new draft"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every SUR reservation reply takes the same three steps: look up the booking, draft the reply, send it. In tests, a fixed workflow and an agent wrote equally good replies, but the agent used more model calls. The model budget is small. Should the team use the workflow or the agent, and why?",
+      "options": [
+        {"id": "a", "text": "Agent: equal test scores show it is just as predictable"},
+        {"id": "b", "text": "Agent: choosing its own order prepares it for any surprise"},
+        {"id": "c", "text": "Workflow: equal quality, fewer calls, and a path set beforehand"},
+        {"id": "d", "text": "Workflow: agents are unable to follow steps in set order"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Lisa also wants help planning surprise engagement parties at SUR. Planning is open-ended: each thing found changes what needs checking next, in ways nobody can list beforehand. However, the patio must never be booked before the deposit is recorded. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "Agent plans and books; its prompt states the deposit rule"},
+        {"id": "b", "text": "Agent plans; code blocks booking until the deposit is recorded"},
+        {"id": "c", "text": "Workflow plans in fixed steps; an agent controls the booking"},
+        {"id": "d", "text": "Workflow handles both, using one fixed checklist for every party"}
+      ]
+    }
+  ]
+}

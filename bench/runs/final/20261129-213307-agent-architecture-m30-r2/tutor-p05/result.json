@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 16111,
+  "stop_reason": "end_turn",
+  "session_id": "e2272d2d-e534-4ada-b9ba-657e22db7d60",
+  "total_cost_usd": 0.0996035,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 17984,
+    "cache_read_input_tokens": 87215,
+    "output_tokens": 1893,
+    "output_tokens_details": {
+      "thinking_tokens": 965
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17984,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 473,
+        "cache_read_input_tokens": 28452,
+        "cache_creation_input_tokens": 537,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 537
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1893,
+      "cacheReadInputTokens": 87215,
+      "cacheCreationInputTokens": 17984,
+      "webSearchRequests": 0,
+      "costUSD": 0.0996035,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 965,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17984,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "You probably don't need to train a model for your makerspace assistant. Top model makers do use reinforcement learning (RL), but it doesn't follow that your team should. Training and its math are also outside your mission, and you have five weeks to your design review at about three hours a week.\n\nIn plain words, PPO (Proximal Policy Optimization) **rewards behavior that scores better than expected, while limiting the incentive to change much in one update.** That isn't a derivation. For one, you'd first need more machine-learning and probability background.\n\nThink of a new server at SUR on *Vanderpump Rules* who gets an order wrong. Before sending them off for months of training, you'd find out what went wrong. (Unlike a server, your model won't automatically learn from each shift.) For your assistant, start by measuring:\n\n```\n20 realistic student requests\n          ↓\nwrite the expected tool for each (or \"none\")\n          ↓\nrun them through the assistant\n          ↓\nsort the misses\n ├─ wrong tool\n ├─ right tool, wrong details\n └─ tool used or skipped when it shouldn't be\n          ↓\nchange one thing → rerun all 20\n```\n\nYou can write the test requests before building anything. They also give you evidence for your design review. Rerunning them uses model budget, so track cost too. I can turn this into a lesson if you like.\n\n**Try it:** a student asks about Friday, and the assistant checks the calendar for Thursday. Which kind of miss is that?",
+  "ttft_ms": 1205,
+  "type": "result",
+  "duration_ms": 16483,
+  "uuid": "4845c35d-9512-46ff-98a2-20ac6dc94c30",
+  "ttft_stream_ms": 555,
+  "time_to_request_ms": 55,
+  "first_content_frame_ms": 555,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1893,
+      "cacheReadInputTokens": 87215,
+      "cacheCreationInputTokens": 17984,
+      "webSearchRequests": 0,
+      "costUSD": 0.0996035,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 965,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17984,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:14.024Z"
+}

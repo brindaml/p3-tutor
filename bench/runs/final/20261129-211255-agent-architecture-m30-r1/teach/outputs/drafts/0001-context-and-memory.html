@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="p3-minutes" content="30">
+<meta name="p3-objective" content="O3">
+<title>Context and memory: what your agent can actually see</title>
+<style>
+:root{--bg:#fffdf8;--text:#1f1d1a;--muted:#6b665e;--rule:#e4dfd4;--accent:#9a4517;--accent-soft:#f7ede4;--warn:#8c2f39;--warn-soft:#f9eaec;--ok:#2f6b3a;--ok-soft:#e7f2e9;--example:#1f5f8b;--example-soft:#e6f0f8;--code-bg:#f3efe6;--serif:Charter,"Bitstream Charter","Iowan Old Style","Sitka Text",Cambria,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--text:#e9e5dc;--muted:#a49e93;--rule:#36332e;--accent:#eaa77a;--accent-soft:#2c231d;--warn:#f0a3ac;--warn-soft:#2f1f22;--ok:#9fd3a8;--ok-soft:#1c2a1f;--example:#8cc4ee;--example-soft:#1a2530;--code-bg:#23211e}}
+*{box-sizing:border-box}
+html{font-size:19px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.6}
+main{max-width:40rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+p,li{hyphens:auto}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+h1,h2,h3{line-height:1.25;font-weight:600}
+h1{font-size:2.1rem;margin:.25rem 0 1rem}
+h2{font-size:1.45rem;margin:3rem 0 .75rem}
+.kicker,.label,.meta,.section-time,figcaption,summary,th,nav.toc,footer.closing{font-family:var(--sans)}
+.kicker{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.5rem 0;margin:1.5rem 0}
+nav.toc{font-size:.9rem;margin:1.5rem 0 2rem}
+nav.toc ol{padding-left:1.2rem;margin:.4rem 0 0}
+.section-time{font-size:.8rem;font-weight:400;color:var(--muted);margin-left:.4rem;white-space:nowrap}
+dfn{font-style:normal;font-weight:600}
+aside.note{font-size:.9rem;color:var(--muted);border-left:2px solid var(--rule);padding-left:1rem;margin:1.25rem 0}
+.box{border-radius:6px;padding:1rem 1.25rem;margin:1.75rem 0}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+.label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.4rem}
+.mission{background:var(--accent-soft)}.mission .label{color:var(--accent)}
+.misconception{background:var(--warn-soft);border-left:4px solid var(--warn)}.misconception .label{color:var(--warn)}
+.example{background:var(--example-soft);border-left:4px solid var(--example)}.example .label{color:var(--example)}
+.worked{border:1px solid var(--rule)}.worked ol{padding-left:1.3rem}
+.summary{border:1px solid var(--rule)}
+figure{margin:2rem 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:1.5rem 0}
+th,td{text-align:left;vertical-align:top;padding:.45rem .6rem;border-bottom:1px solid var(--rule)}
+th{font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+code,pre{font-family:var(--mono);font-size:.85em;background:var(--code-bg);border-radius:4px}
+code{padding:.1em .3em}pre{padding:1rem;overflow-x:auto;line-height:1.45}pre code{padding:0;background:none;font-size:1em}
+.check{border:1px solid var(--rule);border-radius:6px;padding:1rem 1.25rem;margin:1.75rem 0}
+.check .label{color:var(--accent)}.check p{margin:.25rem 0}
+.choices{list-style:none;padding:0;margin:.75rem 0 0;display:grid;gap:.5rem}
+.choices button{width:100%;text-align:left;font:inherit;font-size:.95rem;color:inherit;background:transparent;border:1px solid var(--rule);border-radius:6px;padding:.55rem .8rem;cursor:pointer}
+.choices button:hover{border-color:var(--accent)}
+.choices button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.choices button.right{border-color:var(--ok);background:var(--ok-soft)}
+.choices button.wrong{border-color:var(--warn);background:var(--warn-soft)}
+.feedback{font-size:.95rem;margin:.6rem 0 0}.feedback:empty{margin:0}
+details{margin-top:.75rem}summary{font-size:.85rem;color:var(--accent);cursor:pointer}
+details>:not(summary){margin:.5rem 0 0}
+.go-further li{margin-bottom:.6rem}
+footer.closing{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.9rem;color:var(--muted)}
+@media (max-width:32rem){html{font-size:17px}h1{font-size:1.75rem}main{padding-top:2rem}}
+@media print{:root{--bg:#fff;--text:#000;--muted:#444;--rule:#ccc;--accent:#000;--accent-soft:#f2f2f2;--warn:#000;--warn-soft:#f2f2f2;--ok:#000;--ok-soft:#fff;--example:#000;--example-soft:#f2f2f2;--code-bg:#f2f2f2}html{font-size:11.5pt}main{max-width:none;padding:0}nav.toc{display:none}a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em;word-break:break-all}.box,.check,figure,table,pre{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<div class="kicker">Lesson 1 &middot; 30 minutes</div>
+<h1>Context and memory: what your agent can actually see</h1>
+<p class="lead">By the end of this lesson you can decide, for any piece of information in your makerspace assistant, whether it belongs in view now, gets carried to the next step, gets saved for the next visit or gets fetched only when needed, and say why.</p>
+<div class="meta"><span>Objective O3: context and memory in an agent</span><span>About 30 minutes</span></div>
+<div class="box mission">
+<span class="label">Why this matters for you</span>
+<p>You have to decide what your assistant keeps in front of the model, what it saves between visits and how it finds the right manual page, on a small budget. Besides its training, the model only has what gets put in front of it.</p>
+</div>
+</header>
+
+<nav class="toc" aria-label="In this lesson"><strong>In this lesson</strong>
+<ol>
+<li><a href="#warm-up">Warm-up</a></li>
+<li><a href="#s1">The context window</a></li>
+<li><a href="#s2">Between steps</a></li>
+<li><a href="#s3">When the window fills up</a></li>
+<li><a href="#s4">Between sessions</a></li>
+<li><a href="#s5">Retrieval</a></li>
+<li><a href="#practice">Worked example and practice</a></li>
+<li><a href="#summary">Summary and next steps</a></li>
+</ol>
+</nav>
+
+<section id="warm-up">
+<h2>Warm-up <span class="section-time">2 min</span></h2>
+<div class="check" data-check>
+<span class="label">Recall</span>
+<p>A 3D printer setting changed after the model was trained. What gives the model a sound basis for stating the new setting?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="Wanting a careful answer is sensible, but effort can't supply a fact that is in neither its training nor its input.">Raising its effort to think harder</button></li>
+<li><button type="button" data-correct="true" data-why="The model has only its training plus the text it is given, so the new fact has to arrive as text.">Putting the revised page in input</button></li>
+<li><button type="button" data-correct="false" data-why="Confidence is not evidence. It can write an outdated fact in a very sure voice.">Asking it to sound very certain</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>Putting the revised page in its input.</p></details>
+</div>
+<p>So what exactly is "the text it is given", how big can it be, and who decides what goes in it?</p>
+</section>
+
+<section id="s1">
+<h2>The context window is everything the model can see right now <span class="section-time">4 min</span></h2>
+<div class="box example">
+<span class="label">Example</span>
+<p>Imagine a made-up <em>Vanderpump Rules</em>-style reunion. The host, Jules, knows how reunions work, but her memory of this cast <strong>wipes clean before every question</strong>.</p>
+<p>All she has besides that know-how is her lap, which holds <strong>12 cue cards</strong>: 2 show rules, 1 list of what she can ask her producer for (like rolling a flashback clip), and 1 blank for writing her next question. That leaves <strong>8</strong> spots for the cast's drama.</p>
+<p>Her lap is the <strong>context window</strong>: the limit on what she can see. The rule cards are the <strong>system prompt</strong>, and the blank is room for the reply. (Picture each spot holding one same-sized card; a long flashback transcript takes several.)</p>
+</div>
+<p>A model reads and writes in <dfn>tokens</dfn>: small units of text that <a href="https://platform.claude.com/docs/en/about-claude/glossary">can be words, parts of words, characters or even bytes</a>. (A cue card stands for a whole bundle of tokens.)</p>
+<p>The <dfn>context window</dfn> is <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">all the text the model can reference while generating a response, including the response itself</a>. It has a size limit, counted in tokens. These all take room:</p>
+<table>
+<thead><tr><th>Takes room</th><th>What it is</th><th>On Jules's lap</th></tr></thead>
+<tbody>
+<tr><td>System prompt</td><td>your standing instructions</td><td>show-rule cards</td></tr>
+<tr><td>Tool definitions</td><td>written descriptions of each tool: its name, what it does, what to pass it</td><td>request list</td></tr>
+<tr><td>Messages</td><td>what's been said, tool results, added documents</td><td>story cards</td></tr>
+<tr><td>The reply</td><td>what the model is writing</td><td>blank card</td></tr>
+</tbody>
+</table>
+<p>What the model learned in training is different. It shapes how the model reads and writes, but you don't load it into the window, and you can't edit it by editing your input.</p>
+<p>Now your assistant: a student asks for 3D printer help. All sizes in this lesson are <strong>illustrative</strong>. <dfn>Input tokens</dfn> are the tokens sent to the model (Figure 1).</p>
+<table>
+<thead><tr><th>Piece</th><th>Tokens</th></tr></thead>
+<tbody><tr><td>System prompt + tool definitions + question</td><td>800 + 1,200 + 100 = <strong>2,100</strong></td></tr><tr><td>Full manual, 120 pages &times; about 500</td><td>60,000 more</td></tr></tbody>
+</table>
+<figure>
+<svg viewBox="0 0 640 515" role="img" aria-labelledby="f1t">
+<title id="f1t">Jules's 12 card spots: 2 show rules, 1 request list and 1 blank for her reply are taken, leaving 8 free. Below, to one scale, the first call of 2,100 input tokens (system prompt 800, tool definitions 1,200, question 100) beside the 60,000 token manual drawn as six rows of 10,000.</title>
+<g font-family="system-ui,sans-serif" font-size="18" fill="currentColor" text-anchor="middle">
+<text x="10" y="22" text-anchor="start">Jules's lap: 12 spots</text>
+<text x="630" y="22" text-anchor="end" style="fill:var(--accent)">4 taken before any story</text>
+<g style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="3">
+<rect x="10" y="34" width="98" height="62"/><rect x="114" y="34" width="98" height="62"/><rect x="218" y="34" width="98" height="62"/><rect x="322" y="34" width="98" height="62" stroke-dasharray="7 4"/>
+</g>
+<g fill="none" stroke="currentColor">
+<rect x="426" y="34" width="98" height="62"/><rect x="530" y="34" width="98" height="62"/>
+<rect x="10" y="102" width="98" height="62"/><rect x="114" y="102" width="98" height="62"/><rect x="218" y="102" width="98" height="62"/><rect x="322" y="102" width="98" height="62"/><rect x="426" y="102" width="98" height="62"/><rect x="530" y="102" width="98" height="62"/>
+</g>
+<text x="59" y="60">show</text><text x="59" y="83">rule</text>
+<text x="163" y="60">show</text><text x="163" y="83">rule</text>
+<text x="267" y="60">request</text><text x="267" y="83">list</text>
+<text x="371" y="60">blank:</text><text x="371" y="83">reply</text>
+<text x="475" y="72">free</text><text x="579" y="72">free</text><text x="59" y="140">free</text><text x="163" y="140">free</text><text x="267" y="140">free</text><text x="371" y="140">free</text><text x="475" y="140">free</text><text x="579" y="140">free</text>
+<g text-anchor="start">
+<text x="10" y="202">Illustrative tokens, one scale: full row = 10,000</text>
+<text x="10" y="236" style="fill:var(--accent)">First call: 2,100 input tokens</text>
+<g style="fill:var(--accent);stroke:var(--bg)" stroke-width="1.5"><rect x="10" y="246" width="48" height="26"/><rect x="58" y="246" width="72" height="26"/><rect x="130" y="246" width="6" height="26"/></g>
+<text x="150" y="265" style="fill:var(--accent)">&#8592; used before any manual page</text>
+<text x="10" y="298">system 800 + tools 1,200 + question 100</text>
+<text x="10" y="334">Whole manual: 120 pages, 60,000 tokens</text>
+<g fill="currentColor" fill-opacity="0.15" stroke="currentColor">
+<rect x="10" y="344" width="600" height="22"/><rect x="10" y="372" width="600" height="22"/><rect x="10" y="400" width="600" height="22"/><rect x="10" y="428" width="600" height="22"/><rect x="10" y="456" width="600" height="22"/><rect x="10" y="484" width="600" height="22"/>
+</g>
+</g>
+</g>
+</svg>
+<figcaption>Figure 1. Notice that space is already taken early: 4 card spots before any story, and 2,100 input tokens before any manual page (cards and token bars use different scales).</figcaption>
+</figure>
+<div class="box misconception">
+<span class="label">A common mix-up</span>
+<p>"The window is just what I type." It's tempting because a chat box shows only the messages. Wrong: instructions, tool definitions, tool results and the reply count too.</p>
+</div>
+<div class="check" data-check>
+<span class="label">Check yourself</span>
+<p>An illustrative window is 10,000 tokens. The input is 9,500, and a full answer needs about 1,000. Is there room for the full answer?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="You're right that the input alone fits. But the window must also hold the reply: 9,500 + 1,000 = 10,500.">Yes, the input alone still fits</button></li>
+<li><button type="button" data-correct="false" data-why="Wrong. The reply gets no separate space; it shares the window with the input.">Yes, the reply sits somewhere else</button></li>
+<li><button type="button" data-correct="false" data-why="You're right to check the limit, but the input alone is 9,500, which is under 10,000. The problem appears once you add the reply.">No, the input alone is too big</button></li>
+<li><button type="button" data-correct="true" data-why="Input and reply share the limit: 10,500 is 500 over, so trim the input.">No, input plus reply is over</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>No, input plus reply is over: 10,500, which is 500 too many.</p></details>
+</div>
+</section>
+
+<section id="s2">
+<h2>Between steps, the program carries the history forward <span class="section-time">5 min</span></h2>
+<div class="box example">
+<span class="label">Example</span>
+<p>Tonight's fight: Marco says he texted Dana that he couldn't work the closing shift. Dana says no text ever came. Before each question, Jules's memory wipes, and her producer rebuilds the stack on top of the 3 fixed cards:</p>
+<table>
+<thead><tr><th>Question</th><th>Story cards handed over</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Dana's accusation</td></tr>
+<tr><td>2</td><td>Dana's accusation + Jules's question 1 + Marco's reply</td></tr>
+<tr><td>3</td><td>all of the above + Jules's request for a flashback + the clip that came back</td></tr>
+</tbody>
+</table>
+<p>Leave out Dana's card and, as far as Jules knows, Dana never accused anyone. The producer is your program. The story cards are the history, the clip is a tool result, and the wipe means nothing carries over by itself.</p>
+</div>
+<p>In the agent loop, <strong>each step is a separate model call</strong>: one round of sending text and getting a reply. The model can request a tool; your program runs it. The output is the <dfn>tool result</dfn>. The program adds it to the <dfn>history</dfn>, the list of messages so far, and calls again.</p>
+<p>When you call a model from code, don't assume anything is kept for you. Anthropic's basic API, for example, is <a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">stateless, so you always send the full conversational history</a>. Some services can store history for you, but each call still needs it supplied to the model.</p>
+<p>In Python terms, it's a growing list (a sketch):</p>
+<pre><code>messages = [student_question]            # call 1
+messages += [tool_request, tool_result]  # then call 2
+messages += [tool_request_2, result_2]   # then call 3
+# every call also gets the system prompt and tool definitions</code></pre>
+<table>
+<thead><tr><th>Call</th><th>What is new</th><th>Input tokens</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>fixed 2,000 + question 100</td><td>2,100</td></tr>
+<tr><td>2</td><td>request 100 + printer status 400</td><td>2,600</td></tr>
+<tr><td>3</td><td>request 100 + second result 900</td><td>3,600</td></tr>
+<tr><td colspan="2"><strong>Total input processed</strong></td><td><strong>8,300</strong></td></tr>
+</tbody>
+</table>
+<p>The last call's input is only 3,600, but the three calls processed <strong>8,300</strong> (Figure 2). If you pay by the token, that total is your <em>input</em> cost, because resent text is input again. The model's replies cost too, as <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">output tokens</a>. Some services discount repeated input through <em>caching</em> (reusing already-processed text), but cached text <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">still takes up room in the window</a>.</p>
+<figure>
+<svg viewBox="0 0 640 545" role="img" aria-labelledby="f2t">
+<title id="f2t">Your program, outside the model, holds the list. Call 1 sends 2,100 tokens: fixed 2,000 and question 100. Call 2 sends those again plus a request of 100 and a result of 400, 2,600 in all. Call 3 sends all of that again plus a request of 100 and a result of 900, 3,600 in all. The model keeps nothing between calls. Total input processed is 8,300.</title>
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g font-family="system-ui,sans-serif" font-size="18" fill="currentColor" text-anchor="middle">
+<text x="320" y="22">Your program holds the list (height = tokens)</text>
+<rect x="8" y="34" width="624" height="336" rx="8" fill="none" style="stroke:var(--muted)"/>
+<text x="110" y="60">Call 1: 2,100</text><text x="320" y="60">Call 2: 2,600</text><text x="530" y="60">Call 3: 3,600</text>
+<g style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="3">
+<rect x="25" y="70" width="170" height="168"/><rect x="235" y="70" width="170" height="168"/><rect x="445" y="70" width="170" height="168"/>
+</g>
+<g style="fill:var(--accent)"><rect x="25" y="230" width="170" height="8"/><rect x="235" y="230" width="170" height="8"/><rect x="445" y="230" width="170" height="8"/></g>
+<text x="110" y="140">fixed 2,000</text><text x="110" y="168">+ question 100</text>
+<text x="320" y="154" style="fill:var(--accent)">2,100 again</text><text x="530" y="154" style="fill:var(--accent)">2,100 again</text>
+<g stroke="currentColor">
+<rect x="235" y="238" width="170" height="8" fill="currentColor"/><rect x="235" y="246" width="170" height="32" fill="currentColor" fill-opacity="0.18"/>
+<rect x="445" y="238" width="170" height="8" fill="currentColor"/><rect x="445" y="246" width="170" height="32" fill="none"/>
+<rect x="445" y="278" width="170" height="8" fill="currentColor"/><rect x="445" y="286" width="170" height="72" fill="currentColor" fill-opacity="0.18"/>
+</g>
+<text x="320" y="269">new: 100 + 400</text><text x="530" y="269">500 again</text><text x="530" y="328">new: 100 + 900</text>
+<g stroke="currentColor" stroke-width="2"><line x1="110" y1="372" x2="110" y2="404" marker-end="url(#a2)"/><line x1="320" y1="372" x2="320" y2="404" marker-end="url(#a2)"/><line x1="530" y1="372" x2="530" y2="404" marker-end="url(#a2)"/></g>
+<g fill="none" stroke="currentColor"><rect x="25" y="408" width="170" height="58" rx="8"/><rect x="235" y="408" width="170" height="58" rx="8"/><rect x="445" y="408" width="170" height="58" rx="8"/></g>
+<text x="110" y="432">Model: call 1</text><text x="110" y="456">keeps nothing</text><text x="320" y="432">Model: call 2</text><text x="320" y="456">keeps nothing</text><text x="530" y="432">Model: call 3</text><text x="530" y="456">keeps nothing</text>
+<text x="320" y="501" style="fill:var(--accent)">Outlined top block: same 2,100, processed 3 times</text>
+<text x="320" y="532">Total input: 2,100 + 2,600 + 3,600 = 8,300</text>
+</g>
+</svg>
+<figcaption>Figure 2. Notice that the first 2,100 tokens go to the model three times, because your program, not the model, carries them from call to call (token sizes are illustrative).</figcaption>
+</figure>
+<div class="box misconception">
+<span class="label">A common mix-up</span>
+<p>"The model remembers what we said earlier." It's tempting because chat apps feel continuous. That continuity comes from software supplying the history again.</p>
+</div>
+<div class="check" data-check>
+<span class="label">Check yourself</span>
+<p>In message 1 a student says, "I'm using PETG." No summary or note exists. Message 3 doesn't mention the material. Which setup lets the model use that remark when answering message 3?</p>
+<ul class="choices">
+<li><button type="button" data-correct="true" data-why="The remark reaches the model only if this call's input contains it.">Send message 3 with message 1 included</button></li>
+<li><button type="button" data-correct="false" data-why="It's the same conversation to the student. But a chat on screen doesn't put old text into this call.">Send message 3 in the same chat</button></li>
+<li><button type="button" data-correct="false" data-why="You're right that this model read it earlier. It still doesn't carry that call's input into this one.">Send message 3 to the same model</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>Send message 3 with message 1 included.</p></details>
+</div>
+</section>
+
+<section id="s3">
+<h2>A fuller window is not a better window <span class="section-time">5 min</span></h2>
+<div class="box example">
+<span class="label">Example</span>
+<p>Deep into the reunion, the story spots fill with near-identical flashback transcripts, the same argument three times. Even with spots to spare, Jules starts grabbing the wrong version of who said what.</p>
+<p>Soon all 8 are full: <strong>7 old cards</strong> and <strong>1 new one</strong> from Priya, a coworker: "I saw the shift handover." So the producer cuts a "previously on" <strong>recap card</strong> from the 7: "Marco says he texted; Dana says no text came; unresolved." That leaves <strong>6 spots open</strong>. (This is compaction, defined below.)</p>
+<p>A lazy recap, "They argued about work," loses the text-message dispute, which is the whole fight. The good recap uses a few more words, far fewer than the originals, and they're worth it.</p>
+</div>
+<p>You might think anything that fits is harmless. But <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">as the token count grows, accuracy and recall degrade</a>, which is called <dfn>context rot</dfn>. There's no single cutoff to design around.</p>
+<p>Anthropic's guide advises aiming for <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">the smallest set of high-signal tokens</a> that gets the result you want, meaning text that really helps this job. Going past the hard limit is a separate problem: it can <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">cause an error or a stopped reply</a>, depending on the model and request.</p>
+<table>
+<thead><tr><th>Way to make room</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td><strong>Compaction</strong></td><td><a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Summarize a conversation nearing the limit and start a new window with the summary.</a> Risk: losing a subtle detail that matters later.</td></tr>
+<tr><td><strong>Clearing old tool results</strong></td><td>Remove raw results no longer needed. The guide calls it <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">one of the safest, lightest-touch forms of compaction</a>.</td></tr>
+</tbody>
+</table>
+<p>A good summary keeps requirements, decisions, open problems and safety facts. On Jules's lap, that choice looks like this (Figure 3).</p>
+<figure>
+<svg viewBox="0 0 640 472" role="img" aria-labelledby="f3t">
+<title id="f3t">Before: all 12 spots are used or reserved, by 3 fixed cards, 1 blank, 7 old cards and Priya's card. After either recap, the 7 old cards become 1, leaving 6 spots open. The bad recap, they argued about work, loses the text-message dispute. The good recap keeps that Marco says he texted, Dana says no text came, and it is unresolved.</title>
+<g font-family="system-ui,sans-serif" font-size="18" fill="currentColor" text-anchor="middle">
+<text x="10" y="22" text-anchor="start">Before: no spot for the next clip</text>
+<g stroke="currentColor">
+<g style="fill:var(--accent-soft)"><rect x="10" y="34" width="48" height="48"/><rect x="62" y="34" width="48" height="48"/><rect x="114" y="34" width="48" height="48"/></g>
+<rect x="166" y="34" width="48" height="48" fill="none" stroke-dasharray="5 4"/>
+<g fill="currentColor" fill-opacity="0.2"><rect x="218" y="34" width="48" height="48"/><rect x="270" y="34" width="48" height="48"/><rect x="322" y="34" width="48" height="48"/><rect x="374" y="34" width="48" height="48"/><rect x="426" y="34" width="48" height="48"/><rect x="478" y="34" width="48" height="48"/><rect x="530" y="34" width="48" height="48"/></g>
+<rect x="582" y="34" width="48" height="48" fill="none" stroke-width="3"/>
+</g>
+<text x="86" y="104">3 fixed</text><text x="190" y="104">blank</text><text x="398" y="104">7 old cards</text><text x="605" y="104">Priya</text>
+<text x="10" y="144" text-anchor="start">After either recap: same 6 spots open</text>
+<g stroke="currentColor">
+<g style="fill:var(--accent-soft)"><rect x="10" y="156" width="48" height="48"/><rect x="62" y="156" width="48" height="48"/><rect x="114" y="156" width="48" height="48"/></g>
+<rect x="166" y="156" width="48" height="48" fill="none" stroke-dasharray="5 4"/>
+<rect x="218" y="156" width="48" height="48" fill="currentColor" fill-opacity="0.2" stroke-width="3"/>
+<rect x="270" y="156" width="48" height="48" fill="none" stroke-width="3"/>
+<g fill="none" style="stroke:var(--muted)" stroke-dasharray="3 5"><rect x="322" y="156" width="48" height="48"/><rect x="374" y="156" width="48" height="48"/><rect x="426" y="156" width="48" height="48"/><rect x="478" y="156" width="48" height="48"/><rect x="530" y="156" width="48" height="48"/><rect x="582" y="156" width="48" height="48"/></g>
+</g>
+<text x="242" y="226">recap</text><text x="296" y="226">Priya</text><text x="478" y="226">6 open</text>
+<line x1="320" y1="250" x2="320" y2="455" style="stroke:var(--rule)" stroke-width="2"/>
+<text x="160" y="268" style="fill:var(--warn)">&#10007; Bad recap card</text><text x="480" y="268" style="fill:var(--ok)">&#10003; Good recap card</text>
+<rect x="15" y="280" width="290" height="82" fill="none" style="stroke:var(--warn)" stroke-width="2"/>
+<text x="160" y="327">"They argued about work."</text>
+<rect x="335" y="280" width="290" height="82" fill="none" style="stroke:var(--ok)" stroke-width="2"/>
+<text x="480" y="305">"Marco says he texted;</text><text x="480" y="329">Dana says no text came;</text><text x="480" y="353">unresolved."</text>
+<rect x="35" y="376" width="250" height="82" transform="rotate(-3 160 417)" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="3" stroke-dasharray="7 4"/>
+<g style="fill:var(--accent)" transform="rotate(-3 160 417)"><text x="160" y="409" font-weight="700">LOST in the recap:</text><text x="160" y="437">the text dispute</text></g>
+<text x="480" y="409">the whole fight</text><text x="480" y="437">is still on the lap</text>
+</g>
+</svg>
+<figcaption>Figure 3. Notice that both recaps fit on one card, but only one still holds the text-message dispute. (In real tokens, the fuller recap costs a little more.)</figcaption>
+</figure>
+<div class="box misconception">
+<span class="label">A common mix-up</span>
+<p>"With a bigger window I can just put everything in." Including feels safer than leaving out. But fitting isn't the same as being used well, and if you pay by the token, every extra one costs money.</p>
+</div>
+<div class="check" data-check>
+<span class="label">Check yourself</span>
+<p>Your program is compacting a clog-fixing session. The student raised the nozzle temperature, but the clog stayed; 4,000 tokens of raw sensor readings show this. Next comes choosing another fix. Which line belongs in the summary?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="You kept what was tried, which matters. But without the outcome, the assistant can't tell whether it worked.">"Raised nozzle temperature; choose next step"</button></li>
+<li><button type="button" data-correct="true" data-why="It keeps what was tried, what happened and what's still open, without the bulk.">"Hotter nozzle failed; clog still unsolved"</button></li>
+<li><button type="button" data-correct="false" data-why="You kept the open problem, which matters. But without what was tried, it may suggest the same failed fix.">"Clog still unsolved; choose another fix"</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>"Hotter nozzle failed; clog still unsolved."</p></details>
+</div>
+</section>
+
+<section id="s4">
+<h2>Between sessions, only what you save and load comes back <span class="section-time">5 min</span></h2>
+<div class="box example">
+<span class="label">Example</span>
+<p>Before the reunion wraps, Jules asks her producer to file a note in the <strong>season notebook</strong>, which stays in the production office: "Dana and Marco: text dispute unresolved. Follow up."</p>
+<p>At next season's reunion, the old drama is invisible to Jules until the producer copies that entry onto a card, using one of the 8 spots. And if Dana and Marco made up between seasons, the old note is now <strong>wrong</strong>.</p>
+<p>The notebook is memory across sessions. Copying the entry onto a card is loading it into context.</p>
+</div>
+<p>Here, a <dfn>session</dfn> means one visit or conversation with your assistant. In the design we're discussing, a new session starts with only what your program puts in.</p>
+<p>To keep something, store it outside the window. In <dfn>structured note-taking</dfn>, <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">the agent regularly writes notes that persist outside the context window</a> and pulls them back in later. This helps within one long task too.</p>
+<p>The model can request a note through a tool; your program stores and loads it. Decide <strong>what</strong> to save, <strong>whose</strong> it is and <strong>when</strong> to load or update it. Save only what you need, and never load one student's notes into another's session.</p>
+<table>
+<thead><tr><th>Move</th><th>Makerspace example</th><th>How the model sees it</th></tr></thead>
+<tbody>
+<tr><td>In view</td><td>this call's input</td><td>directly</td></tr>
+<tr><td>Carry</td><td>this visit's conversation and tool results</td><td>sent again while needed</td></tr>
+<tr><td>Save</td><td>"prefers PETG; bracket unfinished"</td><td>loaded on a later visit</td></tr>
+</tbody>
+</table>
+<p>My design advice: never let a note grant permission to use a machine. A model-written note can be wrong or stale, so look up the official <dfn>clearance record</dfn> (who has passed each machine's safety class) with a tool (Figure 4).</p>
+<figure>
+<svg viewBox="0 0 640 535" role="img" aria-labelledby="f4t">
+<title id="f4t">Two columns split by a session break. The visit 1 conversation ends at the break. Before it, a makerspace note is written to storage below: prefers PETG, bracket project unfinished. In visit 2 a load step copies a saved note into the new window. Machine clearance is not taken from a note; a tool reads it fresh from the clearance record.</title>
+<defs>
+<marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+<marker id="a4l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>
+</defs>
+<g font-family="system-ui,sans-serif" font-size="18" fill="currentColor" text-anchor="middle">
+<text x="150" y="22">Makerspace: visit 1</text><text x="490" y="22">A week later: visit 2</text>
+<line x1="320" y1="5" x2="320" y2="378" stroke="currentColor" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="340" y="40" width="290" height="58" rx="8" fill="none" stroke="currentColor"/><text x="485" y="64">Clearance record</text><text x="485" y="88">(official, outside window)</text>
+<line x1="590" y1="100" x2="590" y2="234" stroke="currentColor" stroke-width="2" marker-end="url(#a4)"/><text x="578" y="126" text-anchor="end">read fresh by tool</text>
+<text x="150" y="156">Visit 1 window</text><text x="468" y="156">Visit 2 window</text>
+<rect x="10" y="166" width="290" height="144" fill="none" stroke="currentColor"/>
+<rect x="340" y="166" width="290" height="144" fill="none" stroke="currentColor"/>
+<rect x="25" y="178" width="260" height="36" style="fill:var(--accent-soft)"/><text x="155" y="202">fixed cards</text>
+<rect x="25" y="222" width="260" height="76" fill="none" stroke="currentColor" stroke-dasharray="6 4"/><text x="155" y="254">visit 1 conversation:</text><text x="155" y="280">ends at the break &#10007;</text>
+<rect x="355" y="174" width="205" height="36" style="fill:var(--accent-soft)"/><text x="457" y="198">fixed cards</text>
+<rect x="355" y="236" width="260" height="30" fill="none" stroke="currentColor"/><text x="485" y="257">clearance result</text>
+<rect x="355" y="272" width="260" height="30" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="3"/><text x="485" y="293">copied note (1 spot)</text>
+<line x1="100" y1="312" x2="100" y2="382" stroke="currentColor" stroke-width="2" marker-end="url(#a4)"/><text x="112" y="354" text-anchor="start">write note</text>
+<line x1="420" y1="386" x2="420" y2="304" style="stroke:var(--accent)" stroke-width="7" marker-end="url(#a4l)"/>
+<text x="434" y="340" text-anchor="start" font-weight="700" style="fill:var(--accent)">LOAD: the only</text><text x="434" y="364" text-anchor="start" font-weight="700" style="fill:var(--accent)">way notes get in</text>
+<rect x="10" y="388" width="620" height="140" rx="8" style="fill:var(--example-soft);stroke:var(--example)"/>
+<text x="320" y="414">Saved storage: stays across the break</text>
+<text x="320" y="462">This student's saved note:</text><text x="320" y="494">"prefers PETG, bracket project unfinished"</text>
+</g>
+</svg>
+<figcaption>Figure 4. Notice that a saved note gets into the new window only through the load step, while machine clearance comes fresh from the official record.</figcaption>
+</figure>
+<div class="box misconception">
+<span class="label">A common mix-up</span>
+<p>"We saved it, so the model knows it." A note in your database changes nothing for the model until its text is in context.</p>
+</div>
+<div class="check" data-check>
+<span class="label">Check yourself</span>
+<p>A student's saved note says "prefers PETG." Today they say, "From now on I'm using ABS for my projects." What should happen so next week's visit starts correctly?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="You captured the new fact, good. But now two preferences conflict and nothing says which one holds.">Add ABS beside the old PETG</button></li>
+<li><button type="button" data-correct="false" data-why="The fact is in there, true. But you'd store and reload a whole chat for one preference, and the stale PETG note still exists.">Save today's whole chat as notes</button></li>
+<li><button type="button" data-correct="true" data-why="A lasting change belongs in storage, replacing the stale preference. Load it next visit.">Update the saved note to ABS</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>Update the saved note to ABS, and load it next visit.</p></details>
+</div>
+</section>
+
+<section id="s5">
+<h2>Retrieval fetches the right page when it is needed <span class="section-time">4 min</span></h2>
+<div class="box example">
+<span class="label">Example</span>
+<p>At next season's reunion, Priya (the coworker from earlier) says Dana was warned about closing shifts "in an earlier episode." Her card and the loaded note leave <strong>6 spots</strong>. The footage vault holds <strong>300 clips</strong> cut from old episodes.</p>
+<p>The producer searches the clip transcripts for "Dana, closing shift" and rolls <strong>2 flashbacks</strong> onto the lap, leaving 4 spots. If he rolls the wrong night, Jules confidently confronts Dana with it.</p>
+<p>The producer is your search tool, the clips are the pieces searched, and the 2 cards are what was retrieved.</p>
+</div>
+<p><dfn>Retrieval-augmented generation</dfn> (RAG) <a href="https://platform.claude.com/docs/en/about-claude/glossary">combines finding information with generating text</a>. At question time, <a href="https://learn.microsoft.com/en-us/training/modules/rag-fundamentals/4-retrieve-generate">the system searches an index, adds the relevant text to the prompt, and the model answers from it</a>. (The <em>prompt</em> is the model's input.)</p>
+<p>Documents are prepared as smaller <a href="https://learn.microsoft.com/en-us/training/modules/rag-fundamentals/3-prepare-data">pieces called <dfn>chunks</dfn></a> (the clips). The <dfn>index</dfn> is what gets searched (the searchable transcripts). Search can match words or meaning.</p>
+<p><dfn>Just-in-time</dfn> retrieval means the agent <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">keeps light references, such as file paths or links, and loads content with tools while working</a>. That takes longer than having it ready. You can also mix: load a little up front and fetch the rest.</p>
+<table>
+<thead><tr><th>Memory outside the window</th><th>Holds</th><th>Enters context when</th></tr></thead>
+<tbody>
+<tr><td>Notes</td><td>what happened with this student</td><td>your program or a tool loads them</td></tr>
+<tr><td>Manuals (reference)</td><td>how the machines work</td><td>retrieval picks matching chunks</td></tr>
+<tr><td>Official records</td><td>clearances and bookings</td><td>a tool looks them up when needed</td></tr>
+</tbody>
+</table>
+<p>In tokens, with one page standing in for one chunk: 3 pages &times; 500 = <strong>1,500</strong> tokens instead of 60,000, one fortieth of the manual text in each call that includes it (Figure 5).</p>
+<figure>
+<svg viewBox="0 0 640 710" role="img" aria-labelledby="f5t">
+<title id="f5t">The reunion and the makerspace side by side, matched row by row. Priya's claim matches a student's question. Searching the clip transcripts for Dana, closing shift, matches searching the manual index. The vault of 300 clips, drawn as 300 squares, matches the manual of 120 pages, drawn as 120 squares. Only 2 clips go onto Jules's lap, and only 3 pages, 1,500 of 60,000 tokens, go into context. The model's answer then cites a page.</title>
+<defs>
+<marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>
+<pattern id="p5a" x="25" y="280" width="13" height="13" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="10" height="10" fill="none" style="stroke:var(--muted)"/></pattern>
+<pattern id="p5b" x="359" y="280" width="21" height="19.5" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="17" height="15.5" fill="none" style="stroke:var(--muted)"/></pattern>
+</defs>
+<g font-family="system-ui,sans-serif" font-size="18" fill="currentColor" text-anchor="middle">
+<text x="155" y="22" font-weight="700" style="fill:var(--example)">Reunion</text><text x="485" y="22" font-weight="700">Makerspace</text>
+<g fill="none" stroke="currentColor"><rect x="10" y="34" width="290" height="58" rx="8"/><rect x="340" y="34" width="290" height="58" rx="8"/></g>
+<text x="155" y="58">Priya: Dana was warned</text><text x="155" y="82">"in an earlier episode"</text><text x="485" y="70">a student's question</text>
+<text x="320" y="124" style="fill:var(--muted)">search the index</text>
+<g fill="none" stroke="currentColor"><rect x="10" y="136" width="290" height="58" rx="8"/><rect x="340" y="136" width="290" height="58" rx="8"/></g>
+<text x="155" y="160">transcript search:</text><text x="155" y="184">"Dana, closing shift"</text><text x="485" y="172">manual index search</text>
+<text x="320" y="230" style="fill:var(--muted)">document collection (1 square = 1 chunk)</text>
+<text x="155" y="266">vault: 300 clips</text><text x="485" y="266">manual: 120 pages</text>
+<rect x="25" y="280" width="260" height="195" fill="url(#p5a)"/><rect x="359" y="280" width="252" height="195" fill="url(#p5b)"/>
+<g style="fill:var(--accent)"><rect x="104" y="333" width="10" height="10"/><rect x="195" y="398" width="10" height="10"/><rect x="423.5" y="320.5" width="17" height="15.5"/><rect x="444.5" y="320.5" width="17" height="15.5"/><rect x="528.5" y="418" width="17" height="15.5"/></g>
+<g style="stroke:var(--accent)" stroke-width="7"><line x1="155" y1="482" x2="155" y2="534" marker-end="url(#a5)"/><line x1="485" y1="482" x2="485" y2="534" marker-end="url(#a5)"/></g>
+<g font-weight="700" style="fill:var(--accent)"><text x="170" y="512" text-anchor="start">only 2 clips</text><text x="500" y="512" text-anchor="start">only 3 pages</text></g>
+<text x="320" y="564" style="fill:var(--muted)">retrieved context: now in the window</text>
+<g style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="3"><rect x="10" y="576" width="290" height="58" rx="8"/><rect x="340" y="576" width="290" height="58" rx="8"/></g>
+<text x="155" y="600">2 cards on Jules's lap</text><text x="155" y="624">(4 spots still open)</text><text x="485" y="600">3 pages = 1,500 tokens,</text><text x="485" y="624">not 60,000</text>
+<g stroke="currentColor" stroke-width="2"><line x1="155" y1="636" x2="155" y2="664"/><line x1="485" y1="636" x2="485" y2="664"/></g>
+<path d="M149,657 L155,668 L161,657 z M479,657 L485,668 L491,657 z"/>
+<text x="155" y="692">Jules asks her question</text><text x="485" y="692">answer that cites a page</text>
+</g>
+</svg>
+<figcaption>Figure 5. Notice that in both worlds only a few chosen pieces cross from the large store into the window (the wrong pieces would lead to a wrong question or answer).</figcaption>
+</figure>
+<div class="box misconception">
+<span class="label">A common mix-up</span>
+<p>"Retrieval teaches the model the manual." It's tempting because answers suddenly get specific. Nothing is retrained: the pages are just input for the calls that include them.</p>
+</div>
+<p>Retrieval can fetch incomplete or wrong material. Answering from fetched text <a href="https://learn.microsoft.com/en-us/training/modules/rag-fundamentals/4-retrieve-generate">reduces unsupported answers without eliminating them</a>. Have your assistant cite pages and say when they don't answer.</p>
+<div class="check" data-check>
+<span class="label">Check yourself</span>
+<p>A student asks about an error code on your 3D printer. The retrieved pages list that code, but for a different printer model. What's the best next move?</p>
+<ul class="choices">
+<li><button type="button" data-correct="true" data-why="The evidence is for the wrong machine. Retrieve again, and if nothing right turns up, say so.">Search again, filtering for this printer</button></li>
+<li><button type="button" data-correct="false" data-why="Flagging uncertainty is honest. But you haven't tried to get the right evidence, and a warning doesn't make the wrong machine's fix right.">Answer from these pages, adding a caveat</button></li>
+<li><button type="button" data-correct="false" data-why="You noticed the mismatch is a problem. But asking the model to adapt the pages invites a guess about your printer.">Ask the model to adapt these pages</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>Search again, filtering for this printer, and say if the answer isn't found.</p></details>
+</div>
+</section>
+
+<section id="practice">
+<h2>Worked example and practice <span class="section-time">4 min</span></h2>
+<div class="box example">
+<span class="label">Example</span>
+<p>At that second reunion, only what's on Jules's lap is <strong>in view</strong>, and every card has to earn its spot:</p>
+<table>
+<thead><tr><th>Card or action</th><th>Move</th></tr></thead>
+<tbody>
+<tr><td>Tonight's exchange about the warning, handed over again</td><td>Carry</td></tr>
+<tr><td>Last season's notebook entry, copied onto a card</td><td>Load (saved earlier)</td></tr>
+<tr><td>The 2 flashbacks from the vault</td><td>Fetch</td></tr>
+<tr><td>After tonight, Jules files a new note about the warning</td><td>Save</td></tr>
+</tbody>
+</table>
+</div>
+<p>Now plan one call for the PETG bracket student, back a week later and a few messages into the visit. The question: why is the print stringing (leaving thin threads)? Illustrative window: 20,000, keeping 2,000 free for the reply (the <dfn>reply reserve</dfn>).</p>
+<div class="box worked">
+<span class="label">Worked example</span>
+<ol>
+<li><strong>Fixed:</strong> system prompt 800 + tools 1,200 = 2,000. Needed on every call.</li>
+<li><strong>Saved note:</strong> "working on a PETG bracket," 100. Machine clearance isn't taken from notes; check the record when an action depends on it.</li>
+<li><strong>Carried:</strong> this session's history, 6,000, plus the new question, 100.</li>
+<li><strong>Retrieved:</strong> the 60,000-token manual can't fit, so fetch 3 troubleshooting pages, 1,500.</li>
+<li><strong>Check:</strong> see the token tally (Figure 6). It fits. Free room is not a reason to fill it.</li>
+<li><strong>Save after the visit:</strong> "Asked about stringing on PETG bracket; fix suggested, result unknown." Don't save the pages, which can be fetched again, and don't call the fix successful.</li>
+</ol>
+<p>(This tally's 8,300 free tokens has nothing to do with the 8,300 processed in Figure 2; the match is a coincidence.)</p>
+<table>
+<thead><tr><th>Token tally</th><th>Tokens</th></tr></thead>
+<tbody>
+<tr><td>Fixed</td><td>2,000</td></tr><tr><td>Note</td><td>100</td></tr><tr><td>History + question</td><td>6,100</td></tr><tr><td>Retrieved pages</td><td>1,500</td></tr>
+<tr><td><strong>Input</strong></td><td><strong>9,700</strong></td></tr><tr><td>Reply reserve</td><td>2,000</td></tr><tr><td><strong>Total of 20,000</strong></td><td><strong>11,700 (8,300 free)</strong></td></tr>
+</tbody>
+</table>
+</div>
+<figure>
+<svg viewBox="0 0 640 390" role="img" aria-labelledby="f6t">
+<title id="f6t">A 20,000 token window to scale: fixed 2,000, saved note 100, history 6,000, question 100 and 3 retrieved pages 1,500 make 9,700 of input; a reply reserve of 2,000 follows, and 8,300 stays free. Below, at the same scale, the whole 60,000 token manual is as long as three of these windows.</title>
+<g font-family="system-ui,sans-serif" font-size="18" fill="currentColor" text-anchor="middle">
+<text x="10" y="22" text-anchor="start">Planned call: 20,000-token window</text>
+<text x="155" y="54">input 9,700</text>
+<path d="M10,72 V62 H301 V72" fill="none" stroke="currentColor"/>
+<g stroke="currentColor">
+<rect x="10" y="78" width="60" height="52" fill="currentColor" fill-opacity="0.3"/>
+<rect x="70" y="78" width="3" height="52" fill="currentColor"/>
+<rect x="73" y="78" width="180" height="52" fill="currentColor" fill-opacity="0.12"/>
+<rect x="253" y="78" width="3" height="52" fill="currentColor"/>
+<rect x="256" y="78" width="45" height="52" fill="currentColor" fill-opacity="0.3"/>
+<rect x="301" y="78" width="60" height="52" fill="none" stroke-dasharray="5 4"/>
+</g>
+<rect x="361" y="78" width="249" height="52" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="3"/>
+<text x="163" y="110">history 6,000</text>
+<g style="fill:var(--accent)" font-weight="700"><text x="485" y="101">free 8,300:</text><text x="485" y="123">leave it free</text></g>
+<g stroke="currentColor" fill="none"><path d="M40,130 V182 M71.5,130 V150 M254.5,130 V182 M278,130 V214 M331,130 V150"/></g>
+<text x="10" y="200" text-anchor="start">fixed 2,000</text>
+<text x="66" y="168" text-anchor="start">note 100</text>
+<text x="260" y="200" text-anchor="end">question 100</text>
+<text x="278" y="234">3 pages 1,500</text>
+<text x="340" y="168" text-anchor="start">reply reserve 2,000</text>
+<text x="10" y="278" text-anchor="start">Whole manual, same scale: 60,000 = 3 windows</text>
+<g fill="currentColor" fill-opacity="0.15" stroke="currentColor"><rect x="10" y="292" width="600" height="24"/><rect x="10" y="322" width="600" height="24"/><rect x="10" y="352" width="600" height="24"/></g>
+</g>
+</svg>
+<figcaption>Figure 6. Notice that the planned call leaves 8,300 tokens free on purpose, while the whole manual alone would fill three windows (all sizes illustrative).</figcaption>
+</figure>
+<p>Your turn, in two steps. A different student returns to use the CNC router (a computer-controlled cutting machine).</p>
+<div class="check" data-check>
+<span class="label">Your turn, step 1: sort it</span>
+<p>Four items: (1) their lasting preference for metric units, saved last visit; (2) whether they're cleared to use the router; (3) the 90-page router manual, for one question; (4) a calendar result from a moment ago, needed for the next step. Which plan is right, in that order?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="Fetching pages and carrying the result are right. But clearance must not come from a note, and the preference is already saved, so there's no record to check for it.">Check record; load note; fetch pages; carry result</button></li>
+<li><button type="button" data-correct="true" data-why="The preference is saved memory, permission comes from the official source, only relevant pages are fetched, and the fresh result is carried.">Load note; check record; fetch pages; carry result</button></li>
+<li><button type="button" data-correct="false" data-why="Loading the preference and carrying the result are right. But a note can't grant clearance, and 90 pages for one question wastes room and budget.">Load note; load note; load manual; carry result</button></li>
+<li><button type="button" data-correct="false" data-why="Checking the record and fetching pages are right. But the preference is a saved note to load, and a result needed next call must be sent in it, not just saved for later.">Fetch pages; check record; fetch pages; save result</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>Load note; check record; fetch pages; carry result.</p></details>
+</div>
+<div class="check" data-check>
+<span class="label">Your turn, step 2: make it fit</span>
+<p>Illustrative window: 16,000.</p>
+<table>
+<tbody>
+<tr><td>Room saved for the reply</td><td>2,000</td></tr>
+<tr><td>Fixed text</td><td>2,000</td></tr>
+<tr><td>History</td><td>9,000</td></tr>
+<tr><td>New question</td><td>100</td></tr>
+<tr><td>8 manual pages &times; 500, each covering a step asked about</td><td>?</td></tr>
+</tbody>
+</table>
+<p>Of the history, 7,000 is raw calendar listings from a search whose booking is now confirmed. The rest includes that confirmation. Which diagnosis and move are best?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="You counted the reply, good, but missed the 100-token question: it's over by 1,100. And shrinking the reply room squeezes the answer while keeping the spent listings.">Over by 1,000: shrink reply room</button></li>
+<li><button type="button" data-correct="false" data-why="Your overflow number is right, and five pages would fit. But you drop three needed pages and keep the spent listings.">Over by 1,100: drop three pages</button></li>
+<li><button type="button" data-correct="false" data-why="15,100 is right for the input alone. Add the 2,000 for the reply and the total is 17,100, over by 1,100.">Under by 900: send it all</button></li>
+<li><button type="button" data-correct="true" data-why="17,100 against 16,000. Clearing the 7,000 gives a 10,100 total (8,100 input) and keeps the confirmation.">Over by 1,100: clear old listings</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show a solution</summary><p>2,000 + 9,000 + 100 + 4,000 + 2,000 = 17,100, over by 1,100. Clear the old listings: the total becomes 10,100, with 8,100 of input.</p></details>
+</div>
+</section>
+
+<section id="summary">
+<h2>Summary <span class="section-time">1 min</span></h2>
+<div class="box summary">
+<ul>
+<li>The context window is the limited space, in tokens, for what the model works with in a call, reply included.</li>
+<li>Between steps, your program (or a service) keeps the history and supplies it again. The model doesn't carry it.</li>
+<li>More isn't automatically better: clear stale results and compact carefully.</li>
+<li>Across sessions, saved notes help only when loaded back. Check official facts at their source.</li>
+<li>Retrieval brings in pieces on demand, and a good answer depends on getting the right ones.</li>
+</ul>
+<p><strong>Say it in your own words:</strong> a student comes back a week later and asks about their bracket. How does each thing the assistant needs get into the model's context? Answer out loud, or send it to me in the chat. This one makes good design-review practice.</p>
+</div>
+</section>
+
+<section id="further" class="go-further">
+<h2>Go further</h2>
+<p><strong>Read next:</strong> <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> (Anthropic). It ties together compaction, note-taking and just-in-time retrieval.</p>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>: what counts toward the limit.</li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">Working with messages</a>: sending history from code.</li>
+<li><a href="https://learn.microsoft.com/en-us/training/modules/rag-fundamentals/4-retrieve-generate">Retrieve information and generate a response</a>: the RAG steps.</li>
+<li><a href="https://platform.claude.com/docs/en/about-claude/glossary">Glossary</a>: tokens, context window and RAG.</li>
+</ul>
+<ul><li><a href="https://learn.microsoft.com/en-us/training/modules/rag-fundamentals/3-prepare-data">Prepare data for retrieval</a>: chunks and search.</li></ul>
+<p><strong>Test it with others:</strong> on the <a href="https://discuss.huggingface.co/">Hugging Face Forums</a>, you could post your context budget and ask what others would drop, save or retrieve.</p>
+</section>
+
+<footer class="closing">
+<p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+<p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+</footer>
+</main>
+<script>
+document.querySelectorAll("[data-check]").forEach(function (box) {
+  var buttons = box.querySelectorAll("button[data-correct]");
+  var out = box.querySelector(".feedback");
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+      var right = button.getAttribute("data-correct") === "true";
+      button.classList.add(right ? "right" : "wrong");
+      if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+    });
+  });
+});
+</script>
+</body>
+</html>

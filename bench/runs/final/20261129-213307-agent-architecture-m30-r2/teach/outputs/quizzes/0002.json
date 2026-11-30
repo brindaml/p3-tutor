@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in your makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student told your assistant they are building a drone frame. On Tuesday, in a brand-new session, the assistant correctly mentions the drone frame. The model is called through a stateless API and was not retrained. What explains this?",
+      "options": [
+        {"id": "a", "text": "The model held on to that detail itself after Monday's final call ended"},
+        {"id": "b", "text": "The model's training was updated automatically by what Monday's chat said"},
+        {"id": "c", "text": "The program saved that detail and put it into Tuesday's model input"},
+        {"id": "d", "text": "The context window from Monday stayed with the model until Tuesday's call"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your program uses a stateless API and resends the full history each time. Call 1 reads 3,000 input tokens, and the model replies with a 200-token tool request. The tool returns 1,000 tokens. Call 2 reads everything so far, and the model replies with another 200-token tool request. That tool returns 800 tokens. Call 3 reads everything so far and writes the final answer. How many input tokens do the three calls read in total? Ignore caching and add no other tokens.",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long session's history, full of old search results the assistant no longer needs, still fits easily inside the context window. Apart from cost and speed, give one reason to trim those results anyway, in one sentence."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Page 40 of your laser cutter manual says never to cut PVC. For one question, the assistant's search returns only pages 12 and 13, and no other manual text is in its context. Which statement is correct?",
+      "options": [
+        {"id": "a", "text": "It was not given page 40's warning from your manual for this request"},
+        {"id": "b", "text": "It knows page 40's warning because the search covered your whole manual"},
+        {"id": "c", "text": "It can read page 40 on its own because that page sits in the index"},
+        {"id": "d", "text": "It has page 40 in context because pages 12 and 13 share its manual"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant's long troubleshooting session is about to be compacted into a summary. Earlier, the student reported an exact nozzle temperature of 215 °C that still matters for the next step. In one sentence, what should happen to that detail?"
+    }
+  ]
+}

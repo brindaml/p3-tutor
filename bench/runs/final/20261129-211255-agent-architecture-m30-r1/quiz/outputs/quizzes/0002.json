@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent at SUR?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Imagine SUR, Lisa Vanderpump's restaurant, adds software built on a language model for its staff and guests. When a supplier delivery is mixed up, the model gets the goal of working out why, plus tools for order sheets, supplier messages and stock lists. On one delivery, after seeing the order sheet, it asks for supplier messages; on another, it asks for the stock list. The code runs whatever tool is asked for until the model replies that it is done, and stops any run at 10 tool uses. Judged by who directs the steps, which description is right?",
+      "options": [
+        {"id": "a", "text": "Workflow, because the code sets a limit"},
+        {"id": "b", "text": "Workflow, because the code runs each tool"},
+        {"id": "c", "text": "Agent, because the model picks each tool"},
+        {"id": "d", "text": "Agent, because it can use several tools"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "On SUR's staff help line, a language model labels each message as a shift swap, a tip question or a guest complaint. The code reads the label and runs the series of steps that developers wrote for it before launch. One step in each series calls a language model again to draft a reply. Judged by who controls which steps can run, which description is right?",
+      "options": [
+        {"id": "a", "text": "Workflow, because developers wrote all the routes"},
+        {"id": "b", "text": "Agent, because the model picks the route"},
+        {"id": "c", "text": "Agent, because different messages get different steps"},
+        {"id": "d", "text": "Workflow, because each route calls the model"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "At closing, SUR's software works down a stack of 40 receipts. It sends one receipt to a language model to check the tip math, saves the reply, and goes on to the following receipt, stopping after the 40th. Who owns the control flow, and why?",
+      "options": [
+        {"id": "a", "text": "The model, because it is called forty times"},
+        {"id": "b", "text": "The code, because replies can't change what's next"},
+        {"id": "c", "text": "The model, because it checks every receipt's math"},
+        {"id": "d", "text": "The code, because the receipts arrive already stacked"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "SUR's team is designing two jobs. For the nightly staff recap, the software always gathers the manager's notes, has a language model summarize them, and sends the summary. The other job is finding cover when a server drops a shift. One coworker may offer to take half, another may ask for a trade, and others may raise problems nobody listed, so whom to contact and what to check keep changing. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "One agent for both recap and cover"},
+        {"id": "b", "text": "Agent for the recap; workflow for cover"},
+        {"id": "c", "text": "One workflow for both recap and cover"},
+        {"id": "d", "text": "Workflow for the recap; agent for cover"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Each private party request at SUR involves checking the date, collecting the deposit and sending a confirmation. A confirmation must never go out before the deposit is in. The booking system reliably records each deposit, and a confirmation can be sent only through the team's software. Which design choice guarantees that no confirmation goes out early?",
+      "options": [
+        {"id": "a", "text": "Code checks for a confirmed date before sending"},
+        {"id": "b", "text": "Model checks for a recorded deposit before sending"},
+        {"id": "c", "text": "Code checks for a recorded deposit before sending"},
+        {"id": "d", "text": "The prompt demands a recorded deposit before sending"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "SUR gets 200 menu questions a week, and all can be handled by the same steps, known in advance. A fixed workflow uses 2 model calls per question. In testing, an agent used 1 model call on 70% of questions and 8 on the other 30%, and both designs answered equally well. Assume these results hold and each call costs the same. To keep model cost low without losing answer quality, which choice and reason are right?",
+      "options": [
+        {"id": "a", "text": "Agent: most questions need only one call"},
+        {"id": "b", "text": "Workflow: it uses fewer calls per week"},
+        {"id": "c", "text": "Agent: extra calls usually mean better answers"},
+        {"id": "d", "text": "Workflow: it always costs less than agents"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: you picked the loop, where the model picks actions, they get run, and the results come back. Think of hockey: a coach calls a play, the players run it, and the coach sees what happened before making the next call.\n\nmodel picks -> program runs it -> result comes back -> model picks again\n\n'A longer, more detailed prompt' is wrong because better instructions still go into one call and don't create a loop.\n\n'Automatic memory of every earlier conversation' is wrong because memory isn't automatic (something has to save it and give it back to the model), and it isn't what makes an agent.\n\n'A larger model' with a huge context window only lets one call read more; reading a whole textbook still isn't acting and reacting."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model only outputs a request that names check_calendar, with the laser cutter and tomorrow's date. Picture a server at SUR: they send an order ticket to the kitchen, but the ticket isn't the food.\n\nmodel: request -> program: runs the tool -> result -> model\n\n'The calendar entries, which it read by opening the booking system on its own' is wrong because the model only produces output and can't open anything itself.\n\n'Nothing yet; the program notices the question is about bookings' is wrong because the model makes the decision to use the tool, and the program acts on its request.\n\n'The Python code inside check_calendar' is wrong because the model doesn't need or run that code; the program does the running. Hold on to this one, because it's exactly what slips in your q4 explanation."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "This one is wrong. 'No change; left to run longer, it will eventually fix the bug' assumes that more steps mean more progress. That's tempting because retrying often feels like getting closer, but here 40 steps show the same edit and the same failing test, so nothing suggests step 41 will differ; it just spends more of your model budget.\n\nThe answer is 'A step limit that stops the loop and reports what happened so far': the program ends the loop, and a person can see what was tried and step in. In cybersecurity terms, it's like an account lockout: after a set number of failed logins, further attempts are blocked, and the logged failures give a person something to check.\n\ntry edit -> test fails -> limit reached? no: go again | yes: STOP and report\n\n'A model with a larger context window' won't help because all 40 steps are already in its context.\n\n'A longer system prompt' telling it to try harder is wrong because it adds no new information and nothing that forces the loop to end."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right, and so is your breakdown: one call for each of the three tools, in order, and a 4th that writes the answer.\n\nThe wrong part is 'the model can only run one tool itself each time it's called.' The model never runs a tool. In each of those first three calls it only asks for one; the program runs it and sends the result into the next call. The fixed version of your sentence: 'The model can only request one tool each time it's called, and the program runs it.'\n\ncall 1: model asks check_calendar -> program runs it\ncall 2: model asks search_manuals -> program runs it\ncall 3: model asks check_training_record -> program runs it\ncall 4: model writes the answer\n\nThe same 'model runs the tools' idea leads some people to count just 1 call, with all three tools run inside it. Your q2 pick had it right: the model outputs a request."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and you gave both halves: what happens (the result goes back in as input for the model's next turn) and why (so it can figure out what to do next). Your group chat comparison works because the next turn happens with that reply in front of it.\n\ntool result -> model's input -> model's next turn -> another request OR final answer\n\nOne trap: since the model asked for the tool, it can feel like the model automatically has the result, but it only sees it once the program feeds it back and calls the model again."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You're right that the name is a real clue: check_calendar tells the model the tool is about the calendar. But 'By the name' is incomplete. What's missing is the rest: the program gives the model a description of each tool, including its name, what it does, and usually the parameters it takes. The model picks the one whose description fits what it needs.\n\nrequest + [name | what it does | parameters] for each tool -> model picks a match\n\nName-only is tempting because check_calendar sounds self-explanatory. It's like the menu at SUR or any restaurant: a dish's name alone may not tell you what's in it, while the description helps you pick the right one. check_calendar's name doesn't say whether it only looks up bookings or can also make them, or what to send it.\n\nThe model also doesn't read, test or run the tool's code to figure it out. That idea can be tempting because in Python you might open a function's code to see what it does, but the model works from the description it's given, and the program does the running. So write each makerspace tool's description as carefully as its name."
+    }
+  ],
+  "summary": "You've got the core loop down: you picked it as what makes an agent, you know the model outputs a tool request, and you explained why the result goes back to it. Your count of model calls was right too. On q6, the name you pointed to is a real clue, but it's only one part of the description the model uses.\n\nThe one thing to work on is splitting the jobs between the model and the program around it:\n\nMODEL: asks for a tool, or writes the final answer\nPROGRAM: runs the tool and feeds the result back\n\nYour q4 explanation had the model running tools itself. Separately, q3 was wrong because a loop that keeps repeating the same failure needs a stop; waiting longer isn't a safeguard.\n\nNext step: trace the laser cutter question from q4 in two columns, Model and Program, putting every action in one column, including where the program would stop the loop at a step limit and report what happened."
+}

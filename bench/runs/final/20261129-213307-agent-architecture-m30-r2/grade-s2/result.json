@@ -1,0 +1,123 @@
+{
+  "duration_api_ms": 199043,
+  "stop_reason": "end_turn",
+  "session_id": "2a1cb77a-4e68-4bea-a95d-7e22717cc1aa",
+  "total_cost_usd": 0.6557226,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 31168,
+    "cache_read_input_tokens": 175447,
+    "output_tokens": 3867,
+    "output_tokens_details": {
+      "thinking_tokens": 515
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31168,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 623,
+        "cache_read_input_tokens": 39937,
+        "cache_creation_input_tokens": 2236,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2236
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 40,
+      "outputTokens": 29470,
+      "cacheReadInputTokens": 438431,
+      "cacheCreationInputTokens": 108139,
+      "webSearchRequests": 0,
+      "costUSD": 0.6557226,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7687,
+      "cacheCreationEphemeral5mInputTokens": 76971,
+      "cacheCreationEphemeral1hInputTokens": 31168,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 2,
+    "spawned_by_subagents": 2,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've graded `s2` and checked the grades file, and I've saved the learning record, notes and glossary. Next is your summary.\n\nRiley, you have the core down: an agent is a loop, and each tool result goes back to the model so it can choose its next step.\n\n| Question | Result |\n|---|---|\n| q1: what makes an agent | Correct |\n| q2: what the model outputs | Correct |\n| q3: agent stuck in a loop | Wrong: it needs a step limit, because more time may never fix the bug |\n| q4: number of model calls | Partial: 4 is right, but the model doesn't run the tools |\n| q5: what happens to a tool result | Correct |\n| q6: how the model picks a tool | Partial: it uses the tool's description and parameters as well as its name |\n\n**Work on this first:** keep the model's job and the program's job separate. **The model asks for a tool, and the program runs it.** You got this right on q2, but your reason on q4 said the opposite.\n\n```\nMODEL: asks  ->  PROGRAM: runs\n      ^                |\n      +---- result ----+\n```\n\n**Next step:** draw your laser cutter request as two lanes, MODEL and PROGRAM, and put each action in one. Then mark where the tool descriptions go in and where a step limit would stop the loop.\n\nThe feedback for each answer is in `grades/0001-s2.json`, including why each wrong multiple-choice option is wrong. The grades went through two rounds of review, the most allowed. The fixes made after the second round weren't reviewed again.\n\nI only graded `s2`; your first attempt, `s1`, is still ungraded. I also added `learning-records/0003-tool-results-return-but-who-runs-tools-is-shaky.md`, updated `NOTES.md` and started `GLOSSARY.md` with \"tool result\".\n\nWant to send me your two-lane sketch to check before we move on to context and memory?",
+  "ttft_ms": 1151,
+  "type": "result",
+  "duration_ms": 200117,
+  "uuid": "a835fb84-c3be-487d-8d42-2e75bb0fc2ad",
+  "ttft_stream_ms": 662,
+  "time_to_request_ms": 62,
+  "first_content_frame_ms": 662,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 40,
+      "outputTokens": 29470,
+      "cacheReadInputTokens": 438431,
+      "cacheCreationInputTokens": 108139,
+      "webSearchRequests": 0,
+      "costUSD": 0.6557226,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7687,
+      "cacheCreationEphemeral5mInputTokens": 76971,
+      "cacheCreationEphemeral1hInputTokens": 31168,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:14.024Z"
+}

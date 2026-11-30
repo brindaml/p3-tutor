@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "With a stateless API and no retraining, a detail reaches a new session only if the program stored it and supplied it in that session's input."
+    },
+    {
+      "id": "q2",
+      "answer": 12400,
+      "tolerance": 0,
+      "rationale": "Call 1 reads 3,000; call 2 reads 3,000 + 200 + 1,000 = 4,200; call 3 reads 4,200 + 200 + 800 = 5,200; the total is 12,400. An answer of 5,200 counts only the last call."
+    },
+    {
+      "id": "q3",
+      "answer": "Extra irrelevant context can make the model less accurate at recalling or using the important information (context rot).",
+      "accepted": ["context rot", "the model may recall important details less accurately", "irrelevant text can distract the model from what matters"],
+      "rationale": "Accuracy of recall can decline as context grows, even below the hard limit. Cost, speed or running out of room alone do not answer the question."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Only fetched manual text is in context, so searching or indexing a page does not give it to the model."
+    },
+    {
+      "id": "q5",
+      "answer": "The summary should keep the exact value, 215 °C.",
+      "accepted": ["keep it exactly in the summary", "preserve 215 °C in the summary", "save 215 °C in a note and load it back into context", "keep the exact temperature in context"],
+      "rationale": "A detail the next step depends on must survive compaction exactly; a vague mention of temperature, or dropping it, is not enough."
+    }
+  ]
+}

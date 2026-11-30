@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: you picked the loop, which is the thing that makes an agent.\n\nPicture hockey: the coach calls a play, the players run it, and the coach picks the next call based on what happened. The coach is the model choosing; the players are the program carrying it out.\n\nmodel chooses -> program runs it -> result goes to model -> model chooses again (until done or stopped)\n\n'A longer, more detailed prompt' only changes what goes into a call; by itself it adds no cycle of actions and results.\n'Automatic memory of every earlier conversation' is wrong because that memory doesn't come automatically, and remembering isn't what defines an agent.\n'A larger model' with a huge context window can take in more at once, but one call to it is still one call."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. 'The calendar entries, which it read by opening the booking system' assumes the model can go and do things itself, but it can't: it only takes text in and puts text out. It's tempting because a chat assistant can look like one thing doing all the work.\n\nThe right answer is 'A request naming check_calendar' with the laser cutter and the date: the model asks, and the program around it runs the tool and sends the result back. Think of a server at SUR on Vanderpump Rules putting in an order: the ticket says what's wanted, but writing it doesn't cook the food.\n\nmodel: \"run check_calendar(laser cutter, tomorrow)\" -> program: runs it -> result -> model\n\n'Nothing yet; the program notices' is wrong because the model is the one that decides to call the tool, and it says so in its output.\n'The Python code inside check_calendar' is wrong because the model doesn't output the tool's code or run it; the code stays with the program."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a step limit ends a loop that has stopped making progress, and the report lets a person take over. Say a hockey coach gives a player a set number of tries at a drill: when they're used up, the player stops and reports what happened, so the coach can step in. On your budget this matters too, since every extra step is another model call.\n\nedit -> test fails -> same edit -> test fails -> ... -> step limit hit -> stop and report\n\n'A model with a larger context window' doesn't help, because all 40 steps are already in view.\n'No change; left to run longer' is wrong because the same edit keeps hitting the same failure, and nothing guarantees it will ever break out or stop.\n'A longer system prompt' telling it to try harder gives the program no way to end the loop."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong: it's 4 model calls, not 1. You're right that three tools get used before the final answer. The wrong part is 'it runs the 3 tools itself': the model can only ask, and then that call is over. It's tempting because from the student's side, one question gets one answer.\n\nIn hockey terms, the coach (model) asks for a video check, an assistant (program) does it, and the answer has to come back before the coach makes the next decision.\n\n'Gets the question once' is wrong too: the model doesn't carry anything between calls, so the program sends the question and history in every time.\n\nCall 1: question -> asks for check_calendar -> program runs it\nCall 2: question + first request + calendar result -> asks for search_manuals -> program runs it\nCall 3: everything so far + manual result -> asks for check_training_record -> program runs it\nCall 4: everything so far + training result -> writes the final answer\n\nFor your sponsor's budget: the cost is 4 calls, not 1."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partial. Right: 'it sends it back to the model.' Missing: why. The question asked for both, so this earns part credit; nothing you said is wrong.\n\nThe why: the model only knows its training plus the text it's given, so it has to receive the result in its next call to use it, either to pick the next step or to write the final answer. Back to SUR on Vanderpump Rules, same roles as a tool call: the server's ticket asking if a dish is available is the model's request, the kitchen checking is the program running the tool, and the answer handed back to the server is the result added to the model's input. Only then can the server (the model) decide what to tell the table.\n\nTwo wrong answers to avoid: 'the program shows the result to the student' is tempting because the student wants the answer, but the result goes to the model first. 'The model already has it' is tempting because the model asked for it, but asking doesn't deliver anything.\n\ntool result -> added to the model's input -> model called again -> next tool or final answer\n\nA full answer: 'It sends the result back to the model and calls it again, so the model can use it to decide what to do next or to answer.'"
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Partial. Right: the model is given a list of tools with names and descriptions, and picks the one that fits the request (parameters are usually listed too).\n\nWhat cost you full credit: 'it also remembers on its own which tool it picked' in earlier sessions is false. It's tempting because a person who handled the same question last week would remember it. The model keeps nothing from your earlier sessions. It can see an old choice only if your program saved it and sends it back as input. Fix: cut that claim.\n\nIn Minecraft terms, a friend who missed last session knows where you built the base only if you give them the coordinates. The friend is the model, and you are the program supplying the information, every time it's needed.\n\nprogram saves a note -> sends it in a later session -> model sees it\n\nA common wrong answer here, which you didn't give, is that the model reads or runs a tool's code to choose. That's tempting because the code is what does the work, but the model never needs to see it and can't run it: it chooses from the text descriptions it's given."
+    }
+  ],
+  "summary": "You've got the shape of an agent: it's a loop, it needs a way to stop such as a step limit, tool results go back to the model, and the model picks tools from their names and descriptions.\n\nThe one thing to fix is who does what: the model does NOT run tools. It outputs a request, the program runs it, and the program calls the model again with the result. That one mix-up cost you both q2 and q4.\n\nNext step: draw a new trace for a different request, such as a student booking equipment time, in two columns, MODEL and PROGRAM. Draw an arrow for every handoff, mark who runs each tool, number each model call, and write what goes into each call."
+}

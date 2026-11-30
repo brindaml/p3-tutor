@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 18830,
+  "stop_reason": "end_turn",
+  "session_id": "0562f039-1e3a-4df3-9522-65b5a0f05cf9",
+  "total_cost_usd": 0.1391854,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 24940,
+    "cache_read_input_tokens": 147914,
+    "output_tokens": 2461,
+    "output_tokens_details": {
+      "thinking_tokens": 616
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24940,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 464,
+        "cache_read_input_tokens": 35032,
+        "cache_creation_input_tokens": 913,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 913
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2461,
+      "cacheReadInputTokens": 147914,
+      "cacheCreationInputTokens": 24940,
+      "webSearchRequests": 0,
+      "costUSD": 0.1391854,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 616,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24940,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_019ZLVCfWMKqTWpjptWxxZEm",
+      "tool_input": {
+        "command": "for f in MISSION.md PREFERENCES.md NOTES.md FORMATS.md learning-records/* .claude/skills/teach/references/LEARNING-RECORD-FORMAT.md; do echo \"=== $f\"; cat \"$f\"; done"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Checked your notes and saved one about this memory mix-up; next is your answer.\n\nNo, that's not right: a language model doesn't remember last week's chats on its own. It works from what it learned in training plus the text it's given **right now**, and chatting with it doesn't normally update that training. It's an easy thing to believe, because a chatbot follows along within a conversation, and some apps have memory features. In both cases, software is feeding earlier text or saved notes back to the model.\n\nThink of a *Vanderpump Rules* reunion. Imagine a host who remembers nothing about the season and has only the cue cards in hand. If the Scandoval isn't on a card, this host can't bring it up. (Where this breaks down: the model also has general knowledge from training, and a real host has their own memory.)\n\nFor your assistant:\n\n```\nLast week: student says something\n        ↓\nYOUR PROGRAM saves it, filed under that student\n        ⋮  (a week passes)\nThis week: student asks a question\n        ↓\nYOUR PROGRAM looks up the saved note\n        ↓\n[ saved note + new question ] → model → answer\n```\n\nYou design what gets saved and what gets sent back. Sending more text generally costs more, which matters for your budget. This would make a good next lesson.\n\n**Quick check:** Maya said last week that she finished laser cutter training. Today she asks, \"Can I book it?\" What has to happen before the model can take last week's comment into account?",
+  "ttft_ms": 1149,
+  "type": "result",
+  "duration_ms": 19383,
+  "uuid": "ef8e1d32-4360-44fb-aae0-bfd4cacce0f8",
+  "ttft_stream_ms": 582,
+  "time_to_request_ms": 101,
+  "first_content_frame_ms": 583,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2461,
+      "cacheReadInputTokens": 147914,
+      "cacheCreationInputTokens": 24940,
+      "webSearchRequests": 0,
+      "costUSD": 0.1391854,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 616,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24940,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:14.024Z"
+}

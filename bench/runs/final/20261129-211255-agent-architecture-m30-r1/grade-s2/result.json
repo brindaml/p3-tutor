@@ -1,0 +1,123 @@
+{
+  "duration_api_ms": 222781,
+  "stop_reason": "end_turn",
+  "session_id": "ad128705-e058-4d99-b8ae-7ccffab3aa31",
+  "total_cost_usd": 0.7072788999999999,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 32321,
+    "cache_read_input_tokens": 166164,
+    "output_tokens": 5038,
+    "output_tokens_details": {
+      "thinking_tokens": 986
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32321,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 835,
+        "cache_read_input_tokens": 40019,
+        "cache_creation_input_tokens": 3307,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3307
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 46,
+      "outputTokens": 32819,
+      "cacheReadInputTokens": 535379,
+      "cacheCreationInputTokens": 110791,
+      "webSearchRequests": 0,
+      "costUSD": 0.7072788999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9538,
+      "cacheCreationEphemeral5mInputTokens": 78470,
+      "cacheCreationEphemeral1hInputTokens": 32321,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 2,
+    "spawned_by_subagents": 2,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 21,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, I graded your second attempt (`s2`): **3 correct, 2 partial, 1 wrong.** Feedback for each answer is in `grades/0001-s2.json`.\n\n| Question | Result | Main point |\n|---|---|---|\n| q1: what makes an agent | ✅ Correct | You picked the loop. |\n| q2: what the model outputs | ✅ Correct | It outputs a request for a tool. |\n| q3: the stuck coding agent | ❌ Wrong | Running longer isn't a safeguard. The program needs a step limit that stops the loop and reports what happened. |\n| q4: number of model calls | 🟡 Partial | Your count of 4 and call-by-call order were right. The model **doesn't run** tools, though. |\n| q5: what happens to a tool result | ✅ Correct | You explained both what happens and why. |\n| q6: how the model picks a tool | 🟡 Partial | The name is a clue, but the program also gives the model a description of each tool, usually with its parameters. The model uses that to choose. |\n\n**Summary:** you've got the core loop down, including why tool results go back to the model. The one thing to work on is **which jobs belong to the model and which to the program around it.** You got this right in q2, but your q4 explanation had the model running the tools.\n\n```\nMODEL                          PROGRAM\nasks for a tool        ──────► runs the tool\nreads the result       ◄────── feeds the result back\n(asks again, or writes the final answer)\n```\n\n**Next step:** trace the q4 question (\"Is the laser cutter free tomorrow at 3 pm, and do I need training to use it?\") in two columns, **Model** and **Program**. Put every action in one column, and show where the program would stop at a step limit and report what happened.\n\nI also added two learning records (what you showed you know, and the open question about who runs tools), updated `NOTES.md` and started `GLOSSARY.md` with \"Agent loop\". I didn't grade your first attempt (`s1`) because you only asked for `s2`.\n\nThe grading went through two rounds of review, which is the limit. The fixes from the second round and a small wording change to the summary weren't reviewed again. The review notes are in `review-records/0001-s2-grade.md`.\n\nWould you like to send me your two-column trace so I can check it?",
+  "ttft_ms": 1047,
+  "type": "result",
+  "duration_ms": 223933,
+  "uuid": "382ce886-b155-4d05-be5d-fe09baa32f30",
+  "ttft_stream_ms": 669,
+  "time_to_request_ms": 104,
+  "first_content_frame_ms": 669,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 46,
+      "outputTokens": 32819,
+      "cacheReadInputTokens": 535379,
+      "cacheCreationInputTokens": 110791,
+      "webSearchRequests": 0,
+      "costUSD": 0.7072788999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9538,
+      "cacheCreationEphemeral5mInputTokens": 78470,
+      "cacheCreationEphemeral1hInputTokens": 32321,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:13.303Z"
+}

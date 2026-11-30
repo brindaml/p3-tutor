@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: where does this information go?</title>
+<style>
+:root{--bg:#fffdf8;--text:#1f1d1a;--rule:#e4dfd4}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--text:#e9e5dc;--rule:#36332e}}
+body{max-width:40rem;margin:0 auto;padding:2rem 1rem;background:var(--bg);color:var(--text);font-family:Charter,Georgia,serif;line-height:1.5}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:.4rem;border-bottom:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<h1>Where does this information go?</h1>
+<p>The model works from its training plus what is in this call's context window. The reply needs room in the window too.</p>
+<table>
+<thead><tr><th>If the information is...</th><th>Do this</th></tr></thead>
+<tbody>
+<tr><td>Needed for this call</td><td>Put it in the input</td></tr>
+<tr><td>From earlier in this visit and still needed</td><td>Carry it: supply it again</td></tr>
+<tr><td>Worth keeping for a later visit</td><td>Save a note; load it later; update it when it changes</td></tr>
+<tr><td>In a large manual</td><td>Retrieve the matching pieces; cite the page</td></tr>
+<tr><td>An official fact (clearance, booking)</td><td>Look it up at the source (design advice)</td></tr>
+<tr><td>A stale raw tool result</td><td>Clear it</td></tr>
+<tr><td>Part of a long history near the limit</td><td>Compact: keep requirements, decisions, open problems, safety facts</td></tr>
+</tbody>
+</table>
+<p>More: <a href="../lessons/0001-context-and-memory.html">Lesson 1</a>.</p>
+</body>
+</html>

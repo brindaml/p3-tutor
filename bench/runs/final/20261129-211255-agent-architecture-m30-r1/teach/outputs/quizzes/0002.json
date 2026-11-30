@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory: Noor and the embroidery machine",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Noor, a student, asks your makerspace assistant for help with the embroidery machine. For one model call, the illustrative context window is 12,000 tokens. The input is a 1,000-token system prompt, 1,500 tokens of tool definitions, 4,000 tokens of messages (including Noor's question) and 3,000 tokens of retrieved manual pages. What is the most room left for the model's reply, in tokens?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In her first message of a visit, Noor says her fabric is stretchy. On the fourth model call of that visit, after several tool results, the assistant correctly uses that fact. Your program stores and sends all history itself, with no summaries or notes. What explains this?",
+      "options": [
+        {"id": "a", "text": "The model stored that fact during the first call"},
+        {"id": "b", "text": "The fourth call's input still contains her first message"},
+        {"id": "c", "text": "The tools wrote that fact into the model's training"},
+        {"id": "d", "text": "The same model holds each chat until it ends"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A week later, Noor starts a new session. The note \"sews stretchy fabric\" was saved correctly in your database, but nothing else from the last visit reaches the new session, and the assistant does not know about her fabric. In a few words, what must happen to the note?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Noor asks why the thread keeps breaking. The answer is somewhere in a 200-page machine manual, most of which covers other topics, and your model budget is small. Which approach fits best?",
+      "options": [
+        {"id": "a", "text": "Load the whole manual into every single call"},
+        {"id": "b", "text": "Rely only on what model training covered before"},
+        {"id": "c", "text": "Search the manual and add the matching sections"},
+        {"id": "d", "text": "Save the whole manual as one student note"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate switches to a model with a much larger context window and proposes sending every manual and all of Noor's old chats on every call, because it all fits. Your team pays per input token. What is the strongest objection?",
+      "options": [
+        {"id": "a", "text": "Extra material raises cost and can weaken recall"},
+        {"id": "b", "text": "Extra material will permanently retrain the model being used"},
+        {"id": "c", "text": "Larger windows silently skip any manuals placed inside them"},
+        {"id": "d", "text": "Old chats can never be sent to models again"}
+      ]
+    }
+  ]
+}

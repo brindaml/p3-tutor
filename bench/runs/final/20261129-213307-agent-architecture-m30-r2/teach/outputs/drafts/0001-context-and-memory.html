@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O3">
+  <title>What your agent can see, save and look up</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --muted:#6b665e; --rule:#e4dfd4; --accent:#9a4517; --accent-soft:#f7ede4; --warn:#8c2f39; --warn-soft:#f9eaec; --ok:#2f6b3a; --ok-soft:#e7f2e9; --example:#1f5f8b; --example-soft:#e6f0f8; --code-bg:#f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --muted:#a49e93; --rule:#36332e; --accent:#eaa77a; --accent-soft:#2c231d; --warn:#f0a3ac; --warn-soft:#2f1f22; --ok:#9fd3a8; --ok-soft:#1c2a1f; --example:#8cc4ee; --example-soft:#1a2530; --code-bg:#23211e; } }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing { font-family: var(--sans); }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .example { background: var(--example-soft); border-left: 4px solid var(--example); }
+    .example .label { color: var(--example); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) { html { font-size: 17px; } h1 { font-size: 1.75rem; } main { padding-top: 2rem; } }
+    @media print {
+      :root { --bg:#fff; --text:#000; --muted:#444; --rule:#ccc; --accent:#000; --accent-soft:#f2f2f2; --warn:#000; --warn-soft:#f2f2f2; --ok:#000; --ok-soft:#fff; --example:#000; --example-soft:#f2f2f2; --code-bg:#f2f2f2; }
+      html { font-size: 11.5pt; } main { max-width: none; padding: 0; } nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+  <h1>What your agent can see, save and look up</h1>
+  <p class="lead">By the end of this lesson you can decide whether each piece of information in your makerspace assistant stays in context, gets saved as a note, or gets fetched only when needed, and explain what that does to cost per request.</p>
+  <div class="meta"><span>Objective O3: context and memory in an agent</span><span>About 30 minutes</span></div>
+  <div class="box mission"><span class="label">Why this matters for you</span>
+  <p>Your assistant has to answer from long machine manuals, remember useful things between a student's visits, and stay inside your sponsor's model budget. All three come down to one design choice: what goes into the model's input, and when. You've heard "token" and "context window". Now you'll see what they limit and why they cost money.</p></div>
+</header>
+
+<nav class="toc" aria-label="In this lesson"><strong>In this lesson</strong><ol>
+<li><a href="#warm-up">Warm-up</a></li><li><a href="#s1">The context window</a></li><li><a href="#s2">Between steps</a></li><li><a href="#s3">When space runs short</a></li><li><a href="#s4">Between sessions</a></li><li><a href="#s5">Retrieval</a></li><li><a href="#practice">Worked example and practice</a></li><li><a href="#summary">Summary</a></li><li><a href="#further">Go further</a></li></ol></nav>
+
+<section id="warm-up">
+<h2>Warm-up <span class="section-time">2 min</span></h2>
+<p>Pull this one from memory. You've already shown you understand the idea behind it.</p>
+<div class="check" data-check><span class="label">Recall</span>
+<p>The makerspace changed a safety rule last week, after your model was trained. When can the model reliably use the new rule?</p>
+<ul class="choices">
+<li><button type="button" data-correct="true" data-why="The model works from its training plus the text it is given. For anything newer than training, the text has to be given.">When the new rule's text is in its input</button></li>
+<li><button type="button" data-correct="false" data-why="Tempting, because chats feel like teaching. But asking questions in your app doesn't change what the model learned.">After many students have asked it about that</button></li>
+<li><button type="button" data-correct="false" data-why="The website is a good source, but posting alone puts nothing into the model's input. Something has to fetch it.">After the rule is posted on the makerspace site</button></li>
+<li><button type="button" data-correct="false" data-why="Careful reasoning can help with what is there. It can't produce a fact the model never received.">When it is told to think much more carefully</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>When the rule's text is in the input. A model knows its training plus what it's given. Everything in this lesson is about what gets into that input.</p></details>
+</div>
+</section>
+
+<section id="s1">
+<h2>The context window: everything the model can see <span class="section-time">4 min</span></h2>
+<div class="box example"><span class="label">Example</span>
+<p>Imagine a <em>Vanderpump Rules</em> reunion with an invented cast, where guest host Jordan didn't watch the season. Marco asks, "Did Tess say at SUR she <em>would</em> skip my party?" Tess says, "I never said that."</p>
+<p>At a reunion, an "I never said that" fight is settled word for word by rolling the clip. It hasn't been rolled yet. Jordan has only the cue cards in hand, 20 at most.</p></div>
+<p>A model reads and writes <dfn>tokens</dfn>: small chunks of text, such as a word or part of a word. The <dfn>context window</dfn> is all the text the model can use while generating a reply, <em>including the reply itself</em> (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude docs: Context windows</a>). It has a fixed maximum, counted in tokens.</p>
+<p>Here Jordan is the model and the stack is the context window. The tape is data <em>outside</em> the context. A producer, Priya, put 4 cards in Jordan's hand: 2 of ground rules, 1 listing what Jordan can ask the control room for, and Marco's question. In our toy, 1 card stands for 1,000 tokens. That's hugely inflated to make counting easy: a real one-line question is only some tens of tokens.</p>
+<p>These map to real terms (Figure 1). The ground rules are the <dfn>system prompt</dfn>, your standing instructions. The control-room list is the <dfn>tool definitions</dfn>, descriptions of the tools on offer. Marco's question is the user's message.</p>
+<figure>
+<svg viewBox="0 0 640 420" role="img" aria-labelledby="f1t"><title id="f1t">A window of 20 equal card slots: 2 ground rules, 1 control-room list and 1 question are filled, 16 are free, and the 3-card party tape sits outside the window</title>
+<g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+<rect x="6" y="4" width="628" height="304" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="20" y="30" font-weight="700">Jordan's stack = context window</text>
+<text x="20" y="54">20 cards = 20,000 tokens (toy window)</text>
+<g stroke="currentColor">
+<rect x="20" y="68" width="56" height="52" style="fill:var(--muted)" fill-opacity="0.35"/><rect x="80" y="68" width="56" height="52" style="fill:var(--muted)" fill-opacity="0.35"/>
+<rect x="140" y="68" width="56" height="52" fill="currentColor" fill-opacity="0.12"/>
+<rect x="200" y="68" width="56" height="52" style="fill:var(--example)" fill-opacity="0.3"/>
+</g>
+<g fill="none" style="stroke:var(--muted)" stroke-dasharray="4 4">
+<rect x="260" y="68" width="56" height="52"/><rect x="320" y="68" width="56" height="52"/><rect x="380" y="68" width="56" height="52"/><rect x="440" y="68" width="56" height="52"/><rect x="500" y="68" width="56" height="52"/><rect x="560" y="68" width="56" height="52"/>
+<rect x="20" y="126" width="56" height="52"/><rect x="80" y="126" width="56" height="52"/><rect x="140" y="126" width="56" height="52"/><rect x="200" y="126" width="56" height="52"/><rect x="260" y="126" width="56" height="52"/><rect x="320" y="126" width="56" height="52"/><rect x="380" y="126" width="56" height="52"/><rect x="440" y="126" width="56" height="52"/><rect x="500" y="126" width="56" height="52"/><rect x="560" y="126" width="56" height="52"/>
+</g>
+<g text-anchor="middle" font-weight="700"><text x="48" y="100">R</text><text x="108" y="100">R</text><text x="168" y="100">T</text><text x="228" y="100">Q</text></g>
+<text x="20" y="208">R: 2 ground rules = system prompt</text>
+<text x="20" y="234">T: 1 control-room list = tool definitions</text>
+<text x="20" y="260">Q: 1 question = user message</text>
+<text x="20" y="292">16 dashed: history, clips and Jordan's reply must all fit</text>
+<g fill="none" style="stroke:var(--muted)" stroke-width="2">
+<rect x="20" y="340" width="56" height="52"/><rect x="80" y="340" width="56" height="52"/><rect x="140" y="340" width="56" height="52"/>
+</g>
+<text x="108" y="414" text-anchor="middle" style="fill:var(--muted)">party tape: 3 cards</text>
+<text x="225" y="347" font-weight="700" style="fill:var(--accent)">&#8592; Jordan cannot see this</text>
+<text x="225" y="375">It's in the control room:</text>
+<text x="225" y="401">data outside the context</text>
+</g></svg>
+<figcaption>Figure 1. Notice that the party tape exists but sits outside the window, so having 16 free slots doesn't let Jordan see it.</figcaption></figure>
+<p>These all take up window space (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">same page</a>):</p>
+<ul>
+<li>the system prompt and tool definitions;</li>
+<li>the messages so far, including <dfn>tool results</dfn>, the data your program sends back after running a tool the model asked for;</li>
+<li>any documents or images you include;</li>
+<li>the reply being generated, including any "thinking" text the model produces.</li>
+</ul>
+<p>What you send is counted as <dfn>input tokens</dfn>, and what the model generates as <dfn>output tokens</dfn>. Real windows are far larger than 20,000 tokens: the Claude docs list 200,000 for some models and 1 million for others.</p>
+<div class="box misconception"><span class="label">A common mix-up</span>
+<p><strong>"The model can see whatever my app can access."</strong> It's tempting because you say the assistant is "connected" to the manuals. Connected only means your program <em>can fetch</em> them. The model sees manual text after that text is put into its input, just as Jordan learns what's on the tape only once its words are on cards in the stack.</p></div>
+<div class="check" data-check><span class="label">Check yourself</span>
+<p>A request fills nearly the whole window with pasted manual pages. The model starts a long answer, which stops partway at the window's end. What's the likeliest fix?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="Clear instructions can help quality, but asking for the whole answer doesn't create any room for it.">Tell the model to finish its whole answer</button></li>
+<li><button type="button" data-correct="false" data-why="Tool definitions take up window space too, so adding more leaves even less room.">Add more tool definitions to guide its answer</button></li>
+<li><button type="button" data-correct="false" data-why="The pages are input, which is right. But the reply shares their window; it has no separate one.">Move the answer into its own separate window</button></li>
+<li><button type="button" data-correct="true" data-why="Input and reply share one window, so trimming input leaves room for the answer.">Send fewer manual pages, leaving more reply room</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>Send fewer pages, so the reply has room.</p></details>
+</div>
+</section>
+
+<section id="s2">
+<h2>Between steps: the program resends the history <span class="section-time">5 min</span></h2>
+<div class="box example"><span class="label">Example</span>
+<p>Now add the one thing the show can't supply, a made-up rule: Jordan's memory wipes after every single thing Jordan says. Each time, Priya rebuilds the stack with everything so far. The 2 rule cards and the list go in every stack: call them the 3 standing cards. The party clip shows Tess at SUR saying, "Honestly? I might not go." A confessional is her one-on-one interview.</p>
+<table><tr><th>Turn</th><th>Jordan reads</th><th>Jordan says (1 card)</th></tr>
+<tr><td>1</td><td>4 cards</td><td>"Roll the party clip."</td></tr>
+<tr><td>2</td><td>8 (adds that request + 3-card clip)</td><td>"Pull Tess's confessional."</td></tr>
+<tr><td>3</td><td>12 (adds that request + 3-card confessional)</td><td>An answer to Marco</td></tr></table></div>
+<p>Mapping: the wipe is the model keeping nothing, and Priya is your program. "Roll the party clip" is the model requesting a tool. The clip's words that come back are the tool result.</p>
+<p>One <dfn>call</dfn> means your program sends text to the model and gets a reply back. Each trip round your agent loop is one call: the model asks, your program runs the tool, then sends everything again. The model remembers nothing from one call to the next.</p>
+<p>An <dfn>API</dfn> is the way your program sends those requests to the model's service. Claude's docs call theirs <dfn>stateless</dfn>, "which means that you always send the full conversational history to the API" (<a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">docs</a>). Even a service that stores history for you has to put it in front of the model.</p>
+<p>So within one <dfn>session</dfn> (one continuing conversation or task), memory between agent steps is data your program holds and sends again. Picture a Python list that grows:</p>
+<pre><code>history = [question]                       # then call 1
+history += [clip_request, clip_result]     # then call 2
+history += [confession_request,
+            confession_result]             # then call 3
+history += [answer]                        # kept for later</code></pre>
+<p>Each call sends your instructions and tool definitions along with the list. Now keep two numbers apart:</p>
+<ul>
+<li><strong>Context size at one call:</strong> the input plus the reply has to fit inside the window.</li>
+<li><strong>Total input tokens across calls:</strong> this drives your input bill.</li>
+</ul>
+<figure>
+<svg viewBox="0 0 640 510" role="img" aria-labelledby="f2t"><title id="f2t">Stacks drawn card by card: 4 cards read in call 1, 8 in call 2 and 12 in call 3, with the same 3 standing cards at the bottom of each, then 13 cards held after the answer</title>
+<g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+<text x="10" y="24" font-weight="700" style="fill:var(--accent)">Read: 4 + 8 + 12 = 24 cards,</text>
+<text x="10" y="48" font-weight="700" style="fill:var(--accent)">though the stack ends at 13</text>
+<line x1="222" y1="79" x2="625" y2="79" style="stroke:var(--warn)" stroke-width="3"/>
+<text x="625" y="70" text-anchor="end" style="fill:var(--warn)">20-card limit</text>
+<g style="fill:var(--accent);stroke:var(--accent)" fill-opacity="0.45">
+<path d="M230 404h70v15h-70z M230 387h70v15h-70z M230 370h70v15h-70z M330 404h70v15h-70z M330 387h70v15h-70z M330 370h70v15h-70z M430 404h70v15h-70z M430 387h70v15h-70z M430 370h70v15h-70z"/>
+</g>
+<g style="fill:var(--example);stroke:var(--example)" fill-opacity="0.35">
+<path d="M230 353h70v15h-70z M330 353h70v15h-70z M430 353h70v15h-70z"/>
+</g>
+<g fill="currentColor" fill-opacity="0.1" stroke="currentColor">
+<path d="M330 336h70v15h-70z M330 319h70v15h-70z M330 302h70v15h-70z M330 285h70v15h-70z M430 336h70v15h-70z M430 319h70v15h-70z M430 302h70v15h-70z M430 285h70v15h-70z"/>
+</g>
+<g fill="currentColor" fill-opacity="0.25" stroke="currentColor">
+<path d="M430 268h70v15h-70z M430 251h70v15h-70z M430 234h70v15h-70z M430 217h70v15h-70z"/>
+</g>
+<g fill="none" stroke="currentColor" stroke-dasharray="4 3">
+<path d="M540 404h70v15h-70z M540 387h70v15h-70z M540 370h70v15h-70z M540 353h70v15h-70z M540 336h70v15h-70z M540 319h70v15h-70z M540 302h70v15h-70z M540 285h70v15h-70z M540 268h70v15h-70z M540 251h70v15h-70z M540 234h70v15h-70z M540 217h70v15h-70z M540 200h70v15h-70z"/>
+</g>
+<g text-anchor="end">
+<text x="215" y="393" style="fill:var(--accent)">3 standing cards</text>
+<text x="215" y="366">1 question</text>
+<text x="215" y="312">1 request +</text><text x="215" y="334">3 party clip</text>
+<text x="215" y="244">1 request +</text><text x="215" y="266">3 confessional</text>
+<text x="215" y="213">1 answer</text>
+</g>
+<g text-anchor="middle">
+<text x="265" y="343" font-weight="700">4 read</text><text x="365" y="275" font-weight="700">8 read</text><text x="465" y="207" font-weight="700">12 read</text><text x="575" y="190" font-weight="700">13 held</text>
+<text x="265" y="444">call 1</text><text x="365" y="444">call 2</text><text x="465" y="444">call 3</text>
+<text x="575" y="444">kept by Priya</text><text x="575" y="466">not a call</text>
+<text x="365" y="115">dashed line: memory wiped,</text><text x="365" y="139">Priya rebuilds</text>
+</g>
+<g stroke="currentColor" stroke-dasharray="6 5"><line x1="315" y1="150" x2="315" y2="450"/><line x1="415" y1="150" x2="415" y2="450"/></g>
+<text x="10" y="498" style="fill:var(--accent)">Bottom 3: same cards, read and counted 3 times</text>
+</g></svg>
+<figcaption>Figure 2. Notice that each rebuilt stack contains the earlier cards again, so the total read grows faster than the stack.</figcaption></figure>
+<p>Jordan's stack never went above 12 cards while reading. But Jordan read 4 + 8 + 12 = <strong>24 cards</strong>, or 24,000 input tokens (Figure 2). At a <em>made-up price</em> of $3 per million input tokens, that's 24,000 × $3 ÷ 1,000,000 = <strong>$0.072</strong>. After the answer, Priya is holding 13 cards.</p>
+<p>These sums leave out output tokens, which are billed too, usually at a different rate. They also ignore <dfn>prompt caching</dfn> (a discount for input the service has processed recently). Cached text <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">still takes up window space</a>.</p>
+<div class="box misconception"><span class="label">A common mix-up</span>
+<p><strong>"The model remembers earlier steps, so I send only the new part and pay for each piece once."</strong> Chat feels continuous, so this is easy to believe. It's wrong here. If Priya handed Jordan only the confessional transcript, Jordan wouldn't know what the question was. The 3 standing cards alone were read three times.</p></div>
+<div class="check" data-check><span class="label">Check yourself</span>
+<p>Your program uses a stateless API. After the answer, Marco asks, "What did she say after that line in the clip?" Along with the instructions, tool definitions and new question, what should it send?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="Keeping the user's words helps show what was asked. But the clip's words came back as a tool result, so they're missing.">Just the user's earlier messages and questions</button></li>
+<li><button type="button" data-correct="true" data-why="&quot;She&quot; and &quot;that line&quot; point into earlier messages and the clip result, so the model needs both.">The earlier messages plus the clip's result</button></li>
+<li><button type="button" data-correct="false" data-why="The last answer gives some context, which is a fair instinct. It may not hold what the clip said next.">Just the last answer the model gave out</button></li>
+<li><button type="button" data-correct="false" data-why="Dropping bulk can be smart later. Here the question is about what a tool result contained.">The earlier messages minus all tool results</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>The history including the tool results, or a stand-in that still holds what the question needs.</p></details>
+</div>
+</section>
+
+<section id="s3">
+<h2>When space runs short: keep, shrink or drop <span class="section-time">4 min</span></h2>
+<div class="box example"><span class="label">Example</span>
+<p>Marco's follow-up brings the stack from 13 cards to 14. Two more flashbacks would add 4 cards each (request + clip): <strong>22 cards</strong>, too many for 20.</p>
+<p>At the commercial break, Priya replaces both old request-and-clip pairs (8 cards) with one summary card Jordan writes: "Party clip: Tess said she <em>might</em> not go. Confessional: she felt hurt." The new total will be <strong>15</strong>. That word matters: gossip retold around SUR can easily turn "might" into "would".</p></div>
+<p>That swap is <dfn>compaction</dfn>: summarize history and continue with the summary in place of it. Something has to trim the history, either your program or an API feature you turn on, because there's a hard limit. In Claude's API, input that's too long by itself is rejected with an error (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>). Don't assume old messages quietly fall off.</p>
+<p>Trouble can also start before the limit. As context grows, the model's ability to accurately recall what's in it can drop. This is <dfn>context rot</dfn>, a gradual slope rather than a cliff.</p>
+<p>So aim for the smallest set of useful tokens that gets the result you want (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a>).</p>
+<figure>
+<svg viewBox="0 0 640 400" role="img" aria-labelledby="f3t"><title id="f3t">Without compaction, 14 held cards including the follow-up plus 8 new make 22, 2 over the 20 limit. With the 8 request and clip cards replaced by 1 summary card, 7 held plus 8 new make 15, leaving 5 free</title>
+<g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+<text x="20" y="24" font-weight="700">No trim: 14 held + 8 new = 22</text>
+<g stroke="currentColor"><rect x="20" y="60" width="112" height="50" fill="currentColor" fill-opacity="0.1"/><rect x="132" y="60" width="224" height="50" style="fill:var(--accent)" fill-opacity="0.45"/><rect x="356" y="60" width="56" height="50" fill="currentColor" fill-opacity="0.1"/><rect x="412" y="60" width="224" height="50" style="fill:var(--example)" fill-opacity="0.3"/></g>
+<text x="244" y="91" text-anchor="middle">8: old pairs</text><text x="524" y="91" text-anchor="middle">8 new</text>
+<text x="636" y="136" text-anchor="end" style="fill:var(--warn)">2 over the limit</text>
+<text x="20" y="190" font-weight="700">Compacted: 7 held + 8 new = 15</text>
+<g stroke="currentColor"><rect x="20" y="226" width="112" height="50" fill="currentColor" fill-opacity="0.1"/><rect x="132" y="226" width="28" height="50" style="fill:var(--accent)"/><rect x="160" y="226" width="56" height="50" fill="currentColor" fill-opacity="0.1"/><rect x="216" y="226" width="224" height="50" style="fill:var(--example)" fill-opacity="0.3"/></g>
+<rect x="440" y="226" width="140" height="50" fill="none" style="stroke:var(--muted)" stroke-dasharray="5 4"/>
+<text x="328" y="257" text-anchor="middle">8 new</text><text x="510" y="257" text-anchor="middle">5 free</text>
+<line x1="580" y1="42" x2="580" y2="290" style="stroke:var(--warn)" stroke-width="3"/><text x="580" y="310" text-anchor="middle" style="fill:var(--warn)">limit: 20</text>
+<path d="M146 224V204" style="stroke:var(--accent)" stroke-width="2"/><text x="146" y="320" style="fill:var(--accent)" font-weight="700">8 pair cards &#8594; 1 summary card</text>
+<text x="20" y="360">Exact wording is lost unless the summary keeps it.</text>
+</g></svg>
+<figcaption>Figure 3. Notice that the one summary card replaces both old request-and-clip pairs, turning a 22-card overflow into 15 cards with 5 free.</figcaption></figure>
+<p>A lighter kind of compaction is <dfn>clearing old tool results</dfn>: removing bulky results you no longer need (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">same article</a>). In real code, keep each tool request paired with a result, even a short placeholder, or <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">Claude's API can reject the history</a>. Or replace the whole pair with a summary, as Priya did.</p>
+<p>Summaries lose detail, so decide what must survive: decisions, open questions, attempts with their results, and exact values. Tess's full sentence is gone from the stack unless the tape is saved outside it. Writing a real summary also costs tokens, which our card count ignores.</p>
+<div class="box misconception"><span class="label">A common mix-up</span>
+<p><strong>"Just use a bigger window and put everything in."</strong> It sounds safe because nothing gets left out. But extra text still uses tokens in every call that sends it, and can make the important detail harder to recall. A bigger window raises the ceiling. It doesn't choose what matters.</p></div>
+<div class="check" data-check><span class="label">Check yourself</span>
+<p>A student has been troubleshooting a 3D printer for a long session. Most of the history is old, long manual search results. Which compaction plan is best?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="Settings and wins matter. But without the failed fixes, the assistant may suggest them again.">Keep problem, settings, wins; drop failures and pages</button></li>
+<li><button type="button" data-correct="false" data-why="Tracking attempts is right. But exact settings are hard to reconstruct and often decide the next step.">Keep problem, fixes, outcomes; drop settings and pages</button></li>
+<li><button type="button" data-correct="true" data-why="This keeps what shapes the next step and drops bulk that can be searched again.">Keep problem, settings, fixes, outcomes; drop old pages</button></li>
+<li><button type="button" data-correct="false" data-why="Source text can help, but this keeps the bulk and loses whether each fix worked.">Keep problem, settings, fixes, pages; drop all outcomes</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>The third plan: it drops only the raw old search pages.</p></details>
+</div>
+</section>
+
+<section id="s4">
+<h2>Between sessions: notes and records <span class="section-time">4 min</span></h2>
+<div class="box example"><span class="label">Example</span>
+<p>Before the first reunion ends, Jordan asks Priya to file a 1-card note in the production office: "First reunion: Tess said she <em>might</em> skip Marco's party. Tess and Marco made up on stage."</p>
+<p>At next season's reunion, Jordan's stack starts fresh: 3 standing cards and a new question. Last season's cards aren't there. Priya pulls the note, so Jordan reads 5 cards.</p>
+<p>But Tess and Marco have fallen out again since then. The note is true about last time and stale about now. Jordan should say "at the last reunion" and check newer footage.</p></div>
+<p>Next season is a new session, and the office note is <dfn>persistent memory</dfn>: saved notes or database records outside the context. A new session, such as a student's next visit, starts with a fresh history unless your program loads something into it.</p>
+<figure>
+<svg viewBox="0 0 640 520" role="img" aria-labelledby="f4t"><title id="f4t">The first reunion's stack has no direct path to next season's stack; Priya writes one note to the production office file and later reads it back in, giving a 5-card stack</title>
+<g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+<text x="320" y="22" text-anchor="middle" font-weight="700" style="fill:var(--accent)">Nothing carries over by itself</text>
+<g fill="none" stroke="currentColor"><rect x="10" y="40" width="270" height="150" rx="8"/><rect x="360" y="40" width="270" height="150" rx="8"/></g>
+<g text-anchor="middle">
+<text x="145" y="68" font-weight="700">First reunion</text><text x="145" y="92">= session 1 context</text><text x="145" y="132">Jordan's stack: clips,</text><text x="145" y="156">answers and more</text>
+<text x="495" y="68" font-weight="700">Next season</text><text x="495" y="92">= new session context</text><text x="495" y="124">3 standing + 1 question</text><text x="495" y="150" style="fill:var(--accent)">+ 1 note</text><text x="495" y="176" font-weight="700">= 5 cards</text>
+</g>
+<line x1="282" y1="105" x2="358" y2="105" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M305 90l30 30 M335 90l-30 30" fill="none" style="stroke:var(--accent)" stroke-width="5"/>
+<line x1="320" y1="32" x2="320" y2="80" style="stroke:var(--accent)" stroke-width="2"/>
+<g fill="none" style="stroke:var(--accent)" stroke-width="3"><path d="M80 192V328 M72 316l8 12l8-12 M560 330V194 M552 206l8-12l8 12"/></g>
+<text x="94" y="224">Priya writes,</text><text x="94" y="248">at Jordan's request</text><text x="94" y="282" style="fill:var(--example)">= your program runs</text><text x="94" y="306" style="fill:var(--example)">a memory request</text>
+<g text-anchor="end"><text x="546" y="236">Priya reads it</text><text x="546" y="260">back in</text><text x="546" y="294" style="fill:var(--example)">= your program</text><text x="546" y="318" style="fill:var(--example)">loads the note</text></g>
+<rect x="10" y="332" width="620" height="180" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="320" y="360" text-anchor="middle" font-weight="700">Production office file = persistent memory</text>
+<rect x="40" y="374" width="560" height="124" rx="4" style="fill:var(--accent);stroke:var(--accent)" fill-opacity="0.1"/>
+<g text-anchor="middle"><text x="320" y="400" font-weight="700" style="fill:var(--accent)">Note, as of the first reunion</text>
+<text x="320" y="428">"Tess said she might skip Marco's party.</text><text x="320" y="452">Tess and Marco made up on stage."</text>
+<text x="320" y="484" style="fill:var(--warn)">True about then, stale about now</text></g>
+</g></svg>
+<figcaption>Figure 4. Notice that the only route from one session to the next runs through storage your program controls, and the note arrives only as current as its label.</figcaption></figure>
+<p>Saving notes also helps within one long task, because a saved note is still there after compaction (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a>). In Claude's <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">memory tool</a>, the model requests file operations, and <strong>your program runs them</strong> and controls the storage.</p>
+<p>For your assistant, sort information by who owns the truth. This is my design recommendation:</p>
+<table><tr><th>Information</th><th>What to do</th></tr>
+<tr><td>Machine safety clearance, bookings</td><td>Fresh tool lookup in the official records</td></tr>
+<tr><td>"Prefers metric units", "working on a phone stand"</td><td>A short memory note, dated, with its source</td></tr>
+<tr><td>Passwords, unneeded personal details, full transcripts by default</td><td>Don't save them in memory</td></tr></table>
+<p>Guard the store too. Make sure file requests can't reach outside the memory folder (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">docs</a>). My security advice: keep students' memories separate. A note can be wrong or contain sneaky planted commands, so treat it as information, never as orders.</p>
+<div class="box misconception"><span class="label">A common mix-up</span>
+<p><strong>"The model learns from our chats, so next week it'll remember this student."</strong> Some chat products have a memory feature, so it feels true. In your design, chatting doesn't change what the model learned in training. What looks like remembering is saved text put back into context. No save or no load means no memory of that chat.</p></div>
+<div class="check" data-check><span class="label">Check yourself</span>
+<p>A dated note says Sam is cleared on the CNC router. Today's official lookup says that clearance has expired. What should the assistant do?</p>
+<ul class="choices">
+<li><button type="button" data-correct="true" data-why="The record owns this fact. Fixing the note stops it misleading a later session.">Follow the record, and fix the old note</button></li>
+<li><button type="button" data-correct="false" data-why="The note really is about Sam, and it has a date. A date shows its age; it doesn't keep it true.">Follow the note, and keep it as is</button></li>
+<li><button type="button" data-correct="false" data-why="Using the record today is right. Leaving the wrong note means it can mislead a later visit.">Follow the record, but keep the old note</button></li>
+<li><button type="button" data-correct="false" data-why="Spotting the conflict is good. But a note has no authority to change the official record.">Follow the note, and change the official record</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>Follow the official record, and correct or remove the stale note.</p></details>
+</div>
+</section>
+
+<section id="s5">
+<h2>Retrieval: fetch only the relevant pieces <span class="section-time">5 min</span></h2>
+<div class="box example"><span class="label">Example</span>
+<p>At the new reunion, the fight is back, and Jordan needs last season's footage. All of it fills 3,000 cards, cut into 1,000 scene segments of 3 cards.</p>
+<p>Cut from the show, a soundbite loses who and what it was about. Priya searches the words <em>Tess, Marco, party</em>. Tess's "Honestly? I might not go." contains none of them, so the search misses it. On its own, the line doesn't say what she might skip.</p>
+<p>A log label rescues it: "SUR shift: Tess talks to Lena about Marco's party". Now it can match, and Priya brings in only that segment.</p></div>
+<p>The footage is your pile of documents, each segment is a chunk, the label is added context, and the stack is still the context window. <dfn>Retrieval</dfn> works as memory: keep material outside, then bring the relevant part in. A common setup (you'll hear it called RAG) goes like this (<a href="https://anthropic.com/news/contextual-retrieval">Contextual Retrieval</a>):</p>
+<ol>
+<li>Ahead of time, split documents into <dfn>chunks</dfn>, small passages usually no more than a few hundred tokens. (Our 3-card scenes are oversized toys.)</li>
+<li>Prepare the chunks so they can be searched. In our toy, the right segment ranks first and labels take no card space.</li>
+<li>At question time, search them and add the top matches to the model's input.</li>
+</ol>
+<table><tr><th>Search</th><th>How it matches</th></tr>
+<tr><td><dfn>Keyword search</dfn></td><td>By words. Strong for exact strings such as codes.</td></tr>
+<tr><td><dfn>Embedding search</dfn></td><td>By meaning, using lists of numbers that stand for text. It can link "backing out of plans" to "I might not go", with no guarantee.</td></tr></table>
+<p>You can combine both.</p>
+<p>You can also label chunks, for example by having a model describe where each one comes from. In Anthropic's own tests, this cut failed searches (<a href="https://anthropic.com/news/contextual-retrieval">article</a>). A manual warning could carry its machine and section (Figure 5).</p>
+<figure>
+<svg viewBox="0 0 640 510" role="img" aria-labelledby="f5t"><title id="f5t">With the same keyword query, the bare segment has no matching words and is not retrieved; with a log label added it matches, and its 3 cards enter the 20-card stack</title>
+<g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+<text x="10" y="24" font-weight="700">Same keyword query: Tess, Marco, party</text>
+<text x="10" y="62" font-weight="700" style="fill:var(--warn)">Fails: bare chunk</text>
+<rect x="10" y="72" width="620" height="100" rx="8" fill="none" style="stroke:var(--warn)" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="28" y="108">"Honestly? I might not go."</text>
+<text x="28" y="148">Tess: no &#183; Marco: no &#183; party: no</text>
+<text x="612" y="148" text-anchor="end" font-weight="700" style="fill:var(--warn)">&#10007; not retrieved</text>
+<text x="10" y="210" font-weight="700" style="fill:var(--ok)">Works: labelled chunk</text>
+<text x="630" y="210" text-anchor="end" font-weight="700" style="fill:var(--accent)">the one change &#8595;</text>
+<rect x="10" y="220" width="620" height="150" rx="8" fill="none" style="stroke:var(--ok)" stroke-width="2"/>
+<rect x="20" y="232" width="600" height="40" rx="4" style="fill:var(--accent);stroke:var(--accent)" fill-opacity="0.12" stroke-width="2"/>
+<text x="28" y="258">SUR shift: <tspan font-weight="700" text-decoration="underline">Tess</tspan> talks to Lena about <tspan font-weight="700" text-decoration="underline">Marco</tspan>'s <tspan font-weight="700" text-decoration="underline">party</tspan></text>
+<text x="28" y="306">"Honestly? I might not go."</text>
+<text x="28" y="348">3 words match</text>
+<text x="612" y="348" text-anchor="end" font-weight="700" style="fill:var(--ok)">&#10003; retrieved</text>
+<path d="M56 372V414 M48 403l8 11l8-11" fill="none" style="stroke:var(--ok)" stroke-width="3"/>
+<text x="76" y="400">only this 3-card segment enters</text>
+<g style="fill:var(--ok);stroke:var(--ok)" fill-opacity="0.45"><path d="M10 420h28v36h-28z M41 420h28v36h-28z M72 420h28v36h-28z"/></g>
+<g fill="currentColor" fill-opacity="0.15" stroke="currentColor"><path d="M103 420h28v36h-28z M134 420h28v36h-28z M165 420h28v36h-28z M196 420h28v36h-28z M227 420h28v36h-28z"/></g>
+<path d="M258 420h28v36h-28z M289 420h28v36h-28z M320 420h28v36h-28z M351 420h28v36h-28z M382 420h28v36h-28z M413 420h28v36h-28z M444 420h28v36h-28z M475 420h28v36h-28z M506 420h28v36h-28z M537 420h28v36h-28z M568 420h28v36h-28z M599 420h28v36h-28z" fill="none" style="stroke:var(--muted)" stroke-dasharray="4 3"/>
+<text x="10" y="480">Stack: 3 retrieved + 5 held (with note) + 12 free</text>
+<text x="10" y="504">Archive: 3,000 cards = 1,000 segments</text>
+</g></svg>
+<figcaption>Figure 5. Notice that adding the label is the only change that lets keyword search find the segment; this shows keyword matching only, and embedding search wouldn't necessarily miss the bare line.</figcaption></figure>
+<p>An agent can also keep pointers to notes or manuals, such as file paths, and load them when needed (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a>).</p>
+<p>Sometimes you can skip retrieval. Anthropic's article says a collection under 200,000 tokens (it estimates about 500 pages) can simply go in the input, with prompt caching to cut cost and delay (<a href="https://anthropic.com/news/contextual-retrieval">source</a>). Count tokens, because page density varies. It's a guide, so compare cost and answer quality yourself.</p>
+<div class="box misconception"><span class="label">A common mix-up</span>
+<p><strong>"With retrieval, the model has read and memorized the manual."</strong> It can answer questions about many parts of the manual, so it seems to know all of it. But from your manual, it sees only the fetched pieces. If search misses a safety warning, the model never got it.</p>
+<p>So have the assistant name the page it used, and say when it found no support.</p></div>
+<div class="check" data-check><span class="label">Check yourself</span>
+<p>A student asks why their laser cuts have "burnt edges". The right passage says "scorching: lower the power". Your keyword-only search returns nothing. Which change best targets this miss?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="More results can help when matches rank low. Here nothing matches, so a longer list stays empty.">Return a longer list of keyword matches</button></li>
+<li><button type="button" data-correct="false" data-why="A machine label adds useful context, but on its own it doesn't connect &quot;burnt&quot; to &quot;scorching&quot;.">Label every chunk with its machine's name</button></li>
+<li><button type="button" data-correct="true" data-why="The question and passage use different words for a similar meaning, which embedding search is built to compare.">Add a search that compares by meaning</button></li>
+<li><button type="button" data-correct="false" data-why="Trimming saves space, but the search failed on wording, not on room in the window.">Compact older history to free more space</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>Add search based on meaning (embedding search). It isn't guaranteed, so test it on this question.</p></details>
+</div>
+</section>
+
+<section id="practice">
+<h2>Worked example and practice <span class="section-time">5 min</span></h2>
+<div class="box example"><span class="label">Example</span>
+<p>At this same reunion, suppose Jordan could hold all 3,000 archive cards plus the rest. Priya could hand over every flashback, or only Tess's SUR segment. Both fit, but after every wipe Jordan rereads whatever she picked. That's your choice with the manuals.</p></div>
+<div class="box worked"><span class="label">Worked example</span>
+<p>An invented student, Jules, asks: "My 3D print keeps lifting off the bed. What does the manual say to check?" All sizes are made up.</p>
+<table><tr><th>Item</th><th>Tokens</th></tr>
+<tr><td>All manuals (6 × 80 pages × 500)</td><td>240,000</td></tr>
+<tr><td>Instructions + tool definitions</td><td>2,000</td></tr>
+<tr><td>Jules's saved note</td><td>200</td></tr>
+<tr><td>Question</td><td>100</td></tr>
+<tr><td>Search request</td><td>100</td></tr>
+<tr><td>Search result (3 chunks × 800)</td><td>2,400</td></tr>
+<tr><td>Answer</td><td>300</td></tr></table>
+<p>Assume either plan fits. Count input only, no caching, at the made-up $3 per million.</p>
+<ol>
+<li><strong>Sort the information.</strong> Every call: instructions and tool definitions. Session start: Jules's short note. When needed: manual passages. Safety clearance or bookings: fresh lookup, not needed here. After the session: save only what helps next visit.</li>
+<li><strong>Plan A, paste every manual:</strong> one call reads 2,000 + 200 + 100 + 240,000 = 242,300 tokens, about $0.73.</li>
+<li><strong>Plan B, retrieve:</strong> call one reads 2,000 + 200 + 100 = 2,300 and requests a search. Call two reads 2,300 + 100 + 2,400 = 4,800. Total: 7,100, about $0.021 (Figure 6).</li>
+<li><strong>Scale it:</strong> for 1,000 such requests, about $727 versus $21.</li>
+<li><strong>Judge it:</strong> B is much cheaper here despite the extra call. These manuals are also over the 200,000-token guide: these made-up pages are dense, so just 480 of them reach 240,000 tokens.<br><em>Caveats:</em> B depends on search finding the right passage, and caching could narrow the cost gap.<br><em>Next step:</em> start with B, test real student questions and make answers cite the page.</li>
+</ol></div>
+<figure>
+<svg viewBox="0 0 640 420" role="img" aria-labelledby="f6t"><title id="f6t">Input tokens to scale: Plan A reads 242,300, almost all manuals; Plan B reads 7,100, shown zoomed in as a 2,300-token first call and a 4,800-token second call that resends the first 2,300</title>
+<g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+<text x="20" y="24">Top two bars share one scale (no caching)</text>
+<text x="20" y="62" font-weight="700">Plan A, 1 call: 242,300 (about $0.73)</text>
+<rect x="20" y="72" width="600" height="38" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/>
+<text x="320" y="97" text-anchor="middle">manuals: 240,000 of it</text>
+<text x="20" y="148" font-weight="700">Plan B, 2 calls: 7,100 (about $0.021)</text>
+<rect x="20" y="158" width="17.6" height="38" style="fill:var(--accent)"/>
+<text x="50" y="184" font-weight="700" style="fill:var(--accent)">&#8592; about 1/34 of Plan A's tokens</text>
+<path d="M20 198L20 266 M37.6 198L620 266" fill="none" style="stroke:var(--muted)" stroke-dasharray="5 4"/>
+<text x="620" y="226" text-anchor="end">Plan B zoomed in</text>
+<g stroke="currentColor">
+<rect x="20" y="268" width="194.4" height="42" style="fill:var(--example)" fill-opacity="0.3"/>
+<rect x="214.4" y="268" width="194.4" height="42" style="fill:var(--example)" fill-opacity="0.3"/>
+<rect x="408.8" y="268" width="8.4" height="42" fill="currentColor"/>
+<rect x="417.2" y="268" width="202.8" height="42" fill="currentColor" fill-opacity="0.12"/>
+</g>
+<line x1="214.4" y1="260" x2="214.4" y2="344" stroke="currentColor" stroke-width="3"/>
+<g text-anchor="middle"><text x="117" y="295">2,300</text><text x="312" y="295">2,300 again</text><text x="519" y="295">results 2,400</text>
+<text x="117" y="338" font-weight="700">call 1: 2,300</text><text x="417" y="338" font-weight="700">call 2: 4,800</text></g>
+<text x="20" y="378">2,300 = instructions and tools 2,000 + note 200 + question 100</text>
+<text x="20" y="406">Thin dark slice: the 100-token search request</text>
+</g></svg>
+<figcaption>Figure 6. Notice that Plan B reads a small fraction of Plan A's input even though its second call resends everything from its first.</figcaption></figure>
+<p><strong>Your turn.</strong> Same session, Plan B. The last call read 4,800, then the model wrote a 300-token answer. Jules says, "I did that and it still lifts. What else?" That message is 100 tokens. The program keeps the full history, untrimmed. The model searches once more (same request and result sizes), then answers.</p>
+<div class="check" data-check><span class="label">Your turn: the bill</span>
+<p>In total, how many input tokens do the follow-up's calls read?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="That's the second call's size, and you built it correctly if you got there. The first follow-up call is billed too.">7,700 tokens</button></li>
+<li><button type="button" data-correct="false" data-why="You remembered both calls. But this counts the new search result one extra time; only the second call reads it.">15,300 tokens</button></li>
+<li><button type="button" data-correct="false" data-why="That's the first follow-up call, correctly sized. The model still has to be called again to read the search result.">5,200 tokens</button></li>
+<li><button type="button" data-correct="true" data-why="The two calls read 5,200 and 7,700. Both count.">12,900 tokens</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show a solution</summary><p>Call one: 4,800 + 300 + 100 = 5,200. Call two: 5,200 + 100 + 2,400 = 7,700. Total 12,900 input tokens, about $0.039.</p></details>
+</div>
+<div class="check" data-check><span class="label">Your turn: sort it</span>
+<p>Sort three new items, in order: a student's usual preferred material; whether Friday's 2 pm slot is open; the standing instruction "never skip safety warnings".</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="The preference and the instruction are placed well. But a saved slot status goes stale as people book.">Save note; save note; keep in context</button></li>
+<li><button type="button" data-correct="false" data-why="Looking up the slot is right. But a standing rule must be there every time, not only if a search finds it.">Save note; fetch fresh; retrieve if matched</button></li>
+<li><button type="button" data-correct="true" data-why="A lasting preference makes a useful note, availability changes so check it live, and a standing rule belongs in every call.">Save note; fetch fresh; keep in context</button></li>
+<li><button type="button" data-correct="false" data-why="The slot and rule are right. But a preference kept only in this context is gone next session.">Keep in context; fetch fresh; keep in context</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>Save the preference as a note (and load it next session), look up the slot fresh, and keep the safety instruction in every call.</p></details>
+</div>
+</section>
+
+<section id="summary">
+<h2>Summary <span class="section-time">1 min</span></h2>
+<div class="box summary"><ul>
+<li>The context window is a limited token budget covering a call's input and reply. A fact that's neither there nor learned in training isn't available to the model.</li>
+<li>With a stateless API, your program resends history. Repeated input adds up across calls.</li>
+<li>More context isn't automatically better. Clear or compact on purpose, and protect key details.</li>
+<li>Across sessions, rely only on what your program saves and loads. Date notes, separate users and look up official facts fresh.</li>
+<li>For big material, retrieve relevant pieces. For small material, including it all may be simpler.</li>
+</ul>
+<p>Figure 7 shows the routes into the context window for your assistant.</p>
+<p><strong>Say it in your own words:</strong> your teammate says, "The model will just remember the manuals and each student." In two or three sentences, tell them what really happens. Say it out loud before you move on.</p></div>
+<figure>
+<svg viewBox="0 0 640 480" role="img" aria-labelledby="f7t"><title id="f7t">Five routes into the context window: instructions and tools on every call, session history resent each call, memory notes loaded at session start and saved for later, manual chunks retrieved when needed, and official records looked up fresh</title>
+<g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+<text x="10" y="24" font-weight="700">Your program holds or fetches</text>
+<g fill="none" stroke="currentColor">
+<rect x="10" y="44" width="220" height="62" rx="8"/><rect x="10" y="122" width="220" height="62" rx="8"/><rect x="10" y="200" width="220" height="102" rx="8"/><rect x="10" y="318" width="220" height="62" rx="8"/><rect x="10" y="396" width="220" height="62" rx="8"/>
+</g>
+<rect x="500" y="44" width="130" height="414" rx="8" style="fill:var(--example);stroke:var(--example)" fill-opacity="0.12" stroke-width="2"/>
+<g text-anchor="middle" font-weight="700"><text x="565" y="240">context</text><text x="565" y="264">window</text></g>
+<g font-weight="700"><text x="22" y="70">Instructions, tools</text><text x="22" y="148">Session history</text><text x="22" y="236">Memory notes</text><text x="22" y="344">Manuals</text><text x="22" y="422">Official records</text></g>
+<text x="22" y="94">standing material</text><text x="22" y="172">earlier steps</text><text x="22" y="262">"prefers metric"</text><text x="22" y="344" dy="24">long documents</text><text x="22" y="446">clearance, bookings</text>
+<g fill="none" stroke="currentColor" stroke-width="2">
+<path d="M232 75H496 M486 68l10 7l-10 7 M232 153H496 M486 146l10 7l-10 7 M232 230H496 M486 223l10 7l-10 7 M232 349H496 M486 342l10 7l-10 7 M232 427H496 M486 420l10 7l-10 7"/>
+</g>
+<path d="M498 280H236 M246 273l-10 7l10 7" fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-dasharray="8 5"/>
+<g text-anchor="middle">
+<text x="365" y="66">every call</text><text x="365" y="144">resent each call</text><text x="365" y="221">load at session start</text>
+<text x="365" y="270" font-weight="700" style="fill:var(--accent)">save for next visit</text><text x="365" y="303" style="fill:var(--accent)">only what helps later</text>
+<text x="365" y="340">retrieve chunks</text><text x="365" y="374">when needed</text><text x="365" y="418">look up fresh</text><text x="365" y="452">when needed</text>
+</g>
+</g></svg>
+<figcaption>Figure 7. Notice that each kind of information has its own route and timing, and a new fact survives into the next visit only if your program takes the dashed save route.</figcaption></figure>
+</section>
+
+<section id="further" class="go-further">
+<h2>Go further</h2>
+<p><strong>Read next:</strong> <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>. It's the best next step because it connects context limits, compaction, notes and loading material when needed.</p>
+<p>These are one vendor's pages; API details vary.</p>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>: what counts and what happens at the limit.</li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a>: file-based memory and its safeguards.</li>
+<li><a href="https://anthropic.com/news/contextual-retrieval">Contextual Retrieval</a>: chunks, two kinds of search and chunk labels.</li>
+</ul>
+<p><strong>Test it with others:</strong> before your design review, give your team five pieces of assistant information. Have each person sort them: keep in context, save as a note, retrieve, or look up officially. Argue through any disagreements.</p>
+</section>
+
+<footer class="closing">
+<p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+<p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+</footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

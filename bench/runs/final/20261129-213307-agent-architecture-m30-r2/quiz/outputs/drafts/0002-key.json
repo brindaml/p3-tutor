@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model picks what happens next and when to answer, so it owns the control flow; the search limit is only a guardrail. Option a judges by tool count, b mistakes a guardrail for control of the path, and d treats any tool use as agency."
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "This is routing: the model picks among paths, but the team's code defines and runs every path. Option a treats any model decision as agency, b treats messy input as agency, and c credits the short output instead of who set the steps."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Its steps and their order are known in advance, so code can fix them. A wrong pick shows the learner has not yet separated a path known in advance from one that depends on what turns up along the way."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Only this change moves control of the next step from the program to the model. Picking b, c or d suggests that more looping, more steps or more model-written output makes an agent."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "With known steps and equal quality, the workflow uses fewer calls and its path is predictable. Option a treats equal test scores as equal predictability, b pays for flexibility the job does not need, and d wrongly says agents cannot follow an order."
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "The unpredictable planning suits an agent, while a rule that must always hold belongs in code. Option a trusts a prompt to guarantee the rule, c puts the two kinds of control in the wrong places, and d fixes a path that cannot be listed beforehand."
+    }
+  ]
+}

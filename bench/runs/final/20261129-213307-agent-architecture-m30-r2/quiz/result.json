@@ -1,0 +1,185 @@
+{
+  "duration_api_ms": 348493,
+  "stop_reason": "end_turn",
+  "session_id": "d12cfff3-10ec-4830-8923-80596c5ca110",
+  "total_cost_usd": 0.8408503700000001,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 59548,
+    "cache_read_input_tokens": 417861,
+    "output_tokens": 26685,
+    "output_tokens_details": {
+      "thinking_tokens": 10909
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 59548,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 425,
+        "cache_read_input_tokens": 66482,
+        "cache_creation_input_tokens": 4071,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4071
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 45891,
+      "cacheReadInputTokens": 477043,
+      "cacheCreationInputTokens": 96985,
+      "webSearchRequests": 0,
+      "costUSD": 0.8384628000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 21223,
+      "cacheCreationEphemeral5mInputTokens": 37437,
+      "cacheCreationEphemeral1hInputTokens": 59548,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1785,
+      "cacheReadInputTokens": 3167,
+      "cacheCreationInputTokens": 11704,
+      "webSearchRequests": 0,
+      "costUSD": 0.00238757,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 263,
+      "cacheCreationEphemeral5mInputTokens": 11704,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_0149KwZ2od4PUJbcQXoRD5MT",
+      "tool_input": {
+        "file_path": "/private/var/folders/05/3_w91ql165q60sf86bxd3y0c0000gn/T/p3-tc12n_jh/keys/0001.json"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_018biTgrSd1HEPXReR1H7MWH",
+      "tool_input": {
+        "file_path": "/private/var/folders/05/3_w91ql165q60sf86bxd3y0c0000gn/T/p3-tc12n_jh/keys/0001.json"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01DnZnqhLC8mCG426rE862JN",
+      "tool_input": {
+        "file_path": "/private/var/folders/05/3_w91ql165q60sf86bxd3y0c0000gn/T/p3-tc12n_jh/keys/0001.json"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_015vnWwaWs9SV7qrTXfmDZmh",
+      "tool_input": {
+        "command": "python3 -I - <<'E'\nimport json\nq=json.load(open('drafts/0002-quiz.json'));k=json.load(open('drafts/0002-key.json'))\nI={i['id']:i for i in q['items']};K={i['id']:i for i in k['items']}\ndef put(n,stem,opts,ans,why):\n    I[n]['stem']=stem\n    I[n]['options']=[{\"id\":c,\"text\":t} for c,t in zip('abcd',opts)]\n    K[n].update(answer=ans,rationale=why)\nput('q1',\"In this made-up Vanderpump Rules scenario, Lisa Vanderpump is adding AI helpers at her restaurant, SUR. One helper answers staff questions with one tool, which searches the booking notes. After each result, the model can search again with new words or answer, whichever it judges right. The program blocks any search after the tenth, so the model must then answer. Is this helper a workflow or an agent, and why?\",\n[\"Workflow, because the helper has just one tool to use\",\"Workflow, because the program puts a limit on its searches\",\"Agent, because its next move is the model's own choice\",\"Agent, because any model that uses a tool is one\"],'c',\n\"The model picks what happens next and when to answer, so it owns the control flow; the search limit is only a guardrail. Option a judges by tool count, b mistakes a guardrail for control of the path, and d treats any tool use as agency.\")\nput('q2',\"At SUR, a model labels each guest message as reservation, private party or complaint. The program then runs that label's own list of steps, written by the team. Is this system a workflow or an agent, and why?\",\n[\"Agent, because the model's label changes which steps run next\",\"Agent, because the model reads messy messages written by guests\",\"Workflow, because the model only ever outputs one short label\",\"Workflow, because code already fixes what each label sets off\"],'d',\n\"This is routing: the model picks among paths, but the team's code defines and runs every path. Option a treats any model decision as agency, b treats messy input as agency, and c credits the short output instead of who set the steps.\")\nput('q3',\"Lisa wants help with four jobs at SUR. Each one uses a model and matters to the business. Which job is the best fit for a fixed workflow?\",\n[\"Find why one guest's bill is wrong, using SUR's records\",\"Total the night's tips, then draft each server's pay note\",\"Rescue a party hit by several surprise problems at once\",\"Fill an empty Saturday shift by bargaining with several servers\"],'b',\n\"Its steps and their order are known in advance, so code can fix them. A wrong pick shows the learner has not separated a path known in advance from one that depends on what turns up along the way.\")\nput('q4',\"A SUR helper drafts private-party quotes. The program asks the model for a draft, then compares its total with the party menu prices. If the total is wrong, the program asks for a new draft, for at most three drafts. A correct total ends the loop, and after a third wrong total the program passes the quote to a manager. Which single change would turn this helper into an agent?\",\n[\"Letting the model choose its next action, or to stop\",\"Raising the draft limit from three tries to twenty tries\",\"Adding two more price checks that the program must run\",\"Having the model write a reason alongside every new draft\"],'a',\n\"Only this change moves control of the next step from the program to the model. Option b takes more looping to make an agent, c takes more steps to do so, and d takes more model-written output to do so.\")\nput('q5',\"Every SUR reservation reply takes the same three steps: look up the booking, draft the reply, send it. In tests, a fixed workflow and an agent wrote equally good replies, but the agent used more model calls. The model budget is small. Should the team use the workflow or the agent, and why?\",\n[\"Agent: equal test scores show it is just as predictable\",\"Agent: choosing its own order prepares it for any surprise\",\"Workflow: equal quality, fewer calls, and a path set beforehand\",\"Workflow: agents are unable to follow steps in set order\"],'c',\n\"With known steps and equal quality, the workflow costs fewer calls and its path is predictable. Option a treats equal scores as equal predictability, b pays for flexibility the job does not need, and d wrongly says agents cannot follow an order.\")\nput('q6',\"Lisa also wants help planning surprise engagement parties at SUR. Planning is open-ended: each thing found changes what needs checking next, in ways nobody can list beforehand. However, the patio must never be booked before the deposit is recorded. Which design fits best?\",\n[\"Agent plans and books; its prompt states the deposit rule\",\"Agent plans; code blocks booking until the deposit is recorded\",\"Workflow plans in fixed steps; an agent controls the booking\",\"Workflow handles both, using one fixed checklist for every party\"],'b',\n\"The unpredictable planning suits an agent, while the rule that must always hold belongs in code. Option a trusts a prompt to guarantee the rule, c puts the two kinds of control in the wrong places, and d fixes a path that cannot be listed beforehand.\")\nfor p,o in (('drafts/0002-quiz.json',q),('drafts/0002-key.json',k)):\n    json.dump(o,open(p,'w'),indent=2)\nfor i in q['items']:\n    print(i['id'],K[i['id']]['answer'],[(len(o['text'].split()),len(o['text'])) for o in i['options']])\nE",
+        "description": "Apply second-review fixes to drafts and check option lengths"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 27,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your quiz is ready when you are: `quizzes/0002.json`, \"AI helpers at SUR: workflow or agent?\" It covers objective O4 with six multiple-choice questions. They're all set in a made-up *Vanderpump Rules* scenario where Lisa Vanderpump adds AI helpers at SUR.\n\n- **Ahead of lessons:** you haven't had a lesson on workflows versus agents yet, so treat this as a check of where you stand. I based it on the objective and Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents).\n- **Review:** the quiz went through two reviews, the maximum. I made changes after the second one, including a new question 6, and those haven't been reviewed again. The findings and changes are in `review-records/0002-quiz.md`.\n- **Question types:** all six are multiple choice because the short-answer drafts couldn't be graded cleanly. I also dropped the number question, which repeated a counting skill from quiz 0001.\n- **Earlier answer key:** access to the quiz 0001 key was blocked, so I wrote this quiz without it. I found no misconception IDs in the other files I read, so the new key doesn't tag wrong options with any.\n\nDo you want to take it here in the chat?",
+  "ttft_ms": 1210,
+  "type": "result",
+  "duration_ms": 349896,
+  "uuid": "59a8272f-0ad9-43d3-814d-c0142908bc58",
+  "ttft_stream_ms": 613,
+  "time_to_request_ms": 83,
+  "first_content_frame_ms": 615,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 45891,
+      "cacheReadInputTokens": 477043,
+      "cacheCreationInputTokens": 96985,
+      "webSearchRequests": 0,
+      "costUSD": 0.8384628000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 21223,
+      "cacheCreationEphemeral5mInputTokens": 37437,
+      "cacheCreationEphemeral1hInputTokens": 59548,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1785,
+      "cacheReadInputTokens": 3167,
+      "cacheCreationInputTokens": 11704,
+      "webSearchRequests": 0,
+      "costUSD": 0.00238757,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 263,
+      "cacheCreationEphemeral5mInputTokens": 11704,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-25T09:27:14.024Z"
+}

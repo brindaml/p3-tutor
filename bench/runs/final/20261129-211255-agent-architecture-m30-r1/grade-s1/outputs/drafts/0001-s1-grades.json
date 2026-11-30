@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: you picked the loop, where the model picks actions, they get run and the results come back, and that repeating cycle is what makes an agent.\n\nMODEL picks an action -> it gets run -> result comes back -> MODEL picks again (until it's done or stopped)\n\n'A longer, more detailed prompt' is wrong because it changes what the model is told, but one call is still one call. 'Automatic memory of every earlier conversation' is wrong because past conversations carry over only if the program saves them and puts them into the model's input, and even with saved memory, a single call with no act-and-see-the-result loop isn't an agent. 'A larger model' with a huge context window can take in more at once, but that alone never lets it act, see what happened and go again.\n\nAt SUR, picture the server as the model and the kitchen as the program acting on its requests: the server puts in an order, word comes back that the dish is out, and the server picks the next move, over and over until the table is closed out."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. 'The calendar entries, which it read by opening the booking system' assumes the model can go and do things itself, which is tempting because a chat assistant can look like one thing doing everything, but the model only produces text and can't open your booking system.\n\nThe right answer is the request naming check_calendar, with the laser cutter and tomorrow's date as arguments. It holds because the model only produces text, so using a tool means writing a request that names the tool and its arguments, which your program reads and then runs.\n\nMODEL: asks for check_calendar -> PROGRAM: runs it -> calendar entries go back to MODEL\n\n'Nothing yet; the program notices the question is about bookings' is wrong because the model decides to use the tool and has to say so in its output. 'The Python code inside check_calendar' is wrong because the model doesn't need or run that code; it only names the tool and fills in the arguments.\n\nPicture a server at SUR handing in an order ticket: writing the ticket (the model's request) isn't cooking the food. The kitchen (your program running the tool) does that."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a step limit that stops the loop and reports what happened ends the repeating and hands the problem back to a person who can look at it.\n\nsame edit -> same failing test -> repeat -> STEP LIMIT hit -> STOP and report\n\n'A model with a larger context window' doesn't help because all 40 steps already fit in its context. 'No change; left to run longer' is wrong because the same edit and the same failing test give no sign of progress, so more steps mostly burn your model budget. 'A longer system prompt' telling it to try harder doesn't force anything to stop.\n\nIt's like the horn ending a hockey period: the game doesn't rely on the players deciding they're done, and your agent program needs its own stop too."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong: it's 4 model calls, not 1. You were right that three tools get used before the final answer. The wrong belief is that the model 'runs the 3 tools itself'. It's tempting because from the user's side the whole assistant looks like one thing that takes a question, does the work and answers. Really, the model asks for one tool, its call ends, the program runs the tool, and the program calls the model again with the result.\n\nCall 1: question -> MODEL asks for check_calendar -> PROGRAM runs it\nCall 2: result -> MODEL asks for search_manuals -> PROGRAM runs it\nCall 3: result -> MODEL asks for check_training_record -> PROGRAM runs it\nCall 4: result -> MODEL writes the final answer\n\nSame SUR setup as q2: the server (model) makes a decision when the question first comes in and again each time news comes back from the kitchen. Each of those decisions is one model call; the kitchen's work (your program running a tool) doesn't count."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "This part is right: 'it sends it back to the model'. The answer is incomplete, though: the question also asked why, and you didn't give a reason. The reason is so the model can use the result to choose its next step, such as requesting another tool, or to write the final answer.\n\nTool result -> back to MODEL (you had this) -> so it can pick the next step or answer (the missing why)\n\nOne detail to add to your picture: the result doesn't go straight to the user as the answer, and the model doesn't have it until your program puts it in the model's next input and calls the model again. It's easy to assume otherwise because from outside the assistant looks like one thing.\n\nAt SUR (server = model, kitchen = your program running the tool), word comes back that a dish is out. The server needs that news to decide what to tell the table or what to order instead. Your program is also what carries that word into the model's input."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right and well put: the model gets a list of tools, each with a name and a description of what it does, and picks the one that fits the request (the descriptions can also list the parameters each tool takes). It chooses from those descriptions and never reads or runs the tool's code, even though that's tempting to assume since a programmer might check a function to see what it does.\n\nYour second sentence is wrong: the model does not remember on its own which tool it picked in earlier sessions. It's an easy thing to assume, since a person who has handled the same question before would remember. But chatting with the model doesn't change its training, and an earlier session isn't in its input unless your program puts it there. To use past choices, your program has to save them and put them into the model's input.\n\nEarlier session -> (nothing carries over by itself) -> new session\nEarlier session -> PROGRAM saves a note -> note goes into the new input -> MODEL can use it\n\nPicture a brand-new server at SUR who has never met a regular: they can know the regular's usual order only if someone saved it in a note and hands it to them for this shift."
+    }
+  ],
+  "summary": "You've got the big shape down: an agent is a loop, it needs a way to stop, and tool descriptions are how the model chooses a tool. On q5 you had the right action (the result goes back to the model) but no reason why. The one thing to work on is who does what: the model only asks for a tool and the program runs it, and each time the program sends a result back, it calls the model again (that's what tripped you on q2 and q4). A smaller note from q6: the model doesn't remember earlier sessions on its own. Next step: sketch the request 'Is the laser cutter free on Friday, and do I need training?' as a diagram, label every arrow MODEL or PROGRAM, and number each model call."
+}

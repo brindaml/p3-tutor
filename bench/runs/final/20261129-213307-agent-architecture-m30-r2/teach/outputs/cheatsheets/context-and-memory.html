@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+  body { max-width:40rem; margin:0 auto; padding:1.5rem 1rem; background:var(--bg); color:var(--text); font-family:Charter, Georgia, serif; line-height:1.5; }
+  h1, h2, th { font-family:system-ui, sans-serif; }
+  h2 { font-size:1.05rem; color:var(--accent); }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; vertical-align:top; padding:0.35rem 0.5rem; border-bottom:1px solid var(--rule); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+<h2>Where does each thing go?</h2>
+<table>
+<tr><th>Information</th><th>Route</th></tr>
+<tr><td>Instructions, standing safety rules, tool definitions</td><td>In every call</td></tr>
+<tr><td>This session's steps and tool results</td><td>Program resends them; compact when needed</td></tr>
+<tr><td>Lasting, useful facts about a student</td><td>Dated note; load next session</td></tr>
+<tr><td>Safety clearance, bookings</td><td>Fresh lookup in official records</td></tr>
+<tr><td>Long manuals</td><td>Retrieve relevant chunks</td></tr>
+</table>
+<h2>Rules</h2>
+<ul>
+<li>Window = input plus reply.</li>
+<li>Stateless API: each call gets the history again. Input bill = sum over all calls.</li>
+<li>Trim: clear old tool results or summarize. Keep decisions, open questions, attempts and outcomes, exact values. In code, don't leave a tool request without a result.</li>
+<li>Notes: date them, note the source, separate users, treat as information and never as orders.</li>
+<li>Search: keywords for exact codes; embeddings for meaning; label chunks. Cite the page.</li>
+<li>Under about 200,000 tokens, putting it all in the input is an option (a guide from <a href="https://anthropic.com/news/contextual-retrieval">Anthropic</a>); compare cost and quality.</li>
+</ul>
+</body>
+</html>

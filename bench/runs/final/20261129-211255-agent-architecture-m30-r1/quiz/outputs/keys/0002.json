@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model decides at run time which tool comes next and when it is finished; code that runs the tools and caps their number does not take that choice away. Picking a or b suggests that any code control makes a workflow, and d that having several tools makes an agent."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The label only selects among routes whose steps were all written beforehand, which is the routing workflow pattern. b or c treats a model's choice of route or varying steps as agency; d is not about who controls the steps, since calling a model does not make a system a workflow."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "The code fixes what runs next and when the run stops, whatever the model says. a or c suggests that many model calls or model-done work gives the model control; d names the right owner, but how the input arrives does not show who controls the steps."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "The recap's steps are fixed, so code can own them; finding cover takes steps that cannot be listed in advance, so a model needs to choose them. a overuses agents, c assumes every path can be scripted, and b has the criterion reversed."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Since sending goes only through the software, a code check on the recorded deposit holds on every run, whatever a model outputs; such a check is natural in a fixed workflow and can also guard an agent's send tool. a checks the wrong condition, while b and d rely on a model following or applying an instruction correctly."
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "The agent averages 0.7 x 1 + 0.3 x 8 = 3.1 calls, or 620 a week, against the workflow's 400, with equal quality. a looks only at the typical question, c assumes more calls mean better answers although testing showed equal quality, and d overgeneralizes from this case to all agents."
+    }
+  ]
+}
