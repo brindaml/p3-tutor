@@ -57,7 +57,8 @@ The ratings got worse, and the split cost was 2.74M for c2-review and 4.56M for 
 Which components did `final` keep and which did it drop, and what rule did you use to decide?
 Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
-TODO: your answer to prompt 4.
+I kept all components of final and dropped none. I kept everything because each one had individually helped and I didn't think that anything did not contribute.
+Somewhere it did not pay off was the quiz reviewer had turned everything into multiple choice questions which made them a lot easier and required less critical thinking. Quiz tokens went from 415k to 733.8k between c1 and c2. I kept the quiz reviewer becasue it was still doing what I had asked, it just needed more instruction.
 
 ---
 
@@ -78,7 +79,7 @@ You reviewed `final` openly, knowing you built it, and then compared it with `c0
 Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
 Where they disagreed, say what you think happened.
 
-TODO: your answer to prompt 6.
+The blind tlaly was 40/40, 2 for teach, 2 for quiz, 24 for grade, 12 for tutor. I said that the final quiz was too easy, which is still true, but I rated it as more favorable because I thought the questions were easier to digest, I thought think we struck a good balance for those. For the rest of the, it used good examples and less messy text which made it easier to follow. I could tell which config made which though, which helped the pairing.
 
 ---
 
