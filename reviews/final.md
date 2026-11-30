@@ -162,9 +162,14 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### simple-cryptography
+The run IDs are: c0-baseline 20261130-035125 and  final 20261130-053442 
 
-TODO
+I think the final was better suited for a beginner because it didn't use a lot of fancy jargon and had really put it at a beginners level to understand what hashing is. Additionally, the examples made it seem very approachable and not super out of touch. For example in the baseline, "Our toy shows the shape of hashing, but it would be useless for security. Real cryptographic hash functions are hash functions designed to meet tough security goals. SHA-256 is one you will often hear about. Its output is 256 bits, usually written as 64 characters using 0–9 and a–f." might be easy for someone experienced in the field ot understand, but for someone who isn't in cybersecurity this can be really fluffy.
+The quiz had the same problem as before, the short answer questions are so broad for the baseline that someone trying to solve them might get part of the answer but not the full answer and still get full credit. The questions with the reality TV example were more concrete but easier to guess. 
+The feedback on final was more concrete because it started with a correct or incorrect as to not lead the reader astray, and then went into feedback which I think was really valuable. Having the yes or no at the beginning helps shape the readers desire to keep reading and fully comprehend the feedback.
+Final tutor is more resolute in not giving the final answer to the reader but the other one really tries to help the reader more, so I think it depends on what the guardrails are and whether or not the tutor is supposed to be giving any type of help. Both provide good feedback, final gives more dumbed down feedback which I think is more useful for the beginner audience.
+I think final won, but still needs to be fixed in the tutor and the quiz.
 
 ### TODO: your second test topic's id
 

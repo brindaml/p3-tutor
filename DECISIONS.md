@@ -89,7 +89,7 @@ You tuned the tutor on the shared topic only.
 On your test topic, did `final` still beat `c0-baseline`, and was the gain smaller, the same, or larger than on the shared topic?
 Give one number or one quote from each config's output on it.
 
-TODO: your answer to prompt 7.
+Final still beat baseline, the tutor's expected behavior score for shared topic it went from 0.58 to 0.83 and for test topic it was 0.25 to 0.5, which is a gain of .25 on both but it is larger relatively as 0.50 is double 0.25 and 0.83 is 1.4 times larger than 0.58. 
 
 ---
 
