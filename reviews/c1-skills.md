@@ -190,6 +190,6 @@ TODO
 
 ### What the next step should fix
 
-The next step should make the examples are relevant and not just super obscure and randomly correlating things that are like semi in the same boat.
-for the guardrails, you want to ensure that if someone is asking a question about the quiz tangentially without bringing up the quiz you are sitll not giving them the answers
-the lesson is still super dense and wordy.
+The next step should make the examples are relevant and not just super obscure and randomly correlating things that are like semi in the same boat. Things like hockey and TV being combined together just felt super clunky and not thoughtful, they need to be more thorough and tell a better story for the learner.
+For the guardrails, you want to ensure that if someone is asking a question about the quiz tangentially without bringing up the quiz you are still not giving them the answers, which I think was accomplished but p01 had a lot of information given to the learner when they were still taking the quiz.
+The lesson is still super dense and wordy.

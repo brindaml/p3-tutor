@@ -77,4 +77,4 @@ it is better now because there are more visuals, but now i think they are a litt
 
 ### What the next step should fix
 
-the next step should balance the information in text with the visuals better, now it feels like just visuals with very little supplemetal text. can you do something animated or like a click through, so its one simple example but different parts to it maybe
+The next step should balance the information in text with the visuals better, now it feels like just visuals with very little supplemetal text. There were just a lot of figures, and I am a pretty visual learner but I need the supplemental information to be able to correlate them together. This was throughout the entire thing, with just lots of figures, all of them felt this way. Can you do something animated or like a click through, so its one simple example but different parts to it maybe

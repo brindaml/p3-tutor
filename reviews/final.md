@@ -132,17 +132,17 @@ much better, explained everything a lot better and gave a flat no when needing t
 
 ### What I would do next
 
-i dont love the quiz questions still they need to balance difficulty with not just mcq questions with nothing too open ended.
+i dont love the quiz questions still they need to balance difficulty with not just mcq questions with nothing too open ended. Like question 6 as soon as you realized if it was an agent or a workflow you already had 50 percent of it, so it was a guessing game. If you required the learner to explain their answer and how they got it it would require more critical thinking.
 
 ## Learning sessions
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 12/01/2026
 
-**Topic:** TODO
+**Topic:** simple-cryptography, bcrypt and cracking salted hashes.
 
-TODO
+The lesson was really good, I asked it to explain bcrypt and cryptography for CTFs and general security knowledge, and I would say it did a good job and created examples that felt really relevant. I think it overestimated the baseline of the user, didn't define terms like what is bcrypt itself and stuff like that, but had really made the content easy to understand. I think the tutor needs to tell a better story with the lesson portion, like truly start at the beginning. It started to do this, what is MD5 and SHA256 going to bcrypt, but needed to explain slightly more of the basics.
 
 ### Session 2
 

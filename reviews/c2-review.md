@@ -144,4 +144,4 @@ this does a lot better and includes good examples that are useful
 
 ### What the next step should fix
 
-the questions need to be a little bit harder, maybe like mcq with an "explain your answer" otherwise they are too straight forward
+the questions need to be a little bit harder, maybe like mcq with an "explain your answer" otherwise they are too straight forward, like q2 it was just an easy answer but you want the learner to feel like they have to critically think more. Adding an explain your answer so there is still a true and false for the correct answer but requires more thought would be helpful.
